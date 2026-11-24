@@ -113,10 +113,9 @@ A.~Nelson, S.~Rekhi, M.~Souppaya, and K.~Scarfone, ``Incident response
   2.0 community profile,'' National Institute of Standards and Technology,
   Gaithersburg, MD, USA, NIST Special Publication 800-61 Rev. 3, 2025.
 
-\bibitem{aiken1985}
-L.~R. Aiken, ``Three coefficients for analyzing the reliability and validity of
-  ratings,'' \emph{Educational and Psychological Measurement}, vol.~45, no.~1,
-  pp. 131--142, 1985.
+\bibitem{hevner2004design}
+A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information
+  systems research,'' \emph{MIS Quarterly}, vol.~28, no.~1, pp. 75--105, 2004.
 
 \bibitem{iso27035_2_2023}
 {ISO/IEC}, ``{ISO/IEC 27035-2:2023 Information Technology---Information
@@ -139,10 +138,6 @@ T.~Grance, T.~Nolan, K.~Burke, R.~Dudley, G.~White, and T.~Good, ``Guide to
   test, training, and exercise programs for {IT} plans and capabilities,''
   National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST
   Special Publication 800-84, 2006.
-
-\bibitem{hevner2004design}
-A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information
-  systems research,'' \emph{MIS Quarterly}, vol.~28, no.~1, pp. 75--105, 2004.
 
 \bibitem{peffers2007dsrm}
 K.~Peffers, T.~Tuunanen, M.~A. Rothenberger, and S.~Chatterjee, ``A design

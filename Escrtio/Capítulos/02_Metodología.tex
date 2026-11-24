@@ -104,7 +104,7 @@ La Tabla~\ref{tab:area_estudio} delimita el área de estudio del proyecto.
 
 \section{Metodología de Desarrollo o Implementación}
 \label{sec:metodologia_dsr}
-El proyecto es una investigación aplicada con enfoque mixto: combina datos cualitativos, obtenidos del análisis documental y de los comentarios de los expertos, con datos cuantitativos, como los porcentajes de los indicadores de información pública y el coeficiente de validez del juicio de expertos.
+El proyecto es una investigación aplicada con enfoque mixto: combina datos cualitativos, obtenidos del análisis documental y del recorrido de los escenarios, con datos cuantitativos, como los porcentajes de los indicadores de información pública y de cobertura de la matriz de cumplimiento.
 
 Dado que el resultado principal es un artefacto, una metodología y el protocolo de referencia que de ella se deriva, se adopta la investigación en ciencia del diseño (\textit{Design Science Research}, DSR). Este paradigma busca crear y evaluar artefactos que resuelvan problemas organizacionales relevantes, y exige que el diseño se fundamente en el conocimiento existente y que su utilidad se demuestre de forma rigurosa \cite{hevner2004design}. En particular, se sigue el proceso de seis actividades propuesto por Peffers \textit{et al.} \cite{peffers2007dsrm}, cuya correspondencia con las actividades, los objetivos específicos y el cronograma del proyecto se presenta en la Tabla~\ref{tab:fases_dsr}.
 
@@ -123,9 +123,9 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
     \hline
     3. Diseño y desarrollo & Diseño de las siete fases, la matriz de severidad, la matriz RACI de referencia y las cuatro plantillas. & OE2, OE3 & Semanas 5 a 8 \\
     \hline
-    4. Demostración & Caso ilustrativo: aplicación del protocolo a una vulneración de datos personales en una IES ficticia. & OE4 & Semana 9 \\
+    4. Demostración & Aplicación del protocolo a dos escenarios de incidentes en IES ficticias: vulneración de datos personales y \textit{ransomware}. & OE4 & Semanas 9 y 10 \\
     \hline
-    5. Evaluación & Juicio de expertos (V de Aiken) y ajustes al protocolo. & OE4 & Semanas 9 a 12 \\
+    5. Evaluación & Matriz de cumplimiento, medición de los indicadores frente a sus metas y ajustes al protocolo. & OE4 & Semanas 10 y 11 \\
     \hline
     6. Comunicación & Resultados, conclusiones y recomendaciones de adopción; documento final. & -- & Semanas 12 a 15 \\
     \hline
@@ -135,7 +135,7 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
   \fuente{Elaboración propia a partir de \cite{peffers2007dsrm}}
 \end{table}
 
-El proceso es iterativo: los resultados de la evaluación pueden devolver el trabajo a la actividad de diseño. En este proyecto, los ítems que no alcancen la meta en el juicio de expertos se ajustan y se consultan de nuevo, y la versión resultante es la que se presenta como protocolo final. Como la disponibilidad del panel es el punto crítico del cronograma, y su evaluación coincide con el feriado de fin de año, los expertos se contactarán con anticipación y recibirán el instrumento al inicio de la novena semana, con plazo de respuesta hasta la duodécima.
+El proceso es iterativo: los resultados de la evaluación pueden devolver el trabajo a la actividad de diseño. En este proyecto, cada vacío que revelen los escenarios o la matriz de cumplimiento (un plazo que no se alcanza, una actividad sin responsable o una obligación sin plantilla) se corrige en el protocolo, y los escenarios se recorren de nuevo con la versión ajustada, que es la que se presenta como protocolo final.
 
 \section{Técnicas e Instrumentos de Recolección de Información}
 \label{sec:tecnicas}
@@ -156,7 +156,9 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     \hline
     Revisión de información pública & Lista de verificación de indicadores públicos & Sitios web oficiales y documentos publicados por 10 IES & Semanas 3 a 6 \\
     \hline
-    Juicio de expertos & Instrumento de validación con escala de 1 a 4, caso ilustrativo y preguntas abiertas & Al menos cinco especialistas & Semanas 9 a 12 \\
+    Validación por escenarios & Guion del escenario con línea de tiempo y lista de verificación por fase & Dos incidentes en IES ficticias & Semanas 9 y 10 \\
+    \hline
+    Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, LOFC y LOPDP & Semanas 10 y 11 \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -178,21 +180,44 @@ P_j\,(\%) = \frac{m_j}{M} \times 100
 
 Donde $m_j$ es el número de IES en las que se verifica el indicador $j$ y $M$ el número de IES revisadas en el grupo correspondiente. La técnica tiene una limitación que se declara expresamente: que una IES no publique un documento no significa que carezca de él; por ello, los resultados se interpretan como indicios de la visibilidad de la gestión de incidentes, y no como una medición de su madurez.
 
-\subsection{Juicio de expertos}
-El panel estará integrado por al menos cinco especialistas que cumplan dos criterios: título profesional en tecnologías de la información, sistemas, derecho o áreas afines, y al menos cinco años de experiencia en ciberseguridad, gestión de TI o protección de datos personales. Para cubrir los distintos ángulos del protocolo, el panel incluirá al menos un especialista en respuesta a incidentes, uno en protección de datos o derecho, uno con experiencia en la gestión de TI de una universidad y uno con experiencia en la de un instituto superior.
+\subsection{Validación por escenarios}
+Se construyen dos escenarios de incidentes en instituciones ficticias, elegidos para cubrir los dos tipos de IES y los dos regímenes de notificación (Tabla~\ref{tab:escenarios}). Cada escenario se redacta como una secuencia de hechos con su momento, desde la detección ($T_0$) hasta el cierre, y el protocolo se aplica fase por fase. Para cada fase se registra en una lista de verificación qué actividad corresponde, quién la ejecuta y quién rinde cuentas según la matriz RACI, qué plantilla se usa y en qué momento se completa cada notificación respecto de su plazo legal.
 
-El instrumento de validación tiene tres partes. La primera presenta cada componente del protocolo (fases, matriz de severidad, matriz RACI y plantillas) para que los expertos lo califiquen en cuatro criterios: pertinencia, claridad, suficiencia y coherencia normativa, con una escala de 1 (no cumple) a 4 (cumple totalmente). La segunda presenta el caso ilustrativo, en el que se aplica el protocolo a la exposición de datos personales de estudiantes de una IES ficticia, y pide calificar si el protocolo permite cumplir cada plazo de notificación. La tercera recoge comentarios abiertos. El instrumento se aplicará en línea, en una sola ronda. La validez de contenido de cada ítem se estima con el coeficiente V de Aiken \cite{aiken1985}, según la Ecuación~\ref{eq:aiken}.
+\begin{table}[htbp]
+  \centering
+  \caption{Escenarios de validación del protocolo.}
+  \label{tab:escenarios}
+  \small
+  \begin{tabular}{|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.37\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Esc.} & \textbf{Institución ficticia} & \textbf{Incidente} & \textbf{Qué pone a prueba} \\
+    \hline
+    A & Universidad pública mediana, con delegado de protección de datos y equipo de TI propio & Exposición de datos personales de estudiantes a partir de credenciales comprometidas por \textit{phishing} & Clasificación como vulneración de datos personales; término de cinco días ante la SPDP y de tres días ante los titulares; plazo de 72 horas si la LOFC es aplicable \\
+    \hline
+    B & Instituto superior particular pequeño, con un equipo de TI de dos personas & Ataque de \textit{ransomware} que cifra el sistema académico y sus copias en línea & Contención y recuperación; roles combinados en la matriz RACI; decisión sobre si hubo vulneración de datos personales \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Matriz de cumplimiento}
+La matriz de cumplimiento relaciona cada requisito con el elemento del protocolo que lo atiende. Sus filas son las obligaciones de la Tabla~\ref{tab:requisitos_normativos}, las fases de ISO/IEC 27035-1:2023, las funciones del CSF 2.0 que emplea NIST SP 800-61 Rev.~3 y los requerimientos funcionales de la Tabla~\ref{tab:requerimientos_funcionales}; sus columnas indican la fase, la actividad y la plantilla que atienden cada requisito. El porcentaje de cobertura de cada grupo de requisitos se calcula con la Ecuación~\ref{eq:cobertura}.
 
 \begin{equation}
-\label{eq:aiken}
-V = \frac{S}{n\,(c-1)}
+\label{eq:cobertura}
+C_g\,(\%) = \frac{r_g}{R_g} \times 100
 \end{equation}
-\addeqtolist{Coeficiente V de Aiken}
+\addeqtolist{Porcentaje de cobertura de requisitos}
 
-Donde $S$ es la suma de las diferencias entre la calificación de cada experto y el valor mínimo de la escala, $n$ es el número de expertos y $c$ el número de categorías de la escala, en este caso cuatro. Los ítems con $V < 0{,}80$ se ajustarán según los comentarios recibidos y se enviarán de nuevo a los expertos en una consulta breve.
+Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un elemento del protocolo y $R_g$ el total de requisitos del grupo. La meta es una cobertura del 100~\% en cada grupo (Tabla~\ref{tab:indicadores_validacion}).
+
+\subsection{Limitaciones de la validación}
+La validación es analítica y descriptiva: demuestra que el protocolo es completo y coherente con la normativa y que permite cumplir los plazos en escenarios representativos, pero no mide su desempeño con personal real ni recoge la opinión de especialistas externos. Por ello, el protocolo recomienda que cada IES lo pruebe mediante ejercicios de mesa durante su adopción, y la evaluación por un panel de especialistas se plantea como trabajo futuro.
 
 \subsection{Consideraciones éticas}
-La participación de los expertos será voluntaria y contará con consentimiento informado; sus nombres solo se publicarán con su autorización. Aunque la información revisada de las IES es pública, los resultados se presentarán con códigos (U01 a U05 para las universidades e I01 a I05 para los institutos), para no exponer a ninguna institución. El caso ilustrativo utiliza únicamente una institución y datos ficticios.
+Aunque la información revisada de las IES es pública, los resultados se presentarán con códigos (U01 a U05 para las universidades e I01 a I05 para los institutos), para no exponer a ninguna institución. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
 
 \section{Requerimientos del Proyecto}
 Los requerimientos se derivan de los estándares de referencia, de la normativa ecuatoriana y de los hallazgos de la literatura; se complementarán con las brechas que identifique el diagnóstico.
@@ -275,7 +300,7 @@ La Tabla~\ref{tab:requerimientos_no_funcionales} presenta las cualidades que el 
 
 \section{Diseño de la Solución}
 \label{sec:diseno_solucion}
-La solución es un protocolo de referencia de gestión y notificación de incidentes, que cada IES puede adoptar y ajustar a su estructura. Se compone de cuatro elementos: (a) el flujo de siete fases; (b) la matriz de severidad y escalamiento; (c) la matriz RACI de referencia; y (d) las plantillas de registro y notificación. Esta sección presenta el diseño preliminar de cada elemento, que se ajustará con los resultados del diagnóstico documental y del juicio de expertos.
+La solución es un protocolo de referencia de gestión y notificación de incidentes, que cada IES puede adoptar y ajustar a su estructura. Se compone de cuatro elementos: (a) el flujo de siete fases; (b) la matriz de severidad y escalamiento; (c) la matriz RACI de referencia; y (d) las plantillas de registro y notificación. Esta sección presenta el diseño preliminar de cada elemento, que se ajustará con los resultados del diagnóstico documental y de la validación por escenarios.
 
 \subsection{Flujo del protocolo}
 La Figura~\ref{fig:flujo_protocolo} muestra las siete fases del protocolo, cuya equivalencia con ISO/IEC 27035, NIST SP 800-61 Rev.~3 y la normativa nacional se detalla en la Tabla~\ref{tab:equivalencia_fases}. La fase de detección marca el inicio del cómputo de los plazos legales, y la fase de clasificación determina qué notificaciones se activan.
@@ -349,7 +374,7 @@ La clasificación asigna a cada incidente un nivel de severidad según su impact
 \end{table}
 
 \subsection{Matriz RACI de referencia}
-La Tabla~\ref{tab:raci} asigna las actividades principales del protocolo a roles genéricos, que cada IES hará corresponder con sus cargos. Esta versión se completará hasta la octava semana del proyecto, conforme al tercer objetivo específico, y se someterá al juicio de expertos. La IES, como responsable del tratamiento, es la obligada a notificar a la SPDP; por ello, la autoridad institucional rinde cuentas de esa actividad y el delegado de protección de datos la ejecuta.
+La Tabla~\ref{tab:raci} asigna las actividades principales del protocolo a roles genéricos, que cada IES hará corresponder con sus cargos. Esta versión se completará hasta la octava semana del proyecto, conforme al tercer objetivo específico, y se pondrá a prueba en los escenarios de validación. La IES, como responsable del tratamiento, es la obligada a notificar a la SPDP; por ello, la autoridad institucional rinde cuentas de esa actividad y el delegado de protección de datos la ejecuta.
 
 Los roles están pensados para que la matriz funcione tanto en una universidad grande como en un instituto superior con un equipo de TI reducido. En una institución pequeña, el coordinador de incidentes y el equipo técnico pueden ser la misma persona, y la asesoría jurídica o el delegado de protección de datos pueden ser compartidos o externos; lo que no puede faltar es una persona identificada que ejecute cada notificación y una autoridad que rinda cuentas de ella.
 
@@ -398,7 +423,7 @@ La selección de los marcos de referencia, de la metodología y de las herramien
   \item \textbf{NIST SP 800-61 Rev.~3} es de acceso libre, fue actualizada en 2025 y emplea el lenguaje del CSF 2.0 \cite{nist80061r3,nistcsf2024}, lo que facilita relacionar el protocolo con otros controles de cada IES y con las prácticas de preparación y mejora continua.
   \item \textbf{La normativa ecuatoriana} (LOFC, LOPDP y norma técnica de la SPDP) define plazos, destinatarios y canales obligatorios que ninguno de los estándares internacionales contempla, por lo que el protocolo los incorpora como requisitos explícitos.
   \item \textbf{La ciencia del diseño} es adecuada porque el producto es un artefacto organizacional cuya utilidad debe demostrarse y evaluarse \cite{hevner2004design,peffers2007dsrm}.
-  \item \textbf{El juicio de expertos} permite validar el protocolo sin acceder a una institución específica y reunir, en un mismo panel, la experiencia de universidades e institutos superiores y la de especialistas en respuesta a incidentes y protección de datos \cite{aiken1985}.
+  \item \textbf{La validación por escenarios y la matriz de cumplimiento} permiten evaluar el protocolo sin acceder a una institución específica y sin depender de terceros, con métodos de evaluación reconocidos por la ciencia del diseño \cite{hevner2004design}.
   \item \textbf{Los ejercicios de mesa} quedan a cargo de cada IES durante la adopción, porque permiten probar la coordinación, los roles y los tiempos con su propio personal, sin intervenir en los sistemas en producción y a bajo costo \cite{nist80084,angafor2023scenario}.
   \item \textbf{Las herramientas} son las que cada IES ya posee, como el correo institucional, los formularios en línea, la mesa de ayuda y los repositorios documentales, lo que asegura la factibilidad económica y facilita la adopción del protocolo.
 \end{itemize}
