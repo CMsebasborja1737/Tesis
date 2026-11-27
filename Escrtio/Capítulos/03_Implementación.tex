@@ -2,76 +2,86 @@
 \label{chap:implementacion}
 
 \section{Descripción de la Solución}
-\textit{[Presentar detalladamente la solución implementada, indicando los componentes desarrollados, configurados o integrados.]}
+La solución tiene dos componentes, descritos en la Sección~\ref{sec:diseno_solucion}: el protocolo de referencia de gestión y notificación de incidentes y la metodología para implementarlo en cualquier IES del Ecuador según su perfil. \pendiente{Resumir la versión final de ambos componentes, con los cambios introducidos en la validación.}
 
 \section{Proceso de Implementación}
-\textit{[Describir paso a paso la ejecución técnica del proyecto, incluyendo desarrollo o configuración, integración de componentes y despliegue en un entorno real o controlado.]}
+\label{sec:recorrido_implementacion}
+Como el proyecto no interviene en ninguna institución, la implementación se demuestra con dos IES ficticias de perfil distinto, que recorren las etapas I-0 a I-4 de la metodología usando solo este documento y sus anexos: la Universidad Pública del Ejemplo (UPE), una universidad pública mediana con área de TI propia, y el Instituto Superior Particular del Ejemplo (ISPE), un instituto particular pequeño con dos personas de TI y servicios mayormente en la nube. \pendiente{Presentar la ficha de perfil, la matriz de obligaciones, el nivel asignado con su regla, la línea base de capacidades, el plan de cierre de brechas y el protocolo institucional de cada IES, y la tabla de diferencias entre la referencia y cada versión institucional.}
 
 \section{Pruebas y Validación}
-\textit{[Describir las pruebas realizadas para validar el funcionamiento de la solución, tales como pruebas funcionales, integrales, de seguridad, rendimiento o conectividad, según aplique.]}
+\label{sec:pruebas_validacion}
+El protocolo institucional de cada IES ficticia se aplica a los escenarios A, B y C, con sus condiciones adversas, y se completa la matriz de cumplimiento. \pendiente{Presentar el recorrido fase por fase de cada escenario con su línea de tiempo, las plantillas completadas y la matriz de cumplimiento.}
 
 \section{Resultados}
-\textit{[Presentar los resultados obtenidos durante la validación, comparando la situación inicial con la posterior a la implementación. Incluir métricas, indicadores o evidencias.]}
+\pendiente{Presentar los indicadores de la Tabla~\ref{tab:indicadores_validacion}: productos de implementación por perfil, diferencias derivadas de reglas, margen mínimo frente a cada plazo legal, decisiones no resueltas en la primera versión y en la final, fallas detectadas con su corrección y cobertura de requisitos.}
 
-\subsection{Ejemplo de Figura 2}
-Como ejemplo de mención con referencia: en la Figura~\ref{fig:ejemplo_2} se observa una salida visual que puede emplearse para documentar arquitectura o resultados.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.80\textwidth]{Capítulos/fig/fig_ejemplo_2.png}
-  \caption{Ejemplo de figura para presentar resultados o arquitectura implementada.}
-  \label{fig:ejemplo_2}
-\end{figure}
-\elaboradopor{Estudiante}
-\fuente{Elaboración propia}
-
-\subsection{Ejemplo de Tabla 2}
-Como ejemplo de mención con referencia: la Tabla~\ref{tab:ejemplo_2} muestra una comparación antes/después para análisis cuantitativo.
+\section{Cronograma y Presupuesto}
+\subsection{Cronograma}
+El proyecto se ejecuta en quince semanas, del 19 de octubre de 2026 al 29 de enero de 2027, con cuatro hitos de revisión con la tutora. La Tabla~\ref{tab:cronograma} presenta las actividades por semana; el cronograma se ajustó en la semana 6 para incorporar la metodología de implementación y la nueva validación, sin modificar la fecha de entrega.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ejemplo de tabla comparativa antes y después de la implementación.}
-  \label{tab:ejemplo_2}
-  \begin{tabular}{|l|c|c|}
+  \caption{Cronograma del proyecto.}
+  \label{tab:cronograma}
+  \small
+  \begin{tabular}{|L{\dimexpr0.50\linewidth-2\tabcolsep}|L{\dimexpr0.16\linewidth-2\tabcolsep}|L{\dimexpr0.33\linewidth-2\tabcolsep}|}
     \hline
-    Métrica & Antes & Después \\
+    \textbf{Actividad} & \textbf{Semanas} & \textbf{Hito o producto} \\
     \hline
-    Tiempo de respuesta (ms) & 850 & 320 \\
+    Planificación, Capítulo I y correcciones & 1 a 4 & Perfil aprobado \\
     \hline
-    Disponibilidad (\%) & 96.2 & 99.3 \\
+    Diagnóstico documental: normativa, estudios previos y 10 IES (OE1) & 2 a 6 & Línea base de brechas \\
     \hline
-    Tasa de error (\%) & 4.8 & 1.2 \\
+    Atención de las observaciones de la revisión & 6 a 7 & Alcance y objetivos ajustados \\
+    \hline
+    Diseño del protocolo de referencia: fases, taxonomía, severidad, árbol de notificaciones, RACI, \textit{playbooks} y plantillas (OE2) & 6 a 9 & Protocolo v1 \\
+    \hline
+    Diseño de la metodología de implementación: etapas I-0 a I-8 y herramientas de adaptación (OE3) & 8 a 10 & Metodología v1 \\
+    \hline
+    Recorrido de la implementación con las dos IES ficticias y validación por escenarios y matriz de cumplimiento (OE4) & 10 a 12 & Informe de validación; versiones finales \\
+    \hline
+    Redacción de los Capítulos III y IV y de los anexos & 11 a 14 & Documento completo \\
+    \hline
+    Revisión final, correcciones y entrega & 14 y 15 & Entrega el 28 de enero de 2027 \\
     \hline
   \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
 \end{table}
-\elaboradopor{Estudiante}
-\fuente{Resultados de pruebas funcionales}
 
-\subsection{Ejemplo de Imagen 2}
-Como ejemplo de referencia narrativa: la Imagen~\ref{img:ejemplo_2} permite incorporar evidencias de interfaz o panel operativo.
+\subsection{Presupuesto}
+El proyecto no requiere infraestructura ni licencias y no tiene financiamiento externo. La Tabla~\ref{tab:presupuesto} estima su costo con valores de referencia: el esfuerzo del autor se calcula en cuatro horas por día hábil durante 71 días hábiles y se valora como costo de oportunidad, y la reserva de contingencia del 10~\% cubre los riesgos del cronograma. El desembolso efectivo se limita a internet, energía e impresión.
 
-\begin{imagen}[htbp]
+\begin{table}[htbp]
   \centering
-  \includegraphics[width=0.80\textwidth]{Capítulos/img/img_ejemplo_2.png}
-  \caption{Ejemplo de imagen para evidenciar interfaz, panel o consola de operación.}
-  \label{img:ejemplo_2}
-\end{imagen}
-\elaboradopor{Estudiante}
-\fuente{Evidencia del entorno de prueba}
-
-\subsection{Ejemplo de Ecuación 2}
-Ejemplo de referencia a ecuación: la Ecuación~\ref{eq:mejora} calcula el porcentaje de mejora de una métrica respecto al valor inicial.
-
-\begin{equation}
-\label{eq:mejora}
-Mejora\,(\%) = \frac{Valor_{antes} - Valor_{despues}}{Valor_{antes}} \times 100
-\end{equation}
-\addeqtolist{Cálculo porcentual de mejora obtenida}
-
-\subsection{Ejemplos de Referencias Cruzadas}
-Ejemplo 1 de referencia cruzada entre capítulos: el análisis base se desarrolla en el Capítulo~\ref{chap:introduccion}, mientras que el enfoque metodológico se detalla en el Capítulo~\ref{chap:metodologia}.
-
-Ejemplo 2 de referencia cruzada entre elementos: para relacionar diseño y validación se puede enlazar el apartado \emph{\nameref{sec:diseno_solucion}} (Capítulo~\ref{chap:metodologia}) con la Tabla~\ref{tab:ejemplo_2}.
-
-\section{Cronograma y Presupuesto}
-\textit{[Presentar la planificación de las fases de ejecución del proyecto y el detalle de los costos asociados a hardware, licencias, servicios u otros recursos.]}
+  \caption{Presupuesto referencial del proyecto (USD).}
+  \label{tab:presupuesto}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.37\linewidth-2\tabcolsep}|L{\dimexpr0.13\linewidth-2\tabcolsep}|L{\dimexpr0.15\linewidth-2\tabcolsep}|L{\dimexpr0.15\linewidth-2\tabcolsep}|L{\dimexpr0.19\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Rubro} & \textbf{Cantidad} & \textbf{Costo unitario} & \textbf{Subtotal} & \textbf{Tipo} \\
+    \hline
+    Horas del autor & 284 h & 5,00 & 1\,420,00 & Oportunidad \\
+    \hline
+    Depreciación del computador personal & 4 meses & 25,00 & 100,00 & Indirecto \\
+    \hline
+    Internet (50~\% de uso para el proyecto) & 4 meses & 15,00 & 60,00 & Desembolso \\
+    \hline
+    Energía eléctrica & 4 meses & 5,00 & 20,00 & Desembolso \\
+    \hline
+    Impresión y empastado & 1 & 30,00 & 30,00 & Desembolso \\
+    \hline
+    Software (LaTeX, Git, GitHub, Jira) y normas de acceso institucional & -- & 0,00 & 0,00 & -- \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Subtotal}} & \textbf{1\,630,00} & \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Reserva de contingencia (10~\%)}} & \textbf{163,00} & \\
+    \hline
+    \multicolumn{3}{|l|}{\textbf{Total}} & \textbf{1\,793,00} & \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia con valores de referencia}
+\end{table}

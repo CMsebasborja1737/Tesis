@@ -6,34 +6,71 @@
 El diagnóstico establece la línea base de la gestión de incidentes en las IES ecuatorianas y de las obligaciones que deben cumplir, en respuesta al primer objetivo específico. Como el estudio no se circunscribe a una institución ni recoge datos internos, el diagnóstico es documental y se apoya en tres fuentes, descritas en la Sección~\ref{sec:tecnicas}: (a) el análisis de la normativa vigente; (b) los estudios e informes previos sobre ciberseguridad en IES; y (c) la revisión de la información que publica una muestra intencional de universidades e institutos superiores. Los hallazgos de las tres fuentes se organizan según las fases del protocolo, de modo que cada brecha identificada se convierta en un insumo para el diseño.
 
 \subsection{Requisitos normativos}
-El análisis de la LOFC, la LOPDP, la norma técnica de la SPDP y el Código Orgánico Administrativo permite identificar las obligaciones de notificación que el protocolo debe atender, sintetizadas en la Tabla~\ref{tab:requisitos_normativos}. Las obligaciones de la LOPDP alcanzan a todas las IES, públicas y particulares, en su calidad de responsables del tratamiento de datos personales; las de la LOFC, solo a las que operen servicios esenciales o infraestructura crítica digital incluidos en el Catálogo Nacional, o presten servicios digitales a terceros \cite{lofc2026,lopdp2021}.
+El análisis de la LOFC, de la LOTDA reformada por ella, de la LOPDP y su Reglamento, de la norma técnica de la SPDP y del Código Orgánico Administrativo permite identificar las obligaciones que el protocolo debe atender, sintetizadas en la Tabla~\ref{tab:requisitos_normativos}. Las obligaciones de la LOPDP alcanzan a todas las IES, públicas y particulares, en su calidad de responsables del tratamiento de datos personales; las de notificación y punto de contacto de la LOFC, solo a las que operen servicios esenciales o infraestructura crítica digital incluidos en el Catálogo Nacional, o presten servicios digitales a terceros; y la de contar con procedimientos de gestión de incidentes, a las entidades del sector público \cite{lofc2026,lopdp2021}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Obligaciones de notificación aplicables a las IES.}
+  \caption{Obligaciones de gestión y notificación aplicables a las IES.}
   \label{tab:requisitos_normativos}
-  \small
-  \begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.26\linewidth-2\tabcolsep}|L{\dimexpr0.23\linewidth-2\tabcolsep}|}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.29\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.23\linewidth-2\tabcolsep}|}
     \hline
-    \textbf{Obligación} & \textbf{Norma} & \textbf{Destinatario} & \textbf{Plazo} \\
+    \textbf{Obligación} & \textbf{Norma} & \textbf{Destinatario o sujeto} & \textbf{Plazo} \\
     \hline
-    Notificar los incidentes relevantes & LOFC \pendiente{artículo} & Órgano de control del sector o ente rector & 72 horas desde la detección \\
+    N1. Implementar políticas y procedimientos de gestión de incidentes & LOTDA, art.~20-F & Entidades del sector público & Permanente \\
     \hline
-    Designar un punto de contacto técnico permanente & LOFC \pendiente{artículo} & Ente rector y CSIRT Nacional & Permanente \\
+    N2. Notificar los incidentes que comprometan sistemas o información relevante, afecten servicios esenciales o puedan propagarse & LOTDA, art.~20-G & Órgano de control del sector o, en su defecto, ente rector & De inmediato y hasta 72 horas desde la detección \\
     \hline
-    Notificar la vulneración de la seguridad de los datos personales & LOPDP, art.~43, reformado por la LOFC & SPDP mediante el SISPDP, ARCOTEL y CSIRT & Término de cinco días desde que se tuvo constancia \\
+    N3. Designar un punto de contacto técnico permanente & LOTDA, art.~20-J & Ente rector y CSIRT Nacional & Permanente, 24 horas y 7 días \\
     \hline
-    Comunicar la vulneración al responsable & LOPDP, art.~44 & Responsable del tratamiento (lo cumple el encargado) & Término de dos días \\
+    N4. Notificar la vulneración de la seguridad de los datos personales, salvo que sea improbable que constituya un riesgo para los titulares & LOPDP, art.~43, inc.~1, sustituido por la LOFC; Reglamento, arts.~24 y 26 & SPDP mediante el SISPDP; organismo de regulación y control competente; CSIRT correspondiente & Término de cinco días desde la constancia; fuera de él, con los motivos de la dilación \\
     \hline
-    Notificar a los titulares cuando exista riesgo para sus derechos & LOPDP, art.~46 & Titulares afectados & Término de tres días \\
+    N5. Comunicar la vulneración al responsable & LOPDP, art.~43, inc.~2; Reglamento, art.~27 & Responsable del tratamiento (lo cumple el encargado) & Término de dos días desde que la conoce \\
     \hline
-    Conservar la constancia de recepción de la notificación & Norma técnica SPDP & Registro interno de la IES & Al notificar \\
+    N6. Notificar a los titulares cuando la vulneración conlleve un riesgo para sus derechos fundamentales & LOPDP, art.~46; Reglamento, art.~28 & Titulares afectados & Término de tres días desde que se conoce el riesgo \\
+    \hline
+    N7. Designar un delegado de protección de datos & LOPDP, art.~48 & IES públicas y casos del art.~48 & Permanente \\
+    \hline
+    N8. Conservar la constancia de recepción de la notificación & Norma técnica SPDP & Registro interno de la IES & Al notificar \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
-  \noindent{\footnotesize Los términos se computan en días hábiles \cite{coa2017}.\par}
+  \noindent{\footnotesize La LOTDA es la Ley Orgánica de Transformación Digital y Audiovisual; sus artículos 20-A a 20-Z fueron incorporados por el artículo 6 de la LOFC. Los términos se computan en días hábiles \cite{coa2017}.\par}
   \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Elaboración propia a partir de \cite{lofc2026,lopdp2021,spdp2026norma}}
+  \fuente{Elaboración propia a partir de \cite{lofc2026,lopdp2021,reglamentolopdp2023,spdp2026norma}}
+\end{table}
+
+\subsection{Corpus normativo y fecha de corte}
+\label{sec:corte_normativo}
+La normativa de ciberseguridad y protección de datos del Ecuador está en plena expedición: varias normas secundarias de la LOFC aún no existían al iniciar el proyecto. Para que el trabajo tenga un límite verificable, se fija como fecha de corte normativa el 30 de noviembre de 2026, y se aplican tres reglas. Primera: el protocolo se construye con el corpus de la Tabla~\ref{tab:corpus_normativo}. Segunda: las normas publicadas después del corte no modifican el protocolo de la tesis y se registran en una nota de vigencia. Tercera: los puntos que dependen de normativa todavía no expedida se marcan en el protocolo como \textit{pendientes de normativa}, para que cada IES los complete en la etapa de seguimiento cuando se publiquen. \pendiente{Verificar si hasta la fecha de corte se publicaron el Reglamento de Gestión y Notificación de Incidentes de Seguridad Digital o el Catálogo Nacional.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Corpus normativo a la fecha de corte.}
+  \label{tab:corpus_normativo}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.36\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.33\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Norma} & \textbf{Publicación} & \textbf{Uso en el protocolo} \\
+    \hline
+    Ley Orgánica para el Fortalecimiento de la Ciberseguridad y LOTDA reformada \cite{lofc2026} & R.O. 5.\textsuperscript{o} Supl. 290, 22 de mayo de 2026 & Definiciones, sujetos obligados, notificación de 72 horas, punto de contacto, proveedores \\
+    \hline
+    Ley Orgánica de Protección de Datos Personales \cite{lopdp2021} & R.O. 5.\textsuperscript{o} Supl. 459, 26 de mayo de 2021; art.~43 reformado por la LOFC & Definiciones, categorías de datos, notificaciones a la autoridad, al responsable y a los titulares, delegado \\
+    \hline
+    Reglamento General de la LOPDP \cite{reglamentolopdp2023} & Decreto Ejecutivo 904, R.O. 3.\textsuperscript{er} Supl. 435, 13 de noviembre de 2023 & Presunciones de riesgo y contenido de las notificaciones \\
+    \hline
+    Norma Técnica de Notificaciones de Vulneraciones, Res. SPDP-SPD-2026-0040-R \cite{spdp2026norma} & R.O. 1.\textsuperscript{er} Supl. 376, septiembre de 2026 & Canal SISPDP, caracterización de la vulneración y comunicación a los titulares \\
+    \hline
+    Código Orgánico Administrativo \cite{coa2017} & R.O. 2.\textsuperscript{o} Supl. 31, 7 de julio de 2017 & Cómputo de términos en días hábiles \\
+    \hline
+    Código Orgánico Integral Penal \cite{coip2014} & R.O. Supl. 180, 10 de febrero de 2014, y reformas & Delitos informáticos y denuncia \\
+    \hline
+    \textit{Pendientes de normativa:} Reglamento de Gestión y Notificación de Incidentes de Seguridad Digital, Catálogo Nacional y estándares mínimos nacionales & Previstos en la Disposición Transitoria Primera de la LOFC & Relevancia del incidente, sujetos obligados, formatos de notificación \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
 \end{table}
 
 \subsection{Estudios previos}
@@ -62,6 +99,12 @@ Los estudios disponibles describen el estado de la ciberseguridad en las IES de 
     P5. Equipo de respuesta o unidad de seguridad identificada & & & \\
     \hline
     P6. Normativa interna sobre gestión de incidentes publicada & & & \\
+    \hline
+    P7. Archivo \texttt{security.txt} con un contacto de seguridad (RFC 9116) & & & \\
+    \hline
+    P8. Registro SPF publicado para el dominio de correo & & & \\
+    \hline
+    P9. Política DMARC publicada, en modo de cuarentena o rechazo & & & \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -117,15 +160,15 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
     \hline
     \textbf{Actividad DSR} & \textbf{Actividades del proyecto} & \textbf{Objetivo} & \textbf{Período} \\
     \hline
-    1. Identificación del problema y motivación & Análisis normativo, revisión de estudios previos y de la información pública de 10 IES; línea base de brechas. & OE1 & Semanas 3 a 6 \\
+    1. Identificación del problema y motivación & Análisis normativo, revisión de estudios previos y de la información pública de 10 IES; línea base de brechas. & OE1 & Semanas 2 a 6 \\
     \hline
-    2. Definición de los objetivos de la solución & Requerimientos funcionales y no funcionales del protocolo a partir de las brechas, los estándares y la normativa. & OE1, OE2 & Semana 6 \\
+    2. Definición de los objetivos de la solución & Requerimientos funcionales y no funcionales a partir de las brechas, los estándares y la normativa. & OE1 & Semana 6 \\
     \hline
-    3. Diseño y desarrollo & Diseño de las siete fases, la matriz de severidad, la matriz RACI de referencia y las cuatro plantillas. & OE2, OE3 & Semanas 5 a 8 \\
+    3. Diseño y desarrollo & Protocolo de referencia: fases, taxonomía, severidad, árbol de notificaciones, RACI, \textit{playbooks} y plantillas. Metodología de implementación: etapas I-0 a I-8 y herramientas de adaptación. & OE2, OE3 & Semanas 6 a 10 \\
     \hline
-    4. Demostración & Aplicación del protocolo a dos escenarios de incidentes en IES ficticias: vulneración de datos personales y \textit{ransomware}. & OE4 & Semanas 9 y 10 \\
+    4. Demostración & Recorrido de la implementación con dos IES ficticias de perfil distinto y aplicación del protocolo resultante a tres escenarios con condiciones adversas. & OE4 & Semanas 10 y 11 \\
     \hline
-    5. Evaluación & Matriz de cumplimiento, medición de los indicadores frente a sus metas y ajustes al protocolo. & OE4 & Semanas 10 y 11 \\
+    5. Evaluación & Matriz de cumplimiento, medición de los indicadores, corrección de las fallas detectadas y nuevo recorrido. & OE4 & Semanas 11 y 12 \\
     \hline
     6. Comunicación & Resultados, conclusiones y recomendaciones de adopción; documento final. & -- & Semanas 12 a 15 \\
     \hline
@@ -135,7 +178,7 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
   \fuente{Elaboración propia a partir de \cite{peffers2007dsrm}}
 \end{table}
 
-El proceso es iterativo: los resultados de la evaluación pueden devolver el trabajo a la actividad de diseño. En este proyecto, cada vacío que revelen los escenarios o la matriz de cumplimiento (un plazo que no se alcanza, una actividad sin responsable o una obligación sin plantilla) se corrige en el protocolo, y los escenarios se recorren de nuevo con la versión ajustada, que es la que se presenta como protocolo final.
+El proceso es iterativo: los resultados de la evaluación pueden devolver el trabajo a la actividad de diseño. En este proyecto, cada vacío que revelen el recorrido de la implementación, los escenarios o la matriz de cumplimiento (un producto que la IES no puede obtener con el documento, un plazo que vence, una decisión sin regla o una obligación sin plantilla) se corrige en la metodología o en el protocolo, y el recorrido se repite con la versión ajustada, que es la que se presenta como versión final. El informe de validación documenta cada falla y su corrección.
 
 \section{Técnicas e Instrumentos de Recolección de Información}
 \label{sec:tecnicas}
@@ -150,15 +193,17 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     \hline
     \textbf{Técnica} & \textbf{Instrumento} & \textbf{Fuentes o informantes} & \textbf{Momento} \\
     \hline
-    Análisis documental normativo & Matriz de requisitos normativos & LOFC, LOPDP, norma técnica de la SPDP, Código Orgánico Administrativo y LOES & Semanas 3 a 6 \\
+    Análisis documental normativo & Matriz de requisitos normativos & LOFC, LOTDA, LOPDP y su Reglamento, norma técnica de la SPDP, COA, COIP y LOES & Semanas 2 a 6 \\
     \hline
-    Análisis de estudios previos & Ficha bibliográfica & Informes y estudios sobre ciberseguridad en IES & Semanas 3 a 6 \\
+    Análisis de estudios previos & Ficha bibliográfica & Informes y estudios sobre ciberseguridad en IES & Semanas 2 a 6 \\
     \hline
-    Revisión de información pública & Lista de verificación de indicadores públicos & Sitios web oficiales y documentos publicados por 10 IES & Semanas 3 a 6 \\
+    Revisión de información pública & Lista de verificación de indicadores públicos y consultas DNS pasivas & Sitios web oficiales, documentos publicados y registros DNS públicos de 10 IES & Semanas 4 a 6 \\
     \hline
-    Validación por escenarios & Guion del escenario con línea de tiempo y lista de verificación por fase & Dos incidentes en IES ficticias & Semanas 9 y 10 \\
+    Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa & Dos IES ficticias de perfil distinto & Semanas 10 y 11 \\
     \hline
-    Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, LOFC y LOPDP & Semanas 10 y 11 \\
+    Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas y lista de verificación por fase & Tres incidentes en las IES ficticias & Semanas 10 y 11 \\
+    \hline
+    Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, ISO/IEC 27001, LOFC y LOPDP & Semanas 11 y 12 \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -170,7 +215,7 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
 Cada disposición legal relacionada con la gestión y notificación de incidentes se registra en una matriz con seis campos: obligación, norma y artículo, sujeto obligado, destinatario, plazo y canal. La matriz resultante (Tabla~\ref{tab:requisitos_normativos}) alimenta directamente los requerimientos funcionales del protocolo.
 
 \subsection{Revisión de información pública}
-Se revisarán los sitios web oficiales y los documentos publicados por una muestra intencional de diez IES: cinco universidades o escuelas politécnicas y cinco institutos superiores, con representación de instituciones públicas y particulares y de distintas regiones del país. La muestra no pretende ser representativa en sentido estadístico, sino ilustrar la situación de ambos tipos de institución. En cada IES se verifica la presencia de los seis indicadores de la Tabla~\ref{tab:resultados_diagnostico}, y el porcentaje de IES que presenta cada indicador $j$ se calcula con la Ecuación~\ref{eq:indicador_publico}.
+Se revisarán los sitios web oficiales, los documentos publicados y los registros DNS públicos de una muestra intencional de diez IES: cinco universidades o escuelas politécnicas y cinco institutos superiores, con representación de instituciones públicas y particulares y de distintas regiones del país. La muestra no pretende ser representativa en sentido estadístico, sino ilustrar la situación de ambos tipos de institución. En cada IES se verifica la presencia de los nueve indicadores de la Tabla~\ref{tab:resultados_diagnostico}. Los indicadores P1 a P6 se buscan en los documentos publicados; como es previsible que varios de ellos casi nunca se publiquen, se añaden tres indicadores técnicos que se verifican en fuentes públicas: la existencia de un archivo \texttt{security.txt} con un contacto de seguridad \cite{rfc9116} (P7) y la publicación de los registros SPF y DMARC del dominio de correo (P8 y P9), que protegen contra la suplantación del dominio en campañas de \textit{phishing} \cite{rfc7489}. El porcentaje de IES que presenta cada indicador $j$ se calcula con la Ecuación~\ref{eq:indicador_publico}.
 
 \begin{equation}
 \label{eq:indicador_publico}
@@ -180,21 +225,31 @@ P_j\,(\%) = \frac{m_j}{M} \times 100
 
 Donde $m_j$ es el número de IES en las que se verifica el indicador $j$ y $M$ el número de IES revisadas en el grupo correspondiente. La técnica tiene una limitación que se declara expresamente: que una IES no publique un documento no significa que carezca de él; por ello, los resultados se interpretan como indicios de la visibilidad de la gestión de incidentes, y no como una medición de su madurez.
 
-\subsection{Validación por escenarios}
-Se construyen dos escenarios de incidentes en instituciones ficticias, elegidos para cubrir los dos tipos de IES y los dos regímenes de notificación (Tabla~\ref{tab:escenarios}). Cada escenario se redacta como una secuencia de hechos con su momento, desde la detección ($T_0$) hasta el cierre, y el protocolo se aplica fase por fase. Para cada fase se registra en una lista de verificación qué actividad corresponde, quién la ejecuta y quién rinde cuentas según la matriz RACI, qué plantilla se usa y en qué momento se completa cada notificación respecto de su plazo legal.
+\subsection{Recorrido de la implementación}
+La metodología de implementación se valida con dos IES ficticias de perfil distinto (Tabla~\ref{tab:ies_ficticias}). Para cada una se recorren las etapas I-0 a I-4 usando solo este documento y sus anexos: se llena la ficha de perfil, se asigna el nivel con las reglas escritas, se califican las capacidades mínimas desde un estado inicial declarado, se redactan la política y las designaciones con los modelos, y se adapta el protocolo de referencia. Para cada etapa se registra si se obtuvo cada producto y si se cumplió su criterio de salida. Las etapas I-5 a I-8 se verifican con su lista de verificación, porque dependen de personas reales. El resultado esperado es que ambas instituciones lleguen a niveles, roles, tiempos y obligaciones distintos, y que cada diferencia se derive de una regla escrita.
 
 \begin{table}[htbp]
   \centering
-  \caption{Escenarios de validación del protocolo.}
-  \label{tab:escenarios}
-  \small
-  \begin{tabular}{|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.37\linewidth-2\tabcolsep}|}
+  \caption{Instituciones ficticias para la validación.}
+  \label{tab:ies_ficticias}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.22\linewidth-2\tabcolsep}|L{\dimexpr0.39\linewidth-2\tabcolsep}|L{\dimexpr0.38\linewidth-2\tabcolsep}|}
     \hline
-    \textbf{Esc.} & \textbf{Institución ficticia} & \textbf{Incidente} & \textbf{Qué pone a prueba} \\
+    \textbf{Característica} & \textbf{Universidad Pública del Ejemplo (UPE)} & \textbf{Instituto Superior Particular del Ejemplo (ISPE)} \\
     \hline
-    A & Universidad pública mediana, con delegado de protección de datos y equipo de TI propio & Exposición de datos personales de estudiantes a partir de credenciales comprometidas por \textit{phishing} & Clasificación como vulneración de datos personales; término de cinco días ante la SPDP y de tres días ante los titulares; plazo de 72 horas si la LOFC es aplicable \\
+    Tipo y sostenimiento & Universidad pública & Instituto superior tecnológico particular autofinanciado \\
     \hline
-    B & Instituto superior particular pequeño, con un equipo de TI de dos personas & Ataque de \textit{ransomware} que cifra el sistema académico y sus copias en línea & Contención y recuperación; roles combinados en la matriz RACI; decisión sobre si hubo vulneración de datos personales \\
+    Usuarios & Unos 9\,000 entre estudiantes, docentes y personal & Unos 600 \\
+    \hline
+    Modelo tecnológico & Mixto: sistema académico propio; correo y aula virtual en la nube & Nube: correo, aula virtual y sistema académico contratados a terceros \\
+    \hline
+    Equipo de TI & Área de TI con especialistas & Dos personas \\
+    \hline
+    Delegado de protección de datos & Propio & Externo \\
+    \hline
+    Datos sensibles & Sí: fichas médicas y de bienestar estudiantil & No, salvo certificados médicos ocasionales \\
+    \hline
+    Estado inicial declarado & Sin canal formal de reporte ni bitácora; respaldos sin prueba de restauración & Sin respaldo aislado; sin cláusulas de seguridad con los proveedores \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -202,8 +257,34 @@ Se construyen dos escenarios de incidentes en instituciones ficticias, elegidos 
   \fuente{Elaboración propia}
 \end{table}
 
+\subsection{Validación por escenarios}
+El protocolo institucional de cada IES ficticia se aplica a tres escenarios de incidentes, elegidos para cubrir los dos perfiles, los dos regímenes de notificación y la dependencia de proveedores (Tabla~\ref{tab:escenarios}). Cada escenario se redacta como una secuencia de hechos con su momento, desde el primer evento hasta el cierre, y el protocolo se aplica fase por fase. Para cada fase se registra qué paso corresponde, quién lo ejecuta y quién rinde cuentas según la matriz RACI, qué \textit{playbook} y qué plantilla se usan, cuáles son el $T_0$ de detección y el $T_0$ de constancia, y en qué momento se completa cada notificación respecto de su plazo legal.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Escenarios de validación del protocolo.}
+  \label{tab:escenarios}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.07\linewidth-2\tabcolsep}|L{\dimexpr0.13\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.49\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Esc.} & \textbf{IES} & \textbf{Incidente} & \textbf{Qué pone a prueba} \\
+    \hline
+    A & UPE & Credenciales de un funcionario comprometidas por \textit{phishing}; la cuenta descarga expedientes de estudiantes, algunos con datos de salud & Clasificación con la taxonomía y la matriz de severidad; $T_0$ de detección y de constancia; árbol de notificaciones; término de cinco días ante la SPDP y de tres días ante los titulares; plazo de 72 horas si la LOFC es aplicable \\
+    \hline
+    B & ISPE & \textit{Ransomware} que cifra el sistema académico y sus copias en línea & Contención sin perder evidencia; recuperación según exista o no un respaldo aislado; roles combinados; decisión sobre si hubo vulneración de datos personales y sobre la denuncia \\
+    \hline
+    C & ISPE & Acceso indebido a la base de datos del aula virtual, alojada por un proveedor de nube & Activación del proveedor; término de dos días del encargado; $T_0$ de constancia a partir del aviso del proveedor; comunicación cuando la IES no controla el sistema \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+Para que la validación no ocurra en condiciones ideales, cada escenario se recorre también con condiciones adversas, introducidas como hechos nuevos a lo largo de la línea de tiempo: (a) el incidente se detecta un viernes a las 18:00 antes de un feriado, lo que pone a prueba la diferencia entre las 72 horas corridas de la LOFC y los términos en días hábiles de la LOPDP; (b) el correo institucional está comprometido y no puede usarse para escalar ni notificar; (c) el coordinador de incidentes no está disponible; (d) el proveedor avisa al final de su término de dos días; y (e) el incidente activa a la vez la LOFC y la LOPDP. Cada condición se registra en el recorrido junto con la regla del protocolo que la resuelve o, si no existe, como decisión no resuelta.
+
 \subsection{Matriz de cumplimiento}
-La matriz de cumplimiento relaciona cada requisito con el elemento del protocolo que lo atiende. Sus filas son las obligaciones de la Tabla~\ref{tab:requisitos_normativos}, las fases de ISO/IEC 27035-1:2023, las funciones del CSF 2.0 que emplea NIST SP 800-61 Rev.~3 y los requerimientos funcionales de la Tabla~\ref{tab:requerimientos_funcionales}; sus columnas indican la fase, la actividad y la plantilla que atienden cada requisito. El porcentaje de cobertura de cada grupo de requisitos se calcula con la Ecuación~\ref{eq:cobertura}.
+La matriz de cumplimiento relaciona cada requisito con el elemento del protocolo que lo atiende. Sus filas son las obligaciones de la Tabla~\ref{tab:requisitos_normativos}, las fases de ISO/IEC 27035-1:2023, las funciones del CSF 2.0 que emplea NIST SP 800-61 Rev.~3, los controles de gestión de incidentes del Anexo A de ISO/IEC 27001:2022 \cite{iso27001_2022} y los requerimientos funcionales de la Tabla~\ref{tab:requerimientos_funcionales}; sus columnas indican la fase, la actividad y la plantilla que atienden cada requisito. El porcentaje de cobertura de cada grupo de requisitos se calcula con la Ecuación~\ref{eq:cobertura}.
 
 \begin{equation}
 \label{eq:cobertura}
@@ -211,13 +292,13 @@ C_g\,(\%) = \frac{r_g}{R_g} \times 100
 \end{equation}
 \addeqtolist{Porcentaje de cobertura de requisitos}
 
-Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un elemento del protocolo y $R_g$ el total de requisitos del grupo. La meta es una cobertura del 100~\% en cada grupo (Tabla~\ref{tab:indicadores_validacion}).
+Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un elemento del protocolo y $R_g$ el total de requisitos del grupo. La matriz comprueba que el protocolo esté completo, pero no que funcione; por eso se complementa con los indicadores de implementación y de escenarios de la Tabla~\ref{tab:indicadores_validacion}, que sí pueden fallar.
 
 \subsection{Limitaciones de la validación}
-La validación es analítica y descriptiva: demuestra que el protocolo es completo y coherente con la normativa y que permite cumplir los plazos en escenarios representativos, pero no mide su desempeño con personal real ni recoge la opinión de especialistas externos. Por ello, el protocolo recomienda que cada IES lo pruebe mediante ejercicios de mesa durante su adopción, y la evaluación por un panel de especialistas se plantea como trabajo futuro.
+La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, y los indicadores se eligieron para poder fallar. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
 
 \subsection{Consideraciones éticas}
-Aunque la información revisada de las IES es pública, los resultados se presentarán con códigos (U01 a U05 para las universidades e I01 a I05 para los institutos), para no exponer a ninguna institución. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
+Aunque la información revisada de las IES es pública, los resultados se presentarán con códigos (U01 a U05 para las universidades e I01 a I05 para los institutos), para no exponer a ninguna institución. Las consultas técnicas de los indicadores P7 a P9 son pasivas y no intrusivas: se limitan a descargar un archivo publicado en el sitio web y a consultar registros DNS públicos, sin interactuar con los sistemas de las instituciones ni probar su seguridad. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
 
 \section{Requerimientos del Proyecto}
 Los requerimientos se derivan de los estándares de referencia, de la normativa ecuatoriana y de los hallazgos de la literatura; se complementarán con las brechas que identifique el diagnóstico.
@@ -229,34 +310,42 @@ La Tabla~\ref{tab:requerimientos_funcionales} presenta las funciones que el prot
   \centering
   \caption{Requerimientos funcionales del protocolo.}
   \label{tab:requerimientos_funcionales}
-  \small
-  \begin{tabular}{|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.61\linewidth-2\tabcolsep}|L{\dimexpr0.28\linewidth-2\tabcolsep}|}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.09\linewidth-2\tabcolsep}|L{\dimexpr0.62\linewidth-2\tabcolsep}|L{\dimexpr0.28\linewidth-2\tabcolsep}|}
     \hline
     \textbf{ID} & \textbf{Requerimiento} & \textbf{Fuente} \\
     \hline
-    RF01 & Definir canales formales de reporte de eventos, disponibles para el personal, los estudiantes y terceros, incluso fuera del horario laboral. & ISO/IEC 27035 \cite{iso27035_2023}; Ojala \textit{et al.} \cite{ojala2025cybersecurity} \\
+    RF01 & Definir un canal formal de reporte de eventos, disponible para el personal, los estudiantes y terceros, y un canal alterno fuera de banda para el equipo de respuesta. & ISO/IEC 27035 \cite{iso27035_2023}; Ojala \textit{et al.} \cite{ojala2025cybersecurity} \\
     \hline
-    RF02 & Registrar cada evento con identificador, fecha y hora de detección, reportante y sistemas afectados, como base para el cómputo de plazos. & LOFC \cite{lofc2026} \\
+    RF02 & Registrar cada evento, decidir si es un incidente y registrar por separado el $T_0$ de detección y el $T_0$ de constancia, como base para el cómputo de plazos. & LOTDA, art.~20-G \cite{lofc2026}; LOPDP, art.~43 \cite{lopdp2021} \\
     \hline
-    RF03 & Clasificar cada incidente por tipo y nivel de severidad, y determinar si es un incidente relevante según la LOFC, una vulneración de datos personales según la LOPDP o ambos. & ISO/IEC 27035; LOFC; LOPDP \\
+    RF03 & Clasificar cada incidente por tipo, con una taxonomía reconocida, y por severidad, combinando impacto y urgencia con umbrales de referencia. & ISO/IEC 27035; RSIT \cite{enisa2018taxonomy} \\
     \hline
-    RF04 & Caracterizar las vulneraciones de datos personales según afecten la confidencialidad, la integridad o la disponibilidad, y según su carácter temporal, permanente o irreversible. & Norma técnica SPDP \cite{spdp2026norma} \\
+    RF04 & Determinar con un árbol de decisión qué notificaciones activa el incidente, aplicando las causales de riesgo del Reglamento de la LOPDP. & LOTDA, art.~20-G; Reglamento LOPDP, art.~24 \cite{reglamentolopdp2023} \\
     \hline
-    RF05 & Escalar el incidente a los responsables definidos dentro de tiempos máximos por nivel de severidad. & NIST SP 800-61 \cite{nist80061r3} \\
+    RF05 & Caracterizar las vulneraciones de datos personales según la dimensión afectada, su carácter temporal, permanente o irreversible, las categorías de datos y el número de titulares. & Norma técnica SPDP \cite{spdp2026norma}; Reglamento LOPDP, art.~26 \\
     \hline
-    RF06 & Ejecutar actividades de contención, erradicación y recuperación, con preservación de evidencias. & ISO/IEC 27035; NIST SP 800-61 \\
+    RF06 & Escalar el incidente dentro de tiempos máximos que dependen de la severidad y del nivel de implementación de la IES. & NIST SP 800-61 \cite{nist80061r3} \\
     \hline
-    RF07 & Notificar los incidentes relevantes al órgano de control o al ente rector dentro de las 72 horas desde la detección, cuando la LOFC sea aplicable. & LOFC \\
+    RF07 & Contener, erradicar y recuperar mediante procedimientos de respuesta por tipo de incidente. & ISO/IEC 27035; NIST SP 800-61 \\
     \hline
-    RF08 & Notificar las vulneraciones de datos personales a la SPDP mediante el SISPDP, a la ARCOTEL y al CSIRT en el término de cinco días, y exigir a los encargados que comuniquen al responsable en el término de dos días. & LOPDP, arts.~43 y 44 \cite{lopdp2021}; norma técnica SPDP \\
+    RF08 & Preservar las evidencias con cadena de custodia antes de contener y decidir, con asesoría jurídica, si se presenta una denuncia. & ISO/IEC 27037 \cite{iso27037_2012}; COIP \cite{coip2014} \\
     \hline
-    RF09 & Comunicar la vulneración a los titulares afectados en el término de tres días cuando exista riesgo para sus derechos, por los canales habituales de la institución. & LOPDP, art.~46; norma técnica SPDP \\
+    RF09 & Notificar al órgano de control o al ente rector dentro de las 72 horas desde la detección, cuando la LOFC sea aplicable. & LOTDA, art.~20-G \\
     \hline
-    RF10 & Cerrar cada incidente dejando constancia en la bitácora, y conservar la constancia de recepción del SISPDP y las evidencias. & Norma técnica SPDP \\
+    RF10 & Notificar la vulneración de datos personales a la SPDP mediante el SISPDP, al organismo de regulación y control competente y al CSIRT correspondiente, en el término de cinco días desde la constancia. & LOPDP, art.~43; norma técnica SPDP \\
     \hline
-    RF11 & Realizar una revisión posterior a cada incidente y actualizar el protocolo con las lecciones aprendidas. & ISO/IEC 27035; NIST SP 800-61 \\
+    RF11 & Comunicar la vulneración a los titulares en el término de tres días cuando conlleve un riesgo para sus derechos, por un canal no comprometido. & LOPDP, art.~46; norma técnica SPDP \\
     \hline
-    RF12 & Designar un punto de contacto técnico permanente para la coordinación con el ente rector y el CSIRT Nacional. & LOFC \\
+    RF12 & Activar al proveedor cuando el incidente ocurra en su plataforma y exigirle el aviso formal en el término de dos días. & LOPDP, art.~43, inc.~2; LOTDA, art.~20-I \\
+    \hline
+    RF13 & Coordinar la comunicación de crisis con la comunidad y los medios cuando la severidad sea Alta o Crítica o el incidente sea público. & NIST SP 800-61 \\
+    \hline
+    RF14 & Cerrar cada incidente con un informe y conservar las constancias de notificación y las evidencias por un plazo definido. & Norma técnica SPDP; ISO/IEC 27035 \\
+    \hline
+    RF15 & Revisar cada incidente grave, actualizar el protocolo con las lecciones aprendidas y medir su desempeño. & ISO/IEC 27035; NIST SP 800-61 \\
+    \hline
+    RF16 & Designar un punto de contacto técnico permanente cuando la LOFC sea aplicable y, cuando no lo sea, recomendar el aviso voluntario al CSIRT Nacional en los incidentes graves. & LOTDA, arts.~20-H y 20-J \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -265,32 +354,36 @@ La Tabla~\ref{tab:requerimientos_funcionales} presenta las funciones que el prot
 \end{table}
 
 \subsection{Requerimientos No Funcionales}
-La Tabla~\ref{tab:requerimientos_no_funcionales} presenta las cualidades que el protocolo debe tener.
+La Tabla~\ref{tab:requerimientos_no_funcionales} presenta las cualidades que deben tener la metodología y el protocolo.
 
 \begin{table}[htbp]
   \centering
-  \caption{Requerimientos no funcionales del protocolo.}
+  \caption{Requerimientos no funcionales de la metodología y el protocolo.}
   \label{tab:requerimientos_no_funcionales}
-  \small
-  \begin{tabular}{|L{\dimexpr0.12\linewidth-2\tabcolsep}|L{\dimexpr0.28\linewidth-2\tabcolsep}|L{\dimexpr0.59\linewidth-2\tabcolsep}|}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.11\linewidth-2\tabcolsep}|L{\dimexpr0.24\linewidth-2\tabcolsep}|L{\dimexpr0.64\linewidth-2\tabcolsep}|}
     \hline
     \textbf{ID} & \textbf{Atributo} & \textbf{Descripción} \\
     \hline
-    RNF01 & Trazabilidad & Cada actividad deja un registro con fecha, hora y responsable, que permite reconstruir el incidente y demostrar el cumplimiento de los plazos. \\
+    RNF01 & Trazabilidad e integridad & Cada actividad deja un registro con fecha, hora y autor. La bitácora solo admite nuevas entradas, controla quién escribe en ella y se conserva, con las evidencias, durante un plazo mínimo definido. \\
     \hline
-    RNF02 & Confidencialidad & El acceso a los registros de incidentes se limita a quienes lo necesitan para su función, y los registros contienen solo los datos personales imprescindibles. \\
+    RNF02 & Confidencialidad y minimización & El acceso a los registros de incidentes se limita a quienes lo necesitan para su función, y los registros contienen solo los datos personales imprescindibles, porque la bitácora también es un tratamiento sujeto a la LOPDP. \\
     \hline
-    RNF03 & Disponibilidad & El canal de reporte y el punto de contacto funcionan las 24 horas, incluidos fines de semana y feriados. \\
+    RNF03 & Disponibilidad proporcional & El canal de reporte y la atención fuera de horario se ajustan al nivel de implementación: horario laboral con un contacto de emergencia o un proveedor en el nivel Básico, guardia rotativa en el Intermedio y guardia de 24 horas en el Avanzado. Si la LOFC es aplicable, el punto de contacto funciona las 24 horas en cualquier nivel. \\
     \hline
     RNF04 & Usabilidad & Las instrucciones se diferencian por rol, usan lenguaje claro y se presentan en fichas breves de consulta rápida. \\
     \hline
-    RNF05 & Adaptabilidad & El protocolo se ajusta a IES de distinto tipo y tamaño: sus plantillas son parametrizables y, en las instituciones pequeñas, una misma persona puede asumir varios roles. \\
+    RNF05 & Adaptabilidad & La metodología se ajusta a IES de distinto tipo, tamaño y modelo tecnológico mediante reglas escritas que derivan del perfil el nivel, los roles combinables, los tiempos y las capacidades exigidas. \\
     \hline
-    RNF06 & Mantenibilidad & El protocolo se revisa al menos una vez al año, después de cada incidente mayor y cuando cambie la normativa, por ejemplo al expedirse el reglamento de la LOFC. \\
+    RNF06 & Mantenibilidad & El protocolo se revisa con la frecuencia de su nivel, después de cada incidente de severidad Alta o Crítica y cuando cambie la normativa; los cambios normativos posteriores a la fecha de corte se registran en una nota de vigencia. \\
     \hline
-    RNF07 & Bajo costo & El protocolo funciona con las herramientas que cada IES ya posee, sin adquirir nueva infraestructura. \\
+    RNF07 & Bajo costo & La metodología funciona con las herramientas que cada IES ya posee o con funciones nativas de los servicios que ya contrata, sin exigir nueva infraestructura en el nivel Básico. \\
     \hline
-    RNF08 & Cumplimiento verificable & Cada fase y plantilla indica el estándar o la disposición legal a la que responde. \\
+    RNF08 & Cumplimiento verificable & Cada fase, paso y plantilla indica el estándar o la disposición legal a la que responde. \\
+    \hline
+    RNF09 & Independencia institucional & La metodología no depende de la estructura, los sistemas ni los datos de una institución en particular. \\
+    \hline
+    RNF10 & Separación de funciones & Quien ejecuta una notificación no es quien la aprueba, aun cuando la IES combine roles. \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -319,7 +412,7 @@ La Figura~\ref{fig:flujo_protocolo} muestra las siete fases del protocolo, cuya 
     \node[nota, below=0.45cm of n2] (n3) {¿Incidente relevante (LOFC)? ¿Vulneración de datos personales (LOPDP)? Nivel de severidad y escalamiento.};
     \node[nota, below=0.45cm of n3] (n4) {Contención, erradicación y recuperación, con preservación de evidencias.};
     \node[nota, below=0.45cm of n4, fill=black!3] (n5) {\textbf{Órgano de control o ente rector:} hasta 72 horas desde la detección (LOFC).\\[2pt]
-      \textbf{SPDP vía SISPDP, ARCOTEL y CSIRT:} término de cinco días (art.~43 LOPDP).\\[2pt]
+      \textbf{SPDP vía SISPDP, organismo de control y CSIRT:} término de cinco días (art.~43 LOPDP).\\[2pt]
       \textbf{Titulares, si hay riesgo:} término de tres días (art.~46 LOPDP).};
     \node[nota, below=0.45cm of n5] (n6) {Informe de cierre; constancia de recepción del SISPDP y evidencias.};
     \node[nota, below=0.45cm of n6] (n7) {Revisión posterior al incidente y actualización del protocolo.};
@@ -397,7 +490,7 @@ Los roles están pensados para que la matriz funcione tanto en una universidad g
     \hline
     Notificar al órgano de control o ente rector (72 h) & A & R & C & I & C & I \\
     \hline
-    Notificar a la SPDP, la ARCOTEL y el CSIRT (5 días) & A & C & C & R & C & I \\
+    Notificar a la SPDP, al organismo de control y al CSIRT (5 días) & A & C & C & R & C & I \\
     \hline
     Comunicar a los titulares (3 días) & A & I & -- & C & C & R \\
     \hline
