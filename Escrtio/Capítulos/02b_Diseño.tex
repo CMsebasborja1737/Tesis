@@ -82,7 +82,7 @@ La Figura~\ref{fig:flujo_protocolo} muestra las siete fases. Antes de iniciar lo
 \end{figure}
 
 \subsubsection{Taxonomía de incidentes}
-El protocolo adopta las categorías de la taxonomía de referencia RSIT \cite{enisa2018taxonomy} y asocia a cada una un procedimiento de respuesta (Tabla~\ref{tab:taxonomia}). La categoría se asigna en la fase 3 y puede cambiar si aparecen hechos nuevos.
+El protocolo adopta las categorías de la taxonomía de referencia RSIT \cite{enisa2018taxonomy} para clasificar cualquier incidente, y asocia a cada una un procedimiento de respuesta (Tabla~\ref{tab:taxonomia}). Solo los tres tipos priorizados tienen un procedimiento específico; las demás categorías se atienden con el procedimiento genérico. La categoría se asigna en la fase 3 y puede cambiar si aparecen hechos nuevos.
 
 \begin{table}[htbp]
   \centering
@@ -99,19 +99,19 @@ El protocolo adopta las categorías de la taxonomía de referencia RSIT \cite{en
     \hline
     Obtención de información & Escaneos contra el portal, ingeniería social telefónica & PB-G \\
     \hline
-    Intento de intrusión & Explotación de una vulnerabilidad del sistema académico o del aula virtual; intentos masivos de inicio de sesión & PB-4 \\
+    Intento de intrusión & Explotación de una vulnerabilidad del sistema académico o del aula virtual; intentos masivos de inicio de sesión & PB-G \\
     \hline
-    Intrusión & Cuenta comprometida de un docente, estudiante o administrador; sistema comprometido & PB-1, PB-4 \\
+    Intrusión & Cuenta comprometida de un docente, estudiante o administrador; sistema comprometido & PB-1, PB-G \\
     \hline
-    Disponibilidad & Denegación de servicio, sabotaje, caída de un servicio crítico & PB-6 \\
+    Disponibilidad & Denegación de servicio, sabotaje, caída de un servicio crítico & PB-G \\
     \hline
     Seguridad del contenido de la información & Acceso o modificación no autorizada de calificaciones; fuga o publicación de datos & PB-3 \\
     \hline
     Fraude & \textit{Phishing} que suplanta a la IES; uso no autorizado de recursos & PB-1 \\
     \hline
-    Vulnerable & Sistema expuesto o mal configurado, sin explotación confirmada & PB-4 \\
+    Vulnerable & Sistema expuesto o mal configurado, sin explotación confirmada & PB-G \\
     \hline
-    Otro & Lo que no encaja en las anteriores, o un incidente en un proveedor & PB-5, PB-G \\
+    Otro & Lo que no encaja en las anteriores & PB-G \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -251,7 +251,7 @@ La Tabla~\ref{tab:raci} asigna las actividades del protocolo a roles genéricos,
 \end{table}
 
 \subsubsection{Procedimientos de respuesta}
-En la práctica, el error más frecuente no es notificar tarde, sino contener mal: apagar un equipo y perder la evidencia en memoria, restaurar respaldos ya cifrados o cambiar una contraseña sin revocar las sesiones abiertas. Por ello, el protocolo incluye siete procedimientos de respuesta (\textit{playbooks}) de una o dos páginas, que indican qué hacer en los primeros 60 minutos, cómo contener, investigar, erradicar y recuperar, qué decisiones de notificación revisar y qué evidencias preservar (Tabla~\ref{tab:playbooks}). Se construyeron con las técnicas de ataque documentadas en MITRE ATT\&CK \cite{mitre2018attack} y, para el \textit{ransomware}, con la guía de CISA \cite{cisa2023ransomware}. Su texto completo está en el Anexo~\ref{anx:playbooks}.
+En la práctica, el error más frecuente no es notificar tarde, sino contener mal: apagar un equipo y perder la evidencia en memoria, restaurar respaldos ya cifrados o cambiar una contraseña sin revocar las sesiones abiertas. Por ello, el protocolo incluye procedimientos de respuesta (\textit{playbooks}) de una o dos páginas para los tres tipos de incidente priorizados, más uno genérico para los demás, que indican qué hacer en los primeros 60 minutos, cómo contener, investigar, erradicar y recuperar, qué decisiones de notificación revisar y qué evidencias preservar (Tabla~\ref{tab:playbooks}). Se construyeron con las técnicas de ataque documentadas en MITRE ATT\&CK \cite{mitre2018attack} y, para el \textit{ransomware}, con la guía de CISA \cite{cisa2023ransomware}. Su texto completo está en el Anexo~\ref{anx:playbooks}.
 
 \begin{table}[htbp]
   \centering
@@ -266,15 +266,9 @@ En la práctica, el error más frecuente no es notificar tarde, sino contener ma
     \hline
     PB-2. \textit{Ransomware} & Aislar los equipos sin apagarlos, desconectar los respaldos en línea, deshabilitar cuentas privilegiadas sospechosas, fotografiar la nota de rescate & LOPDP: la indisponibilidad ya es una vulneración; LOFC si afecta servicios esenciales \\
     \hline
-    PB-3. Exfiltración o publicación de datos & Confirmar qué se filtró, preservar la publicación, retirar el acceso, estimar titulares y tipos de datos & LOPDP (autoridad y titulares); denuncia \\
+    PB-3. Fuga de datos personales, incluida la ocurrida en un proveedor & Confirmar qué se filtró, preservar la publicación y los registros, retirar el acceso; si ocurrió en un proveedor, activar su canal de seguridad & LOPDP (autoridad y titulares); aviso del encargado (2 días); denuncia \\
     \hline
-    PB-4. Vulnerabilidad explotada en un sistema expuesto & Retirar o aislar el servicio con autorización del COO, preservar registros, aplicar la corrección o una mitigación temporal & Según los datos y servicios afectados \\
-    \hline
-    PB-5. Incidente en un proveedor de nube & Activar el canal de seguridad del proveedor, pedir registros e informe, proteger las cuentas de la IES en la plataforma & Aviso del encargado (2 días) y LOPDP \\
-    \hline
-    PB-6. Desfiguración del sitio o denegación de servicio & Preservar la página alterada, restaurar desde una versión limpia, activar la protección del proveedor de red & LOFC si afecta servicios esenciales \\
-    \hline
-    PB-G. Genérico & Preservar, contener lo mínimo, investigar y escalar según la severidad & Árbol completo \\
+    PB-G. Genérico, para los demás tipos & Preservar, contener lo mínimo, investigar y escalar según la severidad & Árbol completo \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -362,7 +356,7 @@ La metodología guía a una IES desde no tener un protocolo hasta tenerlo aproba
   \item \textbf{Avanzado:} F5 es un área con especialistas y F3 es más de 10\,000 usuarios; o F7 es sí.
   \item \textbf{Regla de ajuste:} si F8 es sí, la IES aplica al menos los requisitos del nivel Intermedio en evidencias y respaldos, aunque su nivel general sea Básico.
 \end{enumerate}
-\pendiente{Justificar los cortes de 2\,000 y 10\,000 usuarios con la distribución de la matrícula del SIIES.}
+\pendiente{Justificar los cortes de 2\,000 y 10\,000 usuarios con la distribución de la matrícula de la Tabla~\ref{tab:caracterizacion_ies}.}
 
 \textbf{Herramienta 3: niveles de implementación.} Cada nivel fija los roles que pueden combinarse, la disponibilidad, los tiempos de escalamiento y los requisitos técnicos (Tabla~\ref{tab:niveles_impl}). Los tiempos y plazos de retención son valores de referencia, que cada IES ajusta en la etapa I-3; los modelos de guardia alternativos (turnos rotativos, un proveedor de seguridad gestionada o un acuerdo de apoyo mutuo entre IES) evitan exigir a un instituto pequeño una guardia propia de 24 horas que incumpliría desde el primer día.
 
@@ -490,7 +484,7 @@ La Tabla~\ref{tab:etapas} resume las nueve etapas con su responsable, sus produc
 
 \textbf{I-2. Gobierno y aprobación.} Da respaldo formal al protocolo. Pasos: (1) redactar la política de gestión de incidentes con el modelo del Anexo~\ref{anx:politica}, que define evento, incidente y vulneración, obliga a reportar al personal, los estudiantes y los proveedores, y otorga al COO autoridad para aislar sistemas en incidentes críticos sin esperar una aprobación superior; (2) aprobarla por resolución de la máxima autoridad; (3) designar al COO y su suplente, al punto de contacto técnico permanente si aplica la LOFC, al DPD si falta y al responsable de comunicación de crisis; (4) fijar las decisiones previas: postura sobre el pago de rescates, criterio para denunciar, quién autoriza aislar servicios críticos y presupuesto de emergencia para apoyo externo; y (5) comunicar la política a la comunidad. En el nivel Básico, una sola resolución contiene la política y las designaciones; en el Avanzado, la política se integra al SGSI. Error frecuente: dejar la decisión sobre el rescate para el momento del incidente.
 
-\textbf{I-3. Adaptación del protocolo.} Convierte el protocolo de referencia en el de la institución. Pasos: (1) ajustar la lista de servicios críticos y fijar su tiempo máximo tolerable en periodo normal y en periodo crítico; (2) ajustar los umbrales de la Tabla~\ref{tab:impacto} a la escala de la IES; (3) reemplazar cada rol de la RACI por un cargo real con su suplente, verificando la separación de funciones; (4) armar el directorio de contactos internos, proveedores, SPDP, CSIRT Nacional, órgano de control y Fiscalía, con teléfono y una alternativa al correo institucional, y guardar una copia fuera de línea; (5) completar los datos fijos de las plantillas; (6) seleccionar los \textit{playbooks} según la tecnología y los incidentes históricos y ajustar sus pasos a las herramientas reales; (7) fijar los tiempos de escalamiento y el modelo de guardia del nivel; y (8) aprobar el protocolo institucional 1.0. En el nivel Básico bastan el \textit{playbook} genérico y los dos más probables. Error frecuente: dejar el correo institucional como único canal del directorio.
+\textbf{I-3. Adaptación del protocolo.} Convierte el protocolo de referencia en el de la institución. Pasos: (1) ajustar la lista de servicios críticos y fijar su tiempo máximo tolerable en periodo normal y en periodo crítico; (2) ajustar los umbrales de la Tabla~\ref{tab:impacto} a la escala de la IES; (3) reemplazar cada rol de la RACI por un cargo real con su suplente, verificando la separación de funciones; (4) armar el directorio de contactos internos, proveedores, SPDP, CSIRT Nacional, órgano de control y Fiscalía, con teléfono y una alternativa al correo institucional, y guardar una copia fuera de línea; (5) completar los datos fijos de las plantillas; (6) ajustar los pasos de los \textit{playbooks} a las herramientas reales y, si los incidentes históricos de la IES lo justifican, agregar un procedimiento propio para otro tipo de incidente; (7) fijar los tiempos de escalamiento y el modelo de guardia del nivel; y (8) aprobar el protocolo institucional 1.0. Error frecuente: dejar el correo institucional como único canal del directorio.
 
 \textbf{I-4. Preparación técnica mínima.} Da a la IES la capacidad real de detectar, responder y demostrar. Pasos: (1) cerrar las brechas críticas en este orden: respaldo aislado y su prueba de restauración (C8, C9), canal de reporte (C10), cuenta en el SISPDP (C15), auditoría de la suite (C3), MFA (C7) y NTP (C2); (2) habilitar un buzón o formulario dedicado con respuesta automática y número de caso, publicarlo en el sitio web y en un archivo \texttt{security.txt} \cite{rfc9116}; (3) habilitar el canal alterno con los integrantes de la RACI; (4) habilitar la bitácora con control de acceso y de integridad, por ejemplo un sistema de tickets que no permita borrar entradas; (5) solicitar a cada proveedor crítico su contacto de seguridad e incorporar las cláusulas mínimas del Anexo~\ref{anx:clausulas}, o registrar el compromiso de hacerlo al renovar el contrato; (6) revisar SPF, DKIM y DMARC; y (7) volver a aplicar la lista de capacidades. Error frecuente: dar la etapa por cerrada sin una prueba de restauración real.
 

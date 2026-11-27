@@ -167,20 +167,18 @@ Cada procedimiento indica qué hacer, en orden, y remite a las fases del protoco
   \item \textbf{Evidencias:} nota de rescate, muestras de archivos cifrados, registros del EDR y de los servidores, imagen de un equipo afectado si el nivel lo exige.
 \end{enumerate}
 
-\subsection*{PB-3. Exfiltración o publicación de datos}
-Indicadores: datos de la IES publicados en un sitio, un foro o una red social, o transferencias inusuales detectadas. Primeros 60 minutos: capturar la publicación con fecha y hora, preservar los registros de acceso y retirar el acceso que permitió la extracción. Investigación: confirmar qué se filtró, estimar el número de titulares y el nivel de los datos, y determinar el origen. Notificación: activar el árbol completo; solicitar la remoción del contenido al sitio que lo publica; evaluar la denuncia.
-
-\subsection*{PB-4. Vulnerabilidad explotada en un sistema expuesto}
-Indicadores: alerta del proveedor o del CSIRT sobre una vulnerabilidad explotada, comportamiento anómalo del sistema académico, del aula virtual o del portal. Primeros 60 minutos: preservar los registros, retirar o aislar el servicio con autorización del COO y verificar si hubo acceso a datos. Erradicación: aplicar la corrección o una mitigación temporal, buscar accesos persistentes y rotar las credenciales del sistema. Notificación: según los datos y servicios afectados.
-
-\subsection*{PB-5. Incidente en un proveedor de nube}
-Indicadores: aviso del proveedor, comunicado público o comportamiento anómalo de un servicio contratado. Primeros 60 minutos: activar el canal de seguridad del proveedor y registrar la hora; proteger las cuentas de la IES en la plataforma (contraseñas, MFA, revisión de accesos administrativos). Investigación: solicitar los registros y el informe del proveedor; determinar qué datos de la IES se afectaron. Notificación: exigir el aviso formal en el término de dos días; evaluar esa fecha como $T_0$ de constancia; notificar como responsable aunque el incidente haya ocurrido en el encargado.
-
-\subsection*{PB-6. Desfiguración del sitio web o denegación de servicio}
-Indicadores: contenido alterado en el sitio, servicio lento o inaccesible por tráfico anómalo. Primeros 60 minutos: capturar la página alterada; retirar la versión comprometida y publicar una página de mantenimiento; activar la protección contra denegación de servicio del proveedor de red o de alojamiento. Recuperación: restaurar desde una versión limpia y cerrar la vía de acceso. Notificación: si afecta un servicio esencial, régimen de la LOFC.
+\subsection*{PB-3. Fuga de datos personales}
+\begin{enumerate}
+  \item \textbf{Indicadores:} datos de la IES publicados en un sitio, un foro o una red social; transferencias inusuales; aviso de un proveedor, de un CSIRT o de un tercero.
+  \item \textbf{Primeros 60 minutos:} capturar la publicación con fecha y hora; preservar los registros de acceso; retirar el acceso que permitió la extracción.
+  \item \textbf{Si ocurrió en un proveedor:} activar su canal de seguridad y registrar la hora; proteger las cuentas de la IES en la plataforma (contraseñas, MFA, accesos administrativos); pedir sus registros y su informe; exigir su aviso formal en el término de dos días y evaluar esa fecha como $T_0$ de constancia.
+  \item \textbf{Investigación:} confirmar qué se filtró; estimar el número de titulares y el nivel de los datos (Tabla~\ref{tab:niveles_dato}); determinar el origen.
+  \item \textbf{Notificación:} recorrer el árbol completo; la IES notifica como responsable aunque el incidente haya ocurrido en el encargado; solicitar la remoción del contenido al sitio que lo publica; evaluar la denuncia.
+  \item \textbf{Evidencias:} captura de la publicación, registros de acceso, comunicaciones con el proveedor.
+\end{enumerate}
 
 \subsection*{PB-G. Procedimiento genérico}
-Para cualquier otro caso: preservar las evidencias disponibles, contener lo mínimo necesario para detener el daño, investigar el alcance, escalar según la severidad y recorrer el árbol completo de notificaciones.
+Para los tipos de incidente sin procedimiento específico (por ejemplo, denegación de servicio, desfiguración del sitio web, explotación de una vulnerabilidad o abuso por parte de personal interno): preservar las evidencias disponibles, contener lo mínimo necesario para detener el daño, investigar el alcance, escalar según la severidad y recorrer el árbol completo de notificaciones.
 
 % =====================================================================
 \Anexo{Modelo de política y de resolución}

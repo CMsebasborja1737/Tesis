@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  27 NOV 2026 08:20
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  27 NOV 2026 08:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1624,67 +1624,73 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
 (Font)              scaled to size 7.99915pt on input line 31.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
 (Font)              scaled to size 5.99936pt on input line 31.
- [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33]
+ [23] [24] [25] [26] [27] [28] [29] [30]
+Underfull \hbox (badness 1314) in paragraph at lines 134--135
+\TU/CenturyGothic(0)/m/sc/12 ataque, como la denegación de servicio, la desfigu
+ración
+ []
+
+[31] [32] [33]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 186.
+(Font)              scaled to size 10.00107pt on input line 189.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 186.
+(Font)              scaled to size 7.00075pt on input line 189.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 186.
+(Font)              scaled to size 5.00053pt on input line 189.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 186.
+(Font)              scaled to size 9.99893pt on input line 189.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 186.
+(Font)              scaled to size 6.99925pt on input line 189.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 186.
+(Font)              scaled to size 4.99947pt on input line 189.
 
 
-LaTeX Warning: Float too large for page by 19.4649pt on input line 208.
+LaTeX Warning: Float too large for page by 19.4649pt on input line 211.
 
 [34] [35] [36] [37]) (./Capítulos/02_Metodología.tex [38]
 Capítulo II.
 [39
 
-] [40] [41] [42] [43] [44] [45] [46] [47] [48]
-Overfull \hbox (2.91222pt too wide) in paragraph at lines 270--270
+] [40] [41] [42] [43] [44] [45] [46] [47]
+Overfull \hbox (2.91222pt too wide) in paragraph at lines 256--256
 []|\TU/CenturyGothic(0)/b/n/10 Esc.|  
  []
 
-[49] [50]
+[48] [49]
 
-LaTeX Warning: Float too large for page by 80.56485pt on input line 354.
+LaTeX Warning: Float too large for page by 80.56485pt on input line 340.
 
 
-Overfull \hbox (1.60164pt too wide) in paragraph at lines 370--370
+Overfull \hbox (1.60164pt too wide) in paragraph at lines 356--356
 []|\TU/CenturyGothic(0)/m/n/10 Confidencialidad 
  []
 
-(./Capítulos/02b_Diseño.tex [51] [52] [53] [54] [55] [56] [57] [58] [59]
-[60] [61] [62] [63] [64] [65] [66]
-Overfull \hbox (1.97246pt too wide) in paragraph at lines 418--419
+(./Capítulos/02b_Diseño.tex [50] [51] [52] [53] [54] [55] [56] [57] [58]
+[59] [60] [61] [62] [63] [64] [65] [66]
+Overfull \hbox (1.97246pt too wide) in paragraph at lines 412--413
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
 
-Overfull \hbox (1.97246pt too wide) in paragraph at lines 426--427
+Overfull \hbox (1.97246pt too wide) in paragraph at lines 420--421
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
-[67] [68] [69] [70] [71] [72] [73]) [74] [75])
-(./Capítulos/03_Implementación.tex [76]
+[67] [68] [69] [70] [71] [72]) [73] [74]) (./Capítulos/03_Implementación.tex
+[75]
 Capítulo III.
-[77
+[76
 
-] [78]
+] [77]
 Overfull \hbox (5.81464pt too wide) in paragraph at lines 63--63
 []|\TU/CenturyGothic(0)/b/n/10 Cantidad|  
  []
 
-) (./Capítulos/04_Conclusiones.tex [79]
+) (./Capítulos/04_Conclusiones.tex [78]
 Capítulo IV.
-) (./Capítulos/05_Referencias.tex [80
+) (./Capítulos/05_Referencias.tex [79
 
-] (./main.bbl [81
+] (./main.bbl [80
 
 
 ]
@@ -1699,7 +1705,7 @@ Underfull \hbox (badness 1337) in paragraph at lines 113--116
 ardization,
  []
 
-[82]
+[81]
 Underfull \hbox (badness 10000) in paragraph at lines 128--132
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-2:2023 Information Techn
 ology—
@@ -1717,10 +1723,10 @@ Underfull \hbox (badness 5652) in paragraph at lines 134--137
 bersecu-
  []
 
-[83])) (./Capítulos/06_Glosario.tex [84] [85
+[82])) (./Capítulos/06_Glosario.tex [83] [84
 
 
-] [86]
+] [85]
 Underfull \hbox (badness 1496) in paragraph at lines 35--36
 []\TU/CenturyGothic(0)/m/sc/12 Incidente que
  []
@@ -1731,40 +1737,40 @@ Underfull \hbox (badness 2503) in paragraph at lines 35--36
 lidad de
  []
 
-[87]) [88] (./Anexos/01_Anexo.tex
+[86]) [87] (./Anexos/01_Anexo.tex
 Apéndice A.
-[89
+[88
 
 
-] [90] [91] [92]
+] [89] [90] [91]
 Apéndice B.
-[93
+[92
 
-] [94] [95] [96]
+] [93] [94]
 Apéndice C.
 
-Overfull \hbox (1.08772pt too wide) in paragraph at lines 193--194
+Overfull \hbox (1.08772pt too wide) in paragraph at lines 191--192
 []\TU/CenturyGothic(0)/b/n/12 Definiciones: \TU/CenturyGothic(0)/m/sc/12 evento
  de seguridad, incidente de ciberseguridad,
  []
 
-[97
+[95
 
-] [98]
+] [96]
 Apéndice D.
-[99
+[97
 
 ]
 Apéndice E.
-[100
+[98
 
 ]
 Apéndice F.
-[101
+[99
 
 ]
 Apéndice G.
-) [102
+) [100
 
 ] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
@@ -1779,15 +1785,15 @@ L3 programming layer <2026-09-09>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DE213049B46EA4AF9BB98CD92AC4EEDF;12961.
+(rerunfilecheck)             Checksum: E140995B2F74525E400E4E8ACF5BD78F;12970.
  ) 
 Here is how much of TeX's memory you used:
- 32499 strings out of 467696
- 646599 string characters out of 5424019
- 1231752 words of memory out of 5000000
- 61123 multiletter control sequences out of 15000+600000
- 633397 words of font info for 127 fonts, out of 8000000 for 9000
+ 32500 strings out of 467696
+ 646719 string characters out of 5424019
+ 1227743 words of memory out of 5000000
+ 61124 multiletter control sequences out of 15000+600000
+ 633405 words of font info for 128 fonts, out of 8000000 for 9000
  1349 hyphenation exceptions out of 8191
  101i,12n,121p,2385b,884s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (103 pages, 1810740 bytes).
+Output written on main.xdv (101 pages, 1794476 bytes).

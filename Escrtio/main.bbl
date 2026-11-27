@@ -173,15 +173,6 @@ K.~Peffers, T.~Tuunanen, M.~A. Rothenberger, and S.~Chatterjee, ``A design
   \emph{Journal of Management Information Systems}, vol.~24, no.~3, pp. 45--77,
   2007.
 
-\bibitem{rfc9116}
-E.~Foudil and Y.~Shafranovich, ``A file format to aid in security vulnerability
-  disclosure,'' RFC 9116, Internet Engineering Task Force, Apr. 2022.
-
-\bibitem{rfc7489}
-M.~Kucherawy and E.~Zwicky, ``Domain-based message authentication, reporting,
-  and conformance ({DMARC}),'' RFC 7489, Internet Engineering Task Force, Mar.
-  2015.
-
 \bibitem{mitre2018attack}
 B.~E. Strom, A.~Applebaum, D.~P. Miller, K.~C. Nickels, A.~G. Pennington, and
   C.~B. Thomas, ``{MITRE ATT\&CK}: Design and philosophy,'' The MITRE
@@ -190,5 +181,14 @@ B.~E. Strom, A.~Applebaum, D.~P. Miller, K.~C. Nickels, A.~G. Pennington, and
 \bibitem{cisa2023ransomware}
 {Cybersecurity and Infrastructure Security Agency}, ``{\#StopRansomware}
   guide,'' CISA y MS-ISAC, Washington, DC, USA, Tech. Rep., Oct. 2023.
+
+\bibitem{rfc7489}
+M.~Kucherawy and E.~Zwicky, ``Domain-based message authentication, reporting,
+  and conformance ({DMARC}),'' RFC 7489, Internet Engineering Task Force, Mar.
+  2015.
+
+\bibitem{rfc9116}
+E.~Foudil and Y.~Shafranovich, ``A file format to aid in security vulnerability
+  disclosure,'' RFC 9116, Internet Engineering Task Force, Apr. 2022.
 
 \end{thebibliography}

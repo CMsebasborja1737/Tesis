@@ -3,7 +3,7 @@
 
 \section{Diagnóstico de la Situación Actual}
 \label{sec:diagnostico}
-El diagnóstico establece la línea base de la gestión de incidentes en las IES ecuatorianas y de las obligaciones que deben cumplir, en respuesta al primer objetivo específico. Como el estudio no se circunscribe a una institución ni recoge datos internos, el diagnóstico es documental y se apoya en tres fuentes, descritas en la Sección~\ref{sec:tecnicas}: (a) el análisis de la normativa vigente; (b) los estudios e informes previos sobre ciberseguridad en IES; y (c) la revisión de la información que publica una muestra intencional de universidades e institutos superiores. Los hallazgos de las tres fuentes se organizan según las fases del protocolo, de modo que cada brecha identificada se convierta en un insumo para el diseño.
+El diagnóstico establece la línea base de la gestión de incidentes en las IES ecuatorianas y de las obligaciones que deben cumplir, en respuesta al primer objetivo específico. Como el estudio no se circunscribe a una institución ni recoge datos internos, el diagnóstico es documental y se apoya en tres fuentes, descritas en la Sección~\ref{sec:tecnicas}: (a) el análisis de la normativa vigente; (b) los estudios e informes previos sobre ciberseguridad en IES; y (c) la caracterización del conjunto de IES del país con estadísticas oficiales. Los hallazgos de las tres fuentes se organizan según las fases del protocolo, de modo que cada brecha identificada se convierta en un insumo para el diseño.
 
 \subsection{Requisitos normativos}
 El análisis de la LOFC, de la LOTDA reformada por ella, de la LOPDP y su Reglamento, de la norma técnica de la SPDP y del Código Orgánico Administrativo permite identificar las obligaciones que el protocolo debe atender, sintetizadas en la Tabla~\ref{tab:requisitos_normativos}. Las obligaciones de la LOPDP alcanzan a todas las IES, públicas y particulares, en su calidad de responsables del tratamiento de datos personales; las de notificación y punto de contacto de la LOFC, solo a las que operen servicios esenciales o infraestructura crítica digital incluidos en el Catálogo Nacional, o presten servicios digitales a terceros; y la de contar con procedimientos de gestión de incidentes, a las entidades del sector público \cite{lofc2026,lopdp2021}.
@@ -76,41 +76,35 @@ La normativa de ciberseguridad y protección de datos del Ecuador está en plena
 \subsection{Estudios previos}
 Los estudios disponibles describen el estado de la ciberseguridad en las IES de forma agregada. El índice de madurez de MetaRed ubica a Ecuador entre los países con mayores carencias de la región, con 0,99 sobre 3, y reporta que casi el 70~\% de las universidades participantes no dispone de procedimientos formales aprobados para gestionar incidentes de \textit{ransomware} \cite{metared2025imc}. Derenzin-Martinez \cite{derenzin2024} advierte, además, que no existen datos específicos sobre el impacto de los ciberataques en las universidades ecuatorianas. Ningún estudio identificado se ocupa de los institutos superiores técnicos y tecnológicos, lo que confirma la necesidad de una propuesta que incluya a ambos tipos de institución. \pendiente{Ampliar con los estudios adicionales que se identifiquen durante el diagnóstico.}
 
-\subsection{Información pública de las IES}
-\pendiente{Completar con los resultados de la revisión de la información pública de la muestra: porcentaje de IES que presenta cada indicador, comparación entre universidades e institutos superiores y principales brechas.}
+\subsection{Caracterización de las IES del Ecuador}
+\label{sec:caracterizacion_ies}
+La metodología debe servir a todas las IES del país, no a una muestra. Como las obligaciones legales son comunes a todas y solo cambian según el sostenimiento, el tamaño y la sujeción a la LOFC, el diagnóstico no revisa instituciones una por una: caracteriza el conjunto de IES con las estadísticas oficiales del Sistema Integral de Información de Educación Superior (SIIES) y de los registros del Consejo de Educación Superior (CES), por tipo de institución, sostenimiento y número de estudiantes (Tabla~\ref{tab:caracterizacion_ies}). Esa distribución sustenta los perfiles y los cortes de tamaño que usan las reglas de asignación de nivel de la metodología.
 
 \begin{table}[htbp]
   \centering
-  \caption{Indicadores de información pública sobre seguridad y protección de datos en la muestra de IES.}
-  \label{tab:resultados_diagnostico}
+  \caption{Caracterización de las IES del Ecuador por tipo y sostenimiento.}
+  \label{tab:caracterizacion_ies}
   \small
-  \begin{tabular}{|L{\dimexpr0.49\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|L{\dimexpr0.16\linewidth-2\tabcolsep}|}
+  \begin{tabular}{|L{\dimexpr0.40\linewidth-2\tabcolsep}|L{\dimexpr0.18\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.21\linewidth-2\tabcolsep}|}
     \hline
-    \textbf{Indicador} & \textbf{Univ. (\%)} & \textbf{Inst. (\%)} & \textbf{Total (\%)} \\
+    \textbf{Tipo y sostenimiento} & \textbf{N.\textsuperscript{o} de IES} & \textbf{Estudiantes} & \textbf{Nivel típico} \\
     \hline
-    P1. Política o aviso de privacidad publicado & & & \\
+    Universidades y escuelas politécnicas públicas & & & \\
     \hline
-    P2. Delegado de protección de datos o contacto para el ejercicio de derechos & & & \\
+    Universidades particulares cofinanciadas & & & \\
     \hline
-    P3. Política de seguridad de la información publicada & & & \\
+    Universidades particulares autofinanciadas & & & \\
     \hline
-    P4. Canal visible para reportar incidentes de seguridad & & & \\
+    Institutos superiores públicos & & & \\
     \hline
-    P5. Equipo de respuesta o unidad de seguridad identificada & & & \\
+    Institutos superiores particulares & & & \\
     \hline
-    P6. Normativa interna sobre gestión de incidentes publicada & & & \\
-    \hline
-    P7. Archivo \texttt{security.txt} con un contacto de seguridad (RFC 9116) & & & \\
-    \hline
-    P8. Registro SPF publicado para el dominio de correo & & & \\
-    \hline
-    P9. Política DMARC publicada, en modo de cuarentena o rechazo & & & \\
+    \textbf{Total} & & & \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
-  \noindent{\footnotesize Univ.: universidades y escuelas politécnicas ($M = 5$); Inst.: institutos superiores ($M = 5$). Porcentajes calculados con la Ecuación~\ref{eq:indicador_publico}.\par}
   \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Revisión de los sitios web oficiales de las IES de la muestra \pendiente{fechas de consulta}}
+  \fuente{\pendiente{Completar con los datos del SIIES y del CES, indicando la fecha de consulta.}}
 \end{table}
 
 \section{Área de Estudio}
@@ -160,7 +154,7 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
     \hline
     \textbf{Actividad DSR} & \textbf{Actividades del proyecto} & \textbf{Objetivo} & \textbf{Período} \\
     \hline
-    1. Identificación del problema y motivación & Análisis normativo, revisión de estudios previos y de la información pública de 10 IES; línea base de brechas. & OE1 & Semanas 2 a 6 \\
+    1. Identificación del problema y motivación & Análisis normativo, revisión de estudios previos y caracterización de las IES del país; línea base de brechas. & OE1 & Semanas 2 a 6 \\
     \hline
     2. Definición de los objetivos de la solución & Requerimientos funcionales y no funcionales a partir de las brechas, los estándares y la normativa. & OE1 & Semana 6 \\
     \hline
@@ -197,7 +191,7 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     \hline
     Análisis de estudios previos & Ficha bibliográfica & Informes y estudios sobre ciberseguridad en IES & Semanas 2 a 6 \\
     \hline
-    Revisión de información pública & Lista de verificación de indicadores públicos y consultas DNS pasivas & Sitios web oficiales, documentos publicados y registros DNS públicos de 10 IES & Semanas 4 a 6 \\
+    Caracterización de las IES & Ficha de datos estadísticos & Estadísticas del SIIES y registros del CES & Semanas 4 a 6 \\
     \hline
     Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa & Dos IES ficticias de perfil distinto & Semanas 10 y 11 \\
     \hline
@@ -214,16 +208,8 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
 \subsection{Análisis documental normativo}
 Cada disposición legal relacionada con la gestión y notificación de incidentes se registra en una matriz con seis campos: obligación, norma y artículo, sujeto obligado, destinatario, plazo y canal. La matriz resultante (Tabla~\ref{tab:requisitos_normativos}) alimenta directamente los requerimientos funcionales del protocolo.
 
-\subsection{Revisión de información pública}
-Se revisarán los sitios web oficiales, los documentos publicados y los registros DNS públicos de una muestra intencional de diez IES: cinco universidades o escuelas politécnicas y cinco institutos superiores, con representación de instituciones públicas y particulares y de distintas regiones del país. La muestra no pretende ser representativa en sentido estadístico, sino ilustrar la situación de ambos tipos de institución. En cada IES se verifica la presencia de los nueve indicadores de la Tabla~\ref{tab:resultados_diagnostico}. Los indicadores P1 a P6 se buscan en los documentos publicados; como es previsible que varios de ellos casi nunca se publiquen, se añaden tres indicadores técnicos que se verifican en fuentes públicas: la existencia de un archivo \texttt{security.txt} con un contacto de seguridad \cite{rfc9116} (P7) y la publicación de los registros SPF y DMARC del dominio de correo (P8 y P9), que protegen contra la suplantación del dominio en campañas de \textit{phishing} \cite{rfc7489}. El porcentaje de IES que presenta cada indicador $j$ se calcula con la Ecuación~\ref{eq:indicador_publico}.
-
-\begin{equation}
-\label{eq:indicador_publico}
-P_j\,(\%) = \frac{m_j}{M} \times 100
-\end{equation}
-\addeqtolist{Porcentaje de IES que presenta un indicador público}
-
-Donde $m_j$ es el número de IES en las que se verifica el indicador $j$ y $M$ el número de IES revisadas en el grupo correspondiente. La técnica tiene una limitación que se declara expresamente: que una IES no publique un documento no significa que carezca de él; por ello, los resultados se interpretan como indicios de la visibilidad de la gestión de incidentes, y no como una medición de su madurez.
+\subsection{Caracterización de las IES}
+Se recopilan de fuentes oficiales y públicas el número de IES por tipo y sostenimiento y la distribución de su matrícula (Tabla~\ref{tab:caracterizacion_ies}). La técnica no requiere acceder a ninguna institución ni revisar sus sistemas, y no identifica a instituciones individuales: trabaja con cifras agregadas.
 
 \subsection{Recorrido de la implementación}
 La metodología de implementación se valida con dos IES ficticias de perfil distinto (Tabla~\ref{tab:ies_ficticias}). Para cada una se recorren las etapas I-0 a I-4 usando solo este documento y sus anexos: se llena la ficha de perfil, se asigna el nivel con las reglas escritas, se califican las capacidades mínimas desde un estado inicial declarado, se redactan la política y las designaciones con los modelos, y se adapta el protocolo de referencia. Para cada etapa se registra si se obtuvo cada producto y si se cumplió su criterio de salida. Las etapas I-5 a I-8 se verifican con su lista de verificación, porque dependen de personas reales. El resultado esperado es que ambas instituciones lleguen a niveles, roles, tiempos y obligaciones distintos, y que cada diferencia se derive de una regla escrita.
@@ -298,7 +284,7 @@ Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un 
 La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, y los indicadores se eligieron para poder fallar. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
 
 \subsection{Consideraciones éticas}
-Aunque la información revisada de las IES es pública, los resultados se presentarán con códigos (U01 a U05 para las universidades e I01 a I05 para los institutos), para no exponer a ninguna institución. Las consultas técnicas de los indicadores P7 a P9 son pasivas y no intrusivas: se limitan a descargar un archivo publicado en el sitio web y a consultar registros DNS públicos, sin interactuar con los sistemas de las instituciones ni probar su seguridad. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
+El proyecto no accede a los sistemas ni a la información interna de ninguna institución: la caracterización usa cifras agregadas de fuentes oficiales, sin identificar ni evaluar a IES concretas. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
 
 \section{Requerimientos del Proyecto}
 Los requerimientos se derivan de los estándares de referencia, de la normativa ecuatoriana y de los hallazgos de la literatura; se complementarán con las brechas que identifique el diagnóstico.
