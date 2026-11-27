@@ -1,20 +1,41 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {1}{\ignorespaces Comparación de trabajos relacionados.}}{21}{table.caption.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Indicadores y metas de la validación del protocolo.}}{26}{table.caption.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Equivalencia de las fases de la metodología con ISO/IEC 27035, NIST SP 800-61 Rev. 3 y la normativa ecuatoriana.}}{29}{table.caption.3}%
+\contentsline {table}{\numberline {1}{\ignorespaces Comparación de trabajos relacionados.}}{24}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Indicadores y metas de la validación.}}{30}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Niveles de datos personales en una IES.}}{32}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Equivalencia de las fases de la metodología con ISO/IEC 27035, NIST SP 800-61 Rev. 3 y la normativa ecuatoriana.}}{35}{table.caption.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4}{\ignorespaces Obligaciones de notificación aplicables a las IES.}}{33}{table.caption.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Indicadores de información pública sobre seguridad y protección de datos en la muestra de IES.}}{34}{table.caption.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Área de estudio.}}{35}{table.caption.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Fases de la metodología DSR aplicadas al proyecto.}}{37}{table.caption.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Técnicas e instrumentos de recolección de información.}}{38}{table.caption.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Escenarios de validación del protocolo.}}{39}{table.caption.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Requerimientos funcionales del protocolo.}}{41}{table.caption.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Requerimientos no funcionales del protocolo.}}{42}{table.caption.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Niveles de severidad y tiempos de escalamiento de referencia.}}{44}{table.caption.13}%
-\contentsline {table}{\numberline {13}{\ignorespaces Matriz RACI de referencia del protocolo.}}{45}{table.caption.14}%
+\contentsline {table}{\numberline {5}{\ignorespaces Obligaciones de gestión y notificación aplicables a las IES.}}{40}{table.caption.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Corpus normativo a la fecha de corte.}}{42}{table.caption.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Indicadores de información pública sobre seguridad y protección de datos en la muestra de IES.}}{43}{table.caption.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Área de estudio.}}{44}{table.caption.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Fases de la metodología DSR aplicadas al proyecto.}}{45}{table.caption.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Técnicas e instrumentos de recolección de información.}}{47}{table.caption.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Instituciones ficticias para la validación.}}{49}{table.caption.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Escenarios de validación del protocolo.}}{50}{table.caption.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Requerimientos funcionales del protocolo.}}{52}{table.caption.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Requerimientos no funcionales de la metodología y el protocolo.}}{53}{table.caption.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Taxonomía de incidentes y procedimiento de respuesta asociado.}}{55}{table.caption.19}%
+\contentsline {table}{\numberline {16}{\ignorespaces Niveles de impacto de referencia.}}{57}{table.caption.21}%
+\contentsline {table}{\numberline {17}{\ignorespaces Severidad resultante según impacto y urgencia.}}{57}{table.caption.22}%
+\contentsline {table}{\numberline {18}{\ignorespaces Matriz RACI de referencia del protocolo.}}{63}{table.caption.26}%
+\contentsline {table}{\numberline {19}{\ignorespaces Procedimientos de respuesta del protocolo.}}{64}{table.caption.28}%
+\contentsline {table}{\numberline {20}{\ignorespaces Plantillas del protocolo y sus campos mínimos.}}{65}{table.caption.30}%
+\contentsline {table}{\numberline {21}{\ignorespaces Ficha de perfil institucional.}}{66}{table.caption.32}%
+\contentsline {table}{\numberline {22}{\ignorespaces Niveles de implementación.}}{68}{table.caption.33}%
+\contentsline {table}{\numberline {23}{\ignorespaces Lista de capacidades mínimas por nivel.}}{69}{table.caption.34}%
+\contentsline {table}{\numberline {24}{\ignorespaces Etapas de la metodología de implementación.}}{70}{table.caption.36}%
+\contentsline {table}{\numberline {25}{\ignorespaces Controles de ISO/IEC 27001:2022 atendidos por el protocolo.}}{74}{table.caption.37}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {14}{\ignorespaces Ejemplo de tabla comparativa antes y después de la implementación.}}{49}{table.caption.16}%
+\contentsline {table}{\numberline {26}{\ignorespaces Cronograma del proyecto.}}{78}{table.caption.38}%
+\contentsline {table}{\numberline {27}{\ignorespaces Presupuesto referencial del proyecto (USD).}}{79}{table.caption.39}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {28}{\ignorespaces Contenido de las fichas por rol.}}{100}{table.caption.43}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {29}{\ignorespaces Métricas de operación del protocolo.}}{102}{table.caption.44}%

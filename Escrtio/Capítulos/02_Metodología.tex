@@ -391,122 +391,7 @@ La Tabla~\ref{tab:requerimientos_no_funcionales} presenta las cualidades que deb
   \fuente{Elaboración propia}
 \end{table}
 
-\section{Diseño de la Solución}
-\label{sec:diseno_solucion}
-La solución es un protocolo de referencia de gestión y notificación de incidentes, que cada IES puede adoptar y ajustar a su estructura. Se compone de cuatro elementos: (a) el flujo de siete fases; (b) la matriz de severidad y escalamiento; (c) la matriz RACI de referencia; y (d) las plantillas de registro y notificación. Esta sección presenta el diseño preliminar de cada elemento, que se ajustará con los resultados del diagnóstico documental y de la validación por escenarios.
-
-\subsection{Flujo del protocolo}
-La Figura~\ref{fig:flujo_protocolo} muestra las siete fases del protocolo, cuya equivalencia con ISO/IEC 27035, NIST SP 800-61 Rev.~3 y la normativa nacional se detalla en la Tabla~\ref{tab:equivalencia_fases}. La fase de detección marca el inicio del cómputo de los plazos legales, y la fase de clasificación determina qué notificaciones se activan.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      font=\small,
-      fase/.style={draw, thick, rounded corners=2pt, fill=black!6, text width=3.6cm, minimum height=0.95cm, align=center},
-      nota/.style={draw, densely dashed, align=left, text width=6.6cm, font=\footnotesize, inner sep=4pt, execute at begin node={\hyphenpenalty=10000}},
-      flecha/.style={-{Stealth[length=2.5mm]}, thick}
-    ]
-    % Las notas se apilan primero; cada fase se alinea a la izquierda de su nota.
-    \node[nota] (n1) {Política, roles y matriz RACI, punto de contacto permanente, plantillas, capacitación y ejercicios de mesa.};
-    \node[nota, below=0.45cm of n1] (n2) {Registro de fecha y hora de detección: inicia el cómputo de los plazos legales.};
-    \node[nota, below=0.45cm of n2] (n3) {¿Incidente relevante (LOFC)? ¿Vulneración de datos personales (LOPDP)? Nivel de severidad y escalamiento.};
-    \node[nota, below=0.45cm of n3] (n4) {Contención, erradicación y recuperación, con preservación de evidencias.};
-    \node[nota, below=0.45cm of n4, fill=black!3] (n5) {\textbf{Órgano de control o ente rector:} hasta 72 horas desde la detección (LOFC).\\[2pt]
-      \textbf{SPDP vía SISPDP, organismo de control y CSIRT:} término de cinco días (art.~43 LOPDP).\\[2pt]
-      \textbf{Titulares, si hay riesgo:} término de tres días (art.~46 LOPDP).};
-    \node[nota, below=0.45cm of n5] (n6) {Informe de cierre; constancia de recepción del SISPDP y evidencias.};
-    \node[nota, below=0.45cm of n6] (n7) {Revisión posterior al incidente y actualización del protocolo.};
-
-    \node[fase, left=0.6cm of n1] (f1) {1. Preparación};
-    \node[fase, left=0.6cm of n2] (f2) {2. Detección y reporte};
-    \node[fase, left=0.6cm of n3] (f3) {3. Clasificación};
-    \node[fase, left=0.6cm of n4] (f4) {4. Respuesta};
-    \node[fase, left=0.6cm of n5] (f5) {5. Notificación};
-    \node[fase, left=0.6cm of n6] (f6) {6. Cierre};
-    \node[fase, left=0.6cm of n7] (f7) {7. Lecciones aprendidas};
-
-    \foreach \a/\b in {f1/f2, f2/f3, f3/f4, f4/f5, f5/f6, f6/f7}
-      \draw[flecha] (\a) -- (\b);
-    \foreach \i in {1,...,7}
-      \draw[densely dotted] (f\i) -- (n\i);
-
-    \draw[flecha, densely dashed] (f7.west) -- ++(-0.6,0) |- (f1.west)
-      node[pos=0.25, above, rotate=90, font=\footnotesize] {Mejora continua};
-  \end{tikzpicture}
-  \caption{Flujo del protocolo de gestión y notificación de incidentes.}
-  \label{fig:flujo_protocolo}
-  \par\normalsize\raggedright
-  \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Elaboración propia a partir de \cite{iso27035_2023,nist80061r3,lofc2026,lopdp2021}}
-\end{figure}
-
-\subsection{Matriz de severidad y escalamiento}
-La clasificación asigna a cada incidente un nivel de severidad según su impacto sobre los servicios y los datos, y cada nivel fija un tiempo máximo de escalamiento al coordinador del equipo de respuesta y a las autoridades. La Tabla~\ref{tab:severidad} presenta la propuesta de referencia, que cada IES calibrará según los servicios que considere críticos.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Niveles de severidad y tiempos de escalamiento de referencia.}
-  \label{tab:severidad}
-  \small
-  \begin{tabular}{|L{\dimexpr0.14\linewidth-2\tabcolsep}|L{\dimexpr0.55\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|}
-    \hline
-    \textbf{Nivel} & \textbf{Criterios} & \textbf{Escalamiento máximo} \\
-    \hline
-    Crítico & Interrupción de un servicio académico o administrativo crítico, o exposición confirmada de datos sensibles o de un volumen alto de titulares. & 30 minutos al coordinador; inmediato a las autoridades \\
-    \hline
-    Alto & Degradación de un servicio crítico, compromiso de cuentas privilegiadas o sospecha fundada de exposición de datos personales. & 60 minutos al coordinador; 4 horas a las autoridades \\
-    \hline
-    Medio & Afectación de un servicio no crítico o de un número reducido de usuarios, sin indicios de exposición de datos. & 4 horas al coordinador \\
-    \hline
-    Bajo & Evento contenido sin impacto en servicios ni datos, por ejemplo un intento de \textit{phishing} reportado y bloqueado. & Un día hábil, mediante registro \\
-    \hline
-  \end{tabular}
-  \par\normalsize\raggedright
-  \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Elaboración propia}
-\end{table}
-
-\subsection{Matriz RACI de referencia}
-La Tabla~\ref{tab:raci} asigna las actividades principales del protocolo a roles genéricos, que cada IES hará corresponder con sus cargos. Esta versión se completará hasta la octava semana del proyecto, conforme al tercer objetivo específico, y se pondrá a prueba en los escenarios de validación. La IES, como responsable del tratamiento, es la obligada a notificar a la SPDP; por ello, la autoridad institucional rinde cuentas de esa actividad y el delegado de protección de datos la ejecuta.
-
-Los roles están pensados para que la matriz funcione tanto en una universidad grande como en un instituto superior con un equipo de TI reducido. En una institución pequeña, el coordinador de incidentes y el equipo técnico pueden ser la misma persona, y la asesoría jurídica o el delegado de protección de datos pueden ser compartidos o externos; lo que no puede faltar es una persona identificada que ejecute cada notificación y una autoridad que rinda cuentas de ella.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Matriz RACI de referencia del protocolo.}
-  \label{tab:raci}
-  \small
-  \begin{tabular}{|L{\dimexpr0.34\linewidth-2\tabcolsep}|c|c|c|c|c|c|}
-    \hline
-    \textbf{Actividad} & \textbf{AUT} & \textbf{COO} & \textbf{TEC} & \textbf{DPD} & \textbf{JUR} & \textbf{COM} \\
-    \hline
-    Registrar el evento y hacer el triaje inicial & I & A & R & -- & -- & -- \\
-    \hline
-    Clasificar la severidad y escalar & I & A/R & C & C & -- & -- \\
-    \hline
-    Determinar si hay vulneración de datos personales & I & C & C & A/R & C & -- \\
-    \hline
-    Contener, erradicar y recuperar & I & A & R & I & -- & -- \\
-    \hline
-    Notificar al órgano de control o ente rector (72 h) & A & R & C & I & C & I \\
-    \hline
-    Notificar a la SPDP, al organismo de control y al CSIRT (5 días) & A & C & C & R & C & I \\
-    \hline
-    Comunicar a los titulares (3 días) & A & I & -- & C & C & R \\
-    \hline
-    Cerrar el incidente y conservar evidencias & I & A/R & R & C & -- & -- \\
-    \hline
-    Revisar lecciones aprendidas y actualizar el protocolo & I & A/R & C & C & C & C \\
-    \hline
-  \end{tabular}
-  \par\normalsize\raggedright
-  \noindent{\footnotesize AUT: autoridad institucional; COO: coordinador de incidentes; TEC: equipo técnico de TI; DPD: delegado de protección de datos; JUR: asesoría jurídica; COM: comunicación institucional. R: ejecuta; A: rinde cuentas; C: es consultado; I: es informado.\par}
-  \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Elaboración propia}
-\end{table}
-
-\subsection{Plantillas}
-El protocolo incluye cuatro plantillas, que concentran los registros indispensables para demostrar el cumplimiento de los plazos: (1) reporte y bitácora del incidente, que registra desde la detección hasta el cierre y las lecciones aprendidas; (2) ficha de clasificación, que determina la severidad y si el evento es un incidente relevante, una vulneración de datos personales o ambos; (3) notificación externa, con una sección para el órgano de control o ente rector, otra para el CSIRT y otra para la SPDP, esta última con los campos que exige la norma técnica \cite{spdp2026norma} \pendiente{verificar los campos obligatorios en la Resolución SPDP-SPD-2026-0040-R}; y (4) comunicación a los titulares, que describe la vulneración, su fecha de detección, las medidas adoptadas y recomendaciones de protección.
+\input{Capítulos/02b_Diseño}
 
 \section{Justificación Técnica}
 La selección de los marcos de referencia, de la metodología y de las herramientas responde a los criterios siguientes:
@@ -514,9 +399,12 @@ La selección de los marcos de referencia, de la metodología y de las herramien
 \begin{itemize}
   \item \textbf{ISO/IEC 27035} es el estándar internacional específico para la gestión de incidentes; su guía es genérica y adaptable al tamaño de cada organización \cite{iso27035_2023}, y se integra con ISO/IEC 27001 \cite{iso27001_2022}, referente frecuente de los sistemas de gestión de seguridad de la información.
   \item \textbf{NIST SP 800-61 Rev.~3} es de acceso libre, fue actualizada en 2025 y emplea el lenguaje del CSF 2.0 \cite{nist80061r3,nistcsf2024}, lo que facilita relacionar el protocolo con otros controles de cada IES y con las prácticas de preparación y mejora continua.
-  \item \textbf{La normativa ecuatoriana} (LOFC, LOPDP y norma técnica de la SPDP) define plazos, destinatarios y canales obligatorios que ninguno de los estándares internacionales contempla, por lo que el protocolo los incorpora como requisitos explícitos.
+  \item \textbf{La normativa ecuatoriana} (LOFC, LOPDP y su Reglamento, norma técnica de la SPDP) define plazos, destinatarios, contenidos y canales obligatorios que ninguno de los estándares internacionales contempla, por lo que el protocolo los incorpora como requisitos explícitos.
+  \item \textbf{La taxonomía RSIT} es la que usan los CSIRT para intercambiar información, lo que permite a la IES comunicarse con el CSIRT Nacional en un lenguaje común \cite{enisa2018taxonomy}.
+  \item \textbf{ISO/IEC 27037 y la RFC 3227} dan un método reconocido para preservar evidencias que conserven su valor ante la autoridad y la Fiscalía \cite{iso27037_2012,rfc3227}.
+  \item \textbf{Los niveles de implementación}, inspirados en los del CSF 2.0 \cite{nistcsf2024}, permiten exigir a cada IES lo que puede sostener, de modo que la metodología no sea inaplicable para las pequeñas ni insuficiente para las grandes.
   \item \textbf{La ciencia del diseño} es adecuada porque el producto es un artefacto organizacional cuya utilidad debe demostrarse y evaluarse \cite{hevner2004design,peffers2007dsrm}.
-  \item \textbf{La validación por escenarios y la matriz de cumplimiento} permiten evaluar el protocolo sin acceder a una institución específica y sin depender de terceros, con métodos de evaluación reconocidos por la ciencia del diseño \cite{hevner2004design}.
-  \item \textbf{Los ejercicios de mesa} quedan a cargo de cada IES durante la adopción, porque permiten probar la coordinación, los roles y los tiempos con su propio personal, sin intervenir en los sistemas en producción y a bajo costo \cite{nist80084,angafor2023scenario}.
-  \item \textbf{Las herramientas} son las que cada IES ya posee, como el correo institucional, los formularios en línea, la mesa de ayuda y los repositorios documentales, lo que asegura la factibilidad económica y facilita la adopción del protocolo.
+  \item \textbf{El recorrido de la implementación, los escenarios con condiciones adversas y la matriz de cumplimiento} permiten evaluar la metodología y el protocolo sin acceder a una institución específica, con métodos de evaluación reconocidos por la ciencia del diseño \cite{hevner2004design} y con indicadores que pueden fallar.
+  \item \textbf{El ejercicio de mesa} es la etapa en que cada IES prueba su protocolo con su propio personal antes de ponerlo en operación, porque permite verificar la coordinación, los roles y los tiempos sin intervenir en los sistemas en producción y a bajo costo \cite{nist80084,angafor2023scenario}.
+  \item \textbf{Las herramientas} son las que cada IES ya posee o las funciones nativas de los servicios que ya contrata, como la auditoría de la suite de correo, los formularios en línea, la mesa de ayuda y los repositorios documentales, lo que asegura la factibilidad económica, sobre todo en el nivel Básico.
 \end{itemize}

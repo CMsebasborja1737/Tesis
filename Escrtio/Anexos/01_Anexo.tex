@@ -1,15 +1,300 @@
-\Anexo{Título del Anexo A}
+% =====================================================================
+\Anexo{Plantillas del protocolo}
+\label{anx:plantillas}
 
-\textit{[Incluya una descripción breve del contenido del anexo. Ejemplo: documentación técnica, diagramas, configuraciones, evidencias o instrumentos aplicados.]}
+Las plantillas se presentan con sus campos; cada IES completa los datos fijos (nombre de la institución, responsables, canales) en la etapa I-3 y las mantiene en el formato que use para su bitácora, por ejemplo un formulario en línea o un sistema de tickets. Los campos marcados con (*) son obligatorios desde el primer registro.
 
-\begin{itemize}
-  \item \textit{[Documentación técnica.]}
-  \item \textit{[Manuales de usuario y administración.]}
-  \item \textit{[Evidencias de pruebas.]}
-  \item \textit{[Autorizaciones y validaciones de la entidad receptora.]}
-  \item \textit{[Repositorio de versionamiento (enlace).]}
-  \item \textit{[Formatos de entrevistas y encuestas aplicadas.]}
-\end{itemize}
+\subsection*{P1. Reporte y bitácora del incidente}
+{\footnotesize\noindent
+\begin{tabular}{|L{\dimexpr0.38\linewidth-2\tabcolsep}|L{\dimexpr0.61\linewidth-2\tabcolsep}|}
+  \hline
+  \textbf{Campo} & \textbf{Contenido} \\
+  \hline
+  Identificador del incidente (*) & Año y número correlativo, por ejemplo 2027-001 \\
+  \hline
+  Fecha y hora de recepción (*) & Con zona horaria; reloj sincronizado \\
+  \hline
+  Canal de recepción (*) & Buzón, formulario, teléfono, alerta automática, proveedor, CSIRT \\
+  \hline
+  Reportante y contacto (*) & \\
+  \hline
+  Descripción inicial (*) & Qué vio el reportante y qué hizo \\
+  \hline
+  Sistemas y cuentas involucrados & \\
+  \hline
+  Decisión: evento o incidente (*) & Decisión, justificación, quién decidió y hora \\
+  \hline
+  $T_0$ de detección & Fecha, hora y evidencia que lo sustenta \\
+  \hline
+  $T_0$ de constancia & Fecha, hora y evidencia de que hay datos personales afectados \\
+  \hline
+  Registro cronológico & Una fila por acción: fecha y hora, acción, autor, referencia a la evidencia \\
+  \hline
+  Calendario de plazos & Por cada notificación: $T_0$ que la activa, fecha límite, responsable, fecha real de envío y constancia \\
+  \hline
+  Estado & Abierto, en respuesta, en notificación, cerrado \\
+  \hline
+\end{tabular}
+\par}
+\medskip
+La bitácora solo admite nuevas entradas: una corrección se registra como una entrada nueva que referencia a la anterior. Contiene solo los datos personales imprescindibles y se conserva durante el plazo de retención que fije la IES.
 
-% \Anexo{Título del Anexo B}
-% Contenido...
+\subsection*{P2. Ficha de clasificación}
+{\footnotesize\noindent
+\begin{tabular}{|L{\dimexpr0.38\linewidth-2\tabcolsep}|L{\dimexpr0.61\linewidth-2\tabcolsep}|}
+  \hline
+  \textbf{Campo} & \textbf{Contenido} \\
+  \hline
+  Categoría de la taxonomía & Tabla~\ref{tab:taxonomia} \\
+  \hline
+  Impacto en servicios & I1 a I4 y dato que lo justifica (servicio, horas sin servicio, usuarios) \\
+  \hline
+  Impacto en datos & I1 a I4 y dato que lo justifica (nivel de dato, número de titulares) \\
+  \hline
+  Urgencia & Alta, media o baja, con justificación \\
+  \hline
+  Severidad & Resultado de la Tabla~\ref{tab:severidad}; aplicación de la regla de datos sensibles \\
+  \hline
+  Árbol de notificaciones & Respuesta a cada una de las siete preguntas, con su justificación \\
+  \hline
+  Vulneración de datos personales & Dimensión (confidencialidad, integridad, disponibilidad); carácter (temporal, permanente, irreversible); categorías de datos; número aproximado de titulares; datos sensibles o de menores \\
+  \hline
+  Causal de riesgo (Reglamento, art.~24) & Causal que concurre o justificación firmada por el DPD de que no concurre ninguna \\
+  \hline
+  Notificaciones activadas & Destinatario, fecha límite y responsable de cada una \\
+  \hline
+  Escalamientos realizados & A quién, hora y medio \\
+  \hline
+  \textit{Playbook} activado & \\
+  \hline
+  Reclasificaciones & Fecha, hora, dato nuevo y nueva clasificación \\
+  \hline
+\end{tabular}
+\par}
+
+\subsection*{P3. Notificación externa}
+{\footnotesize\noindent
+\begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.69\linewidth-2\tabcolsep}|}
+  \hline
+  \textbf{Sección} & \textbf{Contenido} \\
+  \hline
+  Datos de la IES & Nombre, RUC, responsable del tratamiento, delegado de protección de datos y su contacto, punto de contacto técnico (si aplica la LOFC) \\
+  \hline
+  Sección LOFC & Los datos que exija el ente rector o el órgano de control (\textit{pendiente de normativa}): como mínimo, fecha y hora de detección, descripción, sistemas y servicios afectados, impacto, medidas adoptadas y contacto \\
+  \hline
+  Sección SPDP (Reglamento, art.~26) & 1. Naturaleza y tipo de vulneración. 2. Titulares o interesados afectados. 3. Detalle inicial de los sistemas vulnerados. 4. Causa presunta. 5. Volumen y tipos de datos expuestos o comprometidos. 6. Medidas adoptadas y previstas para responder y mitigar. 7. Evaluación del riesgo para los derechos y libertades de los titulares. 8. Otros aspectos que determine la autoridad. Motivos de la dilación, si se presenta fuera del término \\
+  \hline
+  Sección CSIRT & Indicadores de compromiso (direcciones, dominios, \textit{hashes}), vector de entrada y técnicas observadas \\
+  \hline
+  Aprobación & Nombre y firma de quien aprueba, distinto de quien ejecuta; fecha y hora de envío; constancia de recepción \\
+  \hline
+\end{tabular}
+\par}
+
+\subsection*{P4. Comunicación a los titulares}
+{\footnotesize\noindent
+\begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.69\linewidth-2\tabcolsep}|}
+  \hline
+  \textbf{Elemento} & \textbf{Contenido en lenguaje claro} \\
+  \hline
+  Qué ocurrió y cuándo & Descripción breve, fecha de detección o periodo estimado \\
+  \hline
+  Qué datos se afectaron & Categorías de datos del titular comprometidas \\
+  \hline
+  Qué hizo la IES & Medidas adoptadas para contener y mitigar \\
+  \hline
+  Qué se recomienda & Cambiar contraseñas, activar MFA, desconfiar de mensajes que usen sus datos, revisar movimientos bancarios si corresponde \\
+  \hline
+  Contacto & Canal y responsable para consultas \\
+  \hline
+  Derechos del titular & Derechos que puede ejercer y ante quién \\
+  \hline
+  Canal de envío & Canal habitual de relación con el titular; si está comprometido, canal alterno documentado \\
+  \hline
+\end{tabular}
+\par}
+
+\subsection*{P5. Cadena de custodia}
+{\footnotesize\noindent
+\begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.69\linewidth-2\tabcolsep}|}
+  \hline
+  \textbf{Campo} & \textbf{Contenido} \\
+  \hline
+  Identificador de la evidencia & Identificador del incidente y número de evidencia, por ejemplo 2027-001-E03 \\
+  \hline
+  Descripción y origen & Qué es y de qué sistema o equipo proviene \\
+  \hline
+  Recolección & Fecha y hora, persona que la recolectó, método o herramienta \\
+  \hline
+  \textit{Hash} & Algoritmo y valor al recolectar \\
+  \hline
+  Almacenamiento & Ubicación de acceso restringido \\
+  \hline
+  Transferencias & Una fila por transferencia: fecha y hora, quién entrega, quién recibe, motivo y \textit{hash} verificado \\
+  \hline
+\end{tabular}
+\par}
+
+\subsection*{Informe de cierre y acta de lecciones aprendidas}
+El \textbf{informe de cierre} contiene: resumen; cronología con horas; categoría y severidad final; causa raíz; sistemas, datos y titulares afectados; acciones de contención, erradicación y recuperación; notificaciones con su fecha límite, su fecha real y su constancia; costo estimado; y temas para la revisión. El \textbf{acta de lecciones aprendidas} registra: participantes; respuestas a qué funcionó, qué falló, qué faltó, si se cumplieron los plazos, si la severidad fue correcta y si los \textit{playbooks} sirvieron; y las acciones de mejora con responsable, fecha y versión del protocolo que las incorpora.
+
+% =====================================================================
+\Anexo{Procedimientos de respuesta}
+\label{anx:playbooks}
+
+Cada procedimiento indica qué hacer, en orden, y remite a las fases del protocolo para clasificar, notificar y cerrar. Los pasos técnicos son genéricos: cada IES los ajusta en la etapa I-3 a las herramientas que usa.
+
+\subsection*{PB-1. Cuenta comprometida o \textit{phishing}}
+\begin{enumerate}
+  \item \textbf{Indicadores:} inicios de sesión desde países o dispositivos inusuales; reglas de reenvío que el usuario no creó; envío masivo de correos; usuario que reporta haber ingresado sus credenciales en un sitio falso.
+  \item \textbf{Primeros 60 minutos:} preservar los registros de inicio de sesión y de auditoría del buzón; restablecer la contraseña; revocar todas las sesiones y \textit{tokens} activos; exigir MFA.
+  \item \textbf{Contención:} eliminar las reglas de reenvío y las aplicaciones OAuth no autorizadas; bloquear el dominio o la dirección del sitio falso; buscar y retirar el mismo correo de otros buzones.
+  \item \textbf{Investigación:} qué consultó, descargó o reenvió la cuenta desde el primer acceso indebido; si tenía acceso a sistemas con datos personales, como el sistema académico o los expedientes.
+  \item \textbf{Erradicación y recuperación:} verificar que no hay otras cuentas comprometidas por la misma campaña; revisar la política DMARC; alertar a la comunidad.
+  \item \textbf{Notificación:} si la cuenta accedió a datos personales, recorrer las preguntas 2 a 4 del árbol de decisión; el $T_0$ de constancia es el momento en que se confirma ese acceso.
+  \item \textbf{Evidencias:} registros de inicio de sesión, auditoría del buzón, copia del correo de \textit{phishing} con sus encabezados.
+\end{enumerate}
+
+\subsection*{PB-2. \textit{Ransomware}}
+\begin{enumerate}
+  \item \textbf{Indicadores:} archivos con extensiones desconocidas; nota de rescate; cifrado masivo detectado por el EDR; servicios que dejan de responder.
+  \item \textbf{Primeros 60 minutos:} aislar de la red los equipos afectados sin apagarlos; desconectar los respaldos en línea para protegerlos; deshabilitar las cuentas privilegiadas sospechosas; fotografiar la nota de rescate; avisar al COO y a la AUT.
+  \item \textbf{Contención:} identificar el primer equipo afectado y el vector; bloquear la propagación segmentando la red y desactivando recursos compartidos; identificar la variante.
+  \item \textbf{Investigación:} determinar si hubo extracción previa de datos (doble extorsión) y si la variante publica datos en un sitio de filtraciones; identificar los datos personales afectados.
+  \item \textbf{Decisión sobre el rescate:} aplicar la postura definida en la etapa I-2; JUR evalúa las implicaciones legales.
+  \item \textbf{Recuperación:} restaurar desde el respaldo aislado o inmutable verificado como limpio; reconstruir los equipos desde una imagen limpia; rotar todas las credenciales.
+  \item \textbf{Notificación:} la indisponibilidad de datos personales ya es una vulneración; si hubo extracción, es además de confidencialidad y permanente; recorrer el árbol completo.
+  \item \textbf{Evidencias:} nota de rescate, muestras de archivos cifrados, registros del EDR y de los servidores, imagen de un equipo afectado si el nivel lo exige.
+\end{enumerate}
+
+\subsection*{PB-3. Exfiltración o publicación de datos}
+Indicadores: datos de la IES publicados en un sitio, un foro o una red social, o transferencias inusuales detectadas. Primeros 60 minutos: capturar la publicación con fecha y hora, preservar los registros de acceso y retirar el acceso que permitió la extracción. Investigación: confirmar qué se filtró, estimar el número de titulares y el nivel de los datos, y determinar el origen. Notificación: activar el árbol completo; solicitar la remoción del contenido al sitio que lo publica; evaluar la denuncia.
+
+\subsection*{PB-4. Vulnerabilidad explotada en un sistema expuesto}
+Indicadores: alerta del proveedor o del CSIRT sobre una vulnerabilidad explotada, comportamiento anómalo del sistema académico, del aula virtual o del portal. Primeros 60 minutos: preservar los registros, retirar o aislar el servicio con autorización del COO y verificar si hubo acceso a datos. Erradicación: aplicar la corrección o una mitigación temporal, buscar accesos persistentes y rotar las credenciales del sistema. Notificación: según los datos y servicios afectados.
+
+\subsection*{PB-5. Incidente en un proveedor de nube}
+Indicadores: aviso del proveedor, comunicado público o comportamiento anómalo de un servicio contratado. Primeros 60 minutos: activar el canal de seguridad del proveedor y registrar la hora; proteger las cuentas de la IES en la plataforma (contraseñas, MFA, revisión de accesos administrativos). Investigación: solicitar los registros y el informe del proveedor; determinar qué datos de la IES se afectaron. Notificación: exigir el aviso formal en el término de dos días; evaluar esa fecha como $T_0$ de constancia; notificar como responsable aunque el incidente haya ocurrido en el encargado.
+
+\subsection*{PB-6. Desfiguración del sitio web o denegación de servicio}
+Indicadores: contenido alterado en el sitio, servicio lento o inaccesible por tráfico anómalo. Primeros 60 minutos: capturar la página alterada; retirar la versión comprometida y publicar una página de mantenimiento; activar la protección contra denegación de servicio del proveedor de red o de alojamiento. Recuperación: restaurar desde una versión limpia y cerrar la vía de acceso. Notificación: si afecta un servicio esencial, régimen de la LOFC.
+
+\subsection*{PB-G. Procedimiento genérico}
+Para cualquier otro caso: preservar las evidencias disponibles, contener lo mínimo necesario para detener el daño, investigar el alcance, escalar según la severidad y recorrer el árbol completo de notificaciones.
+
+% =====================================================================
+\Anexo{Modelo de política y de resolución}
+\label{anx:politica}
+
+\subsection*{Modelo de política de gestión de incidentes de ciberseguridad}
+\begin{enumerate}
+  \item \textbf{Objetivo:} establecer cómo la [IES] prepara, detecta, clasifica, responde, notifica, cierra y aprende de los incidentes de ciberseguridad, en cumplimiento de la normativa aplicable.
+  \item \textbf{Alcance:} todos los sistemas, servicios y datos de la [IES], en todas sus sedes, y todas las personas que los usan, incluidos estudiantes y proveedores.
+  \item \textbf{Definiciones:} evento de seguridad, incidente de ciberseguridad, vulneración de la seguridad de los datos personales, $T_0$ de detección y $T_0$ de constancia, según el glosario del protocolo.
+  \item \textbf{Obligación de reportar:} toda persona que observe un evento sospechoso debe reportarlo por el canal [canal] sin intentar resolverlo por su cuenta; los proveedores lo harán según sus contratos.
+  \item \textbf{Roles y autoridad:} la RACI institucional define los roles; el coordinador de incidentes tiene autoridad para aislar sistemas en incidentes de severidad Crítica sin esperar una aprobación superior, e informa de inmediato a la autoridad.
+  \item \textbf{Notificaciones:} la [IES] cumplirá las notificaciones que le sean aplicables según el árbol de decisión del protocolo; quien ejecuta una notificación no es quien la aprueba.
+  \item \textbf{Confidencialidad:} la información de los incidentes es reservada y se comparte solo con quienes la necesitan para su función.
+  \item \textbf{Revisión:} la política y el protocolo se revisan con la frecuencia del nivel de implementación, después de cada incidente grave y cuando cambie la normativa.
+\end{enumerate}
+
+\subsection*{Modelo de resolución de aprobación y designación}
+La resolución de la máxima autoridad contiene: (1) los considerandos con la normativa aplicable (LOPDP; LOTDA, arts.~20-F y 20-G, si corresponde); (2) la aprobación de la política y del protocolo institucional; (3) la designación del coordinador de incidentes y su suplente, del delegado de protección de datos si no existe, del punto de contacto técnico permanente si aplica la LOFC y del responsable de comunicación de crisis; (4) las decisiones previas: postura sobre el pago de rescates, criterio para presentar denuncias, quién autoriza aislar servicios críticos y presupuesto de emergencia para apoyo externo; y (5) la fecha de vigencia.
+
+% =====================================================================
+\Anexo{Cláusulas mínimas para contratos con proveedores}
+\label{anx:clausulas}
+
+Los contratos con proveedores que traten datos personales o alojen servicios críticos de la IES deberían incluir, como mínimo:
+\begin{enumerate}
+  \item Aviso al responsable de cualquier vulneración de la seguridad de los datos personales tan pronto sea posible y, a más tardar, en el término de dos días desde que la conozca (LOPDP, art.~43, inc.~2), con el contenido del art.~27 del Reglamento.
+  \item Punto de contacto técnico permanente del proveedor para la gestión de incidentes (LOTDA, art.~20-I, lit.~e) y canal de seguridad disponible fuera de horario.
+  \item Acceso a los registros y a la información que la IES necesite para investigar un incidente y cumplir sus notificaciones.
+  \item Cooperación en la investigación, entrega de un informe del incidente y preservación de las evidencias.
+  \item Descripción del modelo de responsabilidad compartida: qué controles corresponden al proveedor y cuáles a la IES.
+  \item Devolución o eliminación de los datos al terminar el contrato, con constancia.
+\end{enumerate}
+
+% =====================================================================
+\Anexo{Fichas por rol}
+\label{anx:fichas}
+
+Cada persona con un rol en la RACI recibe una ficha de una página. La Tabla~\ref{tab:fichas_rol} resume su contenido.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contenido de las fichas por rol.}
+  \label{tab:fichas_rol}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.11\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|L{\dimexpr0.29\linewidth-2\tabcolsep}|L{\dimexpr0.28\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Rol} & \textbf{Qué hace} & \textbf{Qué decide y a quién escala} & \textbf{Plantillas y plazos que vigila} \\
+    \hline
+    TEC & Registra, hace el triaje, preserva evidencias, ejecuta el \textit{playbook} & Si es evento o incidente; escala al COO & P1, P5; 15 minutos para registrar, 1 hora para el triaje \\
+    \hline
+    COO & Clasifica, escala, recorre el árbol, coordina la respuesta, cierra & Severidad, aislamiento en incidentes críticos; escala a AUT, DPD y COM & P1, P2; 72 horas de la LOFC \\
+    \hline
+    DPD & Determina si hay vulneración y riesgo, notifica a la SPDP & Causal del art.~24 del Reglamento; informa a AUT & P2, P3; cinco días de la LOPDP \\
+    \hline
+    JUR & Asesora sobre notificaciones, excepciones y denuncia & Recomienda la denuncia; informa a AUT & P3, P4 \\
+    \hline
+    COM & Comunica a los titulares y gestiona la comunicación de crisis & Mensajes y vocería; coordina con DPD & P4; tres días de la LOPDP \\
+    \hline
+    AUT & Aprueba notificaciones y decide la denuncia y el rescate & Decisiones previas de I-2 & Aprobación de P3 y P4 \\
+    \hline
+    PRV & Avisa al responsable, coopera y entrega registros & Activa su procedimiento interno & Dos días para avisar \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+% =====================================================================
+\Anexo{Guía del ejercicio de mesa}
+\label{anx:ejercicio}
+
+\begin{enumerate}
+  \item \textbf{Planificación:} elegir uno o dos escenarios de la tesis y adaptarlos a la IES; fijar fecha y duración de dos a tres horas; invitar a todos los roles de la RACI y a un facilitador que, de preferencia, no forme parte del equipo.
+  \item \textbf{Indicadores definidos de antemano:} tiempo simulado desde el $T_0$ hasta el escalamiento al COO; tiempo hasta cada notificación frente a su plazo; decisiones correctas sobre el total; vacíos detectados (pasos sin responsable, plantillas incompletas, contactos faltantes).
+  \item \textbf{Inyecciones:} hechos nuevos que el facilitador introduce, por ejemplo: \textit{son las 18:00 del viernes antes de un feriado}; \textit{el correo institucional no funciona}; \textit{el coordinador no responde}; \textit{el proveedor confirma la fuga dos días después}; \textit{un medio de comunicación pregunta por el incidente}.
+  \item \textbf{Ejecución:} el facilitador presenta el escenario y las inyecciones; los participantes deciden usando solo el protocolo, las plantillas y el directorio; un observador registra los tiempos y las decisiones.
+  \item \textbf{Reunión posterior inmediata:} qué funcionó, qué falló y qué faltó.
+  \item \textbf{Informe:} indicadores obtenidos, vacíos y acciones de mejora con responsable y fecha.
+  \item \textbf{Ajuste:} actualizar el protocolo y publicar la nueva versión.
+\end{enumerate}
+
+% =====================================================================
+\Anexo{Métricas de operación e informe anual}
+\label{anx:metricas}
+
+Las métricas no forman parte de la validación de la tesis: sirven para que la IES mida su propio protocolo una vez en operación (Tabla~\ref{tab:metricas}). El informe anual a la autoridad presenta estas métricas, los incidentes graves del periodo, las acciones de mejora y su estado, los cambios normativos registrados en la nota de vigencia y el plan del año siguiente.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métricas de operación del protocolo.}
+  \label{tab:metricas}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.34\linewidth-2\tabcolsep}|L{\dimexpr0.47\linewidth-2\tabcolsep}|L{\dimexpr0.18\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Métrica} & \textbf{Cálculo} & \textbf{Frecuencia} \\
+    \hline
+    Incidentes por tipo y severidad & Conteo por categoría de la taxonomía y por severidad & Trimestral \\
+    \hline
+    Tiempo medio de detección & Promedio entre el inicio estimado del incidente y el $T_0$ de detección & Trimestral \\
+    \hline
+    Tiempo medio de respuesta & Promedio entre el $T_0$ de detección y la contención & Trimestral \\
+    \hline
+    Tiempo medio de recuperación & Promedio entre la contención y la restauración del servicio & Trimestral \\
+    \hline
+    Notificaciones dentro del plazo & Notificaciones enviadas antes de su fecha límite sobre el total, en porcentaje & Trimestral \\
+    \hline
+    Ejercicios de mesa realizados & Conteo frente a los que exige el nivel & Anual \\
+    \hline
+    Personal capacitado & Titulares y suplentes de la RACI capacitados sobre el total, en porcentaje & Anual \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}

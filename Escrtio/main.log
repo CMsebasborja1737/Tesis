@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  24 NOV 2026 07:12
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  27 NOV 2026 08:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1301,7 +1301,19 @@ File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgfarrowlength=\dimen300
 \pgfarrowwidth=\dimen301
 \pgfarrowlinewidth=\dimen302
-) (./main.aux
+)
+(c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+braryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+
+(c:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.g
+eometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (./main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
@@ -1483,7 +1495,12 @@ Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by
 
 [8
 
-])
+]
+
+Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
+(spanish)                faked small caps on input line 74.
+
+[9])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
@@ -1492,10 +1509,17 @@ Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 5.
 
-[9] (./main.lot
+[10] (./main.lot
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-)
+
+
+Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
+(spanish)                faked small caps on input line 30.
+
+[11
+
+])
 \tf@lot=\write6
 \openout6 = `main.lot'.
 
@@ -1504,9 +1528,7 @@ LaTeX Info: Redefining \% on input line 1.
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 8.
 
-[10
-
-] (./main.lof
+[12] (./main.lof
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
@@ -1518,7 +1540,7 @@ LaTeX Info: Redefining \% on input line 1.
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 11.
 
-[11
+[13
 
 ] (./main.loi)
 \tf@loi=\write8
@@ -1529,7 +1551,7 @@ Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 14.
 
-[12
+[14
 
 ] (./main.loe)
 \tf@loe=\write9
@@ -1540,7 +1562,7 @@ Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 17.
 
-[13
+[15
 
 ] (./main.loa)
 \tf@loa=\write10
@@ -1551,7 +1573,7 @@ Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 19.
 
-[14
+[16
 
 ]) (./Preliminares/08_Resumen.tex
 Underfull \hbox (badness 8132) in paragraph at lines 6--6
@@ -1563,7 +1585,7 @@ Underfull \hbox (badness 8132) in paragraph at lines 6--6
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 6.
 
-[15
+[17
 
 
 ]
@@ -1576,14 +1598,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 6--6
 Package spanish Warning: Replacing `TU/CenturyGothic(0)/m/sc' by 
 (spanish)                faked small caps on input line 142.
 
-[16
+[18
 
 ] (./Capítulos/01_Introducción.tex
 Capítulo I.
-[17
+
+Underfull \hbox (badness 1028) in paragraph at lines 7--8
+\TU/CenturyGothic(0)/m/sc/12 ciberseguridad y definiciones legales como las de 
+\TU/CenturyGothic(0)/m/it/12 incidente de
+ []
+
+[19
 
 
-] [18] [19]
+] [20] [21] [22]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
 (Font)              scaled to size 10.95116pt on input line 31.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
@@ -1596,93 +1624,147 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
 (Font)              scaled to size 7.99915pt on input line 31.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
 (Font)              scaled to size 5.99936pt on input line 31.
- [20] [21] [22] [23] [24] [25] [26] [27]
+ [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 153.
+(Font)              scaled to size 10.00107pt on input line 186.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 153.
+(Font)              scaled to size 7.00075pt on input line 186.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 153.
+(Font)              scaled to size 5.00053pt on input line 186.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 153.
+(Font)              scaled to size 9.99893pt on input line 186.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 153.
+(Font)              scaled to size 6.99925pt on input line 186.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 153.
- [28] [29] [30])
-(./Capítulos/02_Metodología.tex [31]
+(Font)              scaled to size 4.99947pt on input line 186.
+
+
+LaTeX Warning: Float too large for page by 19.4649pt on input line 208.
+
+[34] [35] [36] [37]) (./Capítulos/02_Metodología.tex [38]
 Capítulo II.
-[32
+[39
 
-] [33] [34] [35] [36] [37] [38] [39]
+] [40] [41] [42] [43] [44] [45] [46] [47] [48]
+Overfull \hbox (2.91222pt too wide) in paragraph at lines 270--270
+[]|\TU/CenturyGothic(0)/b/n/10 Esc.|  
+ []
 
-LaTeX Warning: Float too large for page by 35.76497pt on input line 265.
+[49] [50]
 
-[40] [41] [42]
-Underfull \hbox (badness 1502) in paragraph at lines 318--318
-[][]\TU/CenturyGothic(0)/m/n/10 Registro de fecha y hora de 
+LaTeX Warning: Float too large for page by 80.56485pt on input line 354.
+
+
+Overfull \hbox (1.60164pt too wide) in paragraph at lines 370--370
+[]|\TU/CenturyGothic(0)/m/n/10 Confidencialidad 
+ []
+
+(./Capítulos/02b_Diseño.tex [51] [52] [53] [54] [55] [56] [57] [58] [59]
+[60] [61] [62] [63] [64] [65] [66]
+Overfull \hbox (1.97246pt too wide) in paragraph at lines 418--419
+\TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
 
-Underfull \hbox (badness 1803) in paragraph at lines 320--320
-[][]\TU/CenturyGothic(0)/m/n/10 Contención, erradicación y 
+Overfull \hbox (1.97246pt too wide) in paragraph at lines 426--427
+\TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
-[43] [44] [45] [46]) (./Capítulos/03_Implementación.tex [47]
+[67] [68] [69] [70] [71] [72] [73]) [74] [75])
+(./Capítulos/03_Implementación.tex [76]
 Capítulo III.
-File: Capítulos/fig/fig_ejemplo_2.png Graphic file (type bmp)
-<Capítulos/fig/fig_ejemplo_2.png>
-[48
+[77
 
-]
-File: Capítulos/img/img_ejemplo_2.png Graphic file (type bmp)
-<Capítulos/img/img_ejemplo_2.png>
-Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input
- line 56.
- [49]) (./Capítulos/04_Conclusiones.tex [50]
+] [78]
+Overfull \hbox (5.81464pt too wide) in paragraph at lines 63--63
+[]|\TU/CenturyGothic(0)/b/n/10 Cantidad|  
+ []
+
+) (./Capítulos/04_Conclusiones.tex [79]
 Capítulo IV.
-) (./Capítulos/05_Referencias.tex [51
+) (./Capítulos/05_Referencias.tex [80
 
-] (./main.bbl [52
+] (./main.bbl [81
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 106--109
+Underfull \hbox (badness 10000) in paragraph at lines 113--116
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-1:2023 Information Techn
 ology—
  []
 
 
-Underfull \hbox (badness 1337) in paragraph at lines 106--109
+Underfull \hbox (badness 1337) in paragraph at lines 113--116
 \TU/CenturyGothic(0)/m/sc/12 and Process,” International Organization for Stand
 ardization,
  []
 
-[53]
-Underfull \hbox (badness 10000) in paragraph at lines 121--125
+[82]
+Underfull \hbox (badness 10000) in paragraph at lines 128--132
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-2:2023 Information Techn
 ology—
  []
 
 
-Underfull \hbox (badness 3930) in paragraph at lines 121--125
+Underfull \hbox (badness 3930) in paragraph at lines 128--132
 \TU/CenturyGothic(0)/m/sc/12 to Plan and Prepare for Incident Response,” Intern
 ational
  []
 
 
-Underfull \hbox (badness 5652) in paragraph at lines 127--130
+Underfull \hbox (badness 5652) in paragraph at lines 134--137
 []\TU/CenturyGothic(0)/m/sc/12 ——, “ISO/IEC 27001:2022 Information Security, Cy
 bersecu-
  []
 
-)) (./Capítulos/06_Glosario.tex [54]) [55
+[83])) (./Capítulos/06_Glosario.tex [84] [85
 
 
-] (./Anexos/01_Anexo.tex
+] [86]
+Underfull \hbox (badness 1496) in paragraph at lines 35--36
+[]\TU/CenturyGothic(0)/m/sc/12 Incidente que
+ []
+
+
+Underfull \hbox (badness 2503) in paragraph at lines 35--36
+\TU/CenturyGothic(0)/m/sc/12 afecta la confidencialidad, integridad o disponibi
+lidad de
+ []
+
+[87]) [88] (./Anexos/01_Anexo.tex
 Apéndice A.
-) [56
+[89
 
+
+] [90] [91] [92]
+Apéndice B.
+[93
+
+] [94] [95] [96]
+Apéndice C.
+
+Overfull \hbox (1.08772pt too wide) in paragraph at lines 193--194
+[]\TU/CenturyGothic(0)/b/n/12 Definiciones: \TU/CenturyGothic(0)/m/sc/12 evento
+ de seguridad, incidente de ciberseguridad,
+ []
+
+[97
+
+] [98]
+Apéndice D.
+[99
+
+]
+Apéndice E.
+[100
+
+]
+Apéndice F.
+[101
+
+]
+Apéndice G.
+) [102
 
 ] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
@@ -1697,15 +1779,15 @@ L3 programming layer <2026-09-09>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7298D710A7EEFB8301EC9C27376650DA;11201.
+(rerunfilecheck)             Checksum: DE213049B46EA4AF9BB98CD92AC4EEDF;12961.
  ) 
 Here is how much of TeX's memory you used:
- 31784 strings out of 467696
- 630026 string characters out of 5424019
- 1189368 words of memory out of 5000000
- 60425 multiletter control sequences out of 15000+600000
- 633349 words of font info for 121 fonts, out of 8000000 for 9000
+ 32499 strings out of 467696
+ 646599 string characters out of 5424019
+ 1231752 words of memory out of 5000000
+ 61123 multiletter control sequences out of 15000+600000
+ 633397 words of font info for 127 fonts, out of 8000000 for 9000
  1349 hyphenation exceptions out of 8191
- 101i,12n,121p,2016b,874s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,12n,121p,2385b,884s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (57 pages, 857048 bytes).
+Output written on main.xdv (103 pages, 1810740 bytes).

@@ -1,0 +1,546 @@
+\section{Diseño de la Solución}
+\label{sec:diseno_solucion}
+La solución tiene dos componentes complementarios (Figura~\ref{fig:componentes}). El primero es el \textbf{protocolo de referencia}: el procedimiento que una IES ejecuta cuando ocurre un incidente, escrito con roles genéricos y valores de referencia. El segundo es la \textbf{metodología de implementación}: el camino que una IES recorre para convertir ese protocolo de referencia en su propio protocolo institucional, aprobado, adaptado a su perfil, probado y en operación. Ambos se describen en esta sección; sus modelos, plantillas y procedimientos de respuesta completos están en los anexos.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\small,
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+      caja/.style={draw, thick, rounded corners=2pt, fill=black!6, text width=3.3cm, minimum height=1.1cm, align=center},
+      herr/.style={draw, densely dashed, rounded corners=2pt, text width=5.6cm, minimum height=0.9cm, align=center, font=\footnotesize},
+      flecha/.style={-{Stealth[length=2.5mm]}, thick}
+    ]
+    \node[caja] (ref) {Protocolo de referencia\\{\footnotesize fases, taxonomía, severidad, notificaciones, RACI, \textit{playbooks}, plantillas}};
+    \node[caja, right=1.1cm of ref, fill=black!12] (met) {Metodología de implementación\\{\footnotesize etapas I-0 a I-8}};
+    \node[caja, right=1.1cm of met] (inst) {Protocolo institucional en operación\\{\footnotesize con seguimiento y mejora (I-8)}};
+    \node[herr, below=0.7cm of met] (h) {Herramientas de adaptación: ficha de perfil, reglas de nivel, niveles de implementación y capacidades mínimas};
+    \node[herr, above=0.7cm of met] (p) {Perfil de la IES: tipo, tamaño, modelo tecnológico, equipo de TI y normativa aplicable};
+    \draw[flecha] (ref) -- (met);
+    \draw[flecha] (met) -- (inst);
+    \draw[flecha] (h) -- (met);
+    \draw[flecha] (p) -- (met);
+  \end{tikzpicture}
+  \caption{Componentes de la solución.}
+  \label{fig:componentes}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{figure}
+
+% =====================================================================
+\subsection{Protocolo de referencia}
+\label{sec:protocolo_referencia}
+El protocolo conserva las siete fases de la Tabla~\ref{tab:equivalencia_fases} y les da el contenido técnico necesario para que una persona de TI, un coordinador o un delegado de protección de datos puedan ejecutarlas sin improvisar. Se apoya en cuatro instrumentos: la taxonomía de incidentes, la matriz de severidad, el árbol de decisión de notificaciones y las plantillas. Todos los valores numéricos son de referencia: cada IES los ajusta en la etapa I-3 de la metodología.
+
+\subsubsection{Flujo del protocolo}
+La Figura~\ref{fig:flujo_protocolo} muestra las siete fases. Antes de iniciar los plazos legales, el protocolo decide si lo reportado es un simple evento o un incidente: así evita tratar cada alerta como incidente, pero deja registrada la decisión. El protocolo distingue además dos momentos de inicio: el $T_0$ de detección, cuando existe evidencia razonable de un incidente, desde el cual corren las 72 horas de la LOFC; y el $T_0$ de constancia, cuando se confirma que hay datos personales afectados, desde el cual corre el término de cinco días de la LOPDP. Ambos se registran por separado en la bitácora.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\small,
+      fase/.style={draw, thick, rounded corners=2pt, fill=black!6, text width=3.4cm, minimum height=0.9cm, align=center},
+      decision/.style={draw, thick, diamond, aspect=2.4, fill=white, font=\footnotesize, inner sep=1pt, align=center},
+      nota/.style={draw, densely dashed, align=left, text width=6.9cm, font=\footnotesize, inner sep=4pt, execute at begin node={\hyphenpenalty=10000}},
+      flecha/.style={-{Stealth[length=2.5mm]}, thick}
+    ]
+    \node[nota] (n1) {Política, designaciones, RACI con proveedores, capacidades mínimas del nivel, canal de reporte y canal alterno, directorio fuera de línea, \textit{playbooks}, plantillas, capacitación y ejercicio de mesa.};
+    \node[nota, below=0.4cm of n1] (n2) {Registro del reporte o alerta en la bitácora y triaje inicial.};
+    \node[nota, below=0.4cm of n2] (nd) {Si es solo un evento, se registra la decisión y se cierra. Si es un incidente, se registra el $T_0$ de detección: inician las 72 horas (LOFC).};
+    \node[nota, below=0.4cm of nd] (n3) {Taxonomía, severidad por impacto y urgencia, escalamiento y árbol de notificaciones; $T_0$ de constancia si hay datos personales.};
+    \node[nota, below=0.4cm of n3] (n4) {Preservar evidencias con cadena de custodia, contener según el \textit{playbook}, activar al proveedor, erradicar, recuperar y decidir sobre la denuncia.};
+    \node[nota, below=0.4cm of n4, fill=black!3] (n5) {\textbf{Órgano de control o ente rector:} hasta 72 horas desde el $T_0$ de detección (LOTDA, art.~20-G).\\[2pt]
+      \textbf{SPDP vía SISPDP, organismo de control y CSIRT:} término de cinco días desde el $T_0$ de constancia (LOPDP, art.~43).\\[2pt]
+      \textbf{Titulares, si hay riesgo:} término de tres días (art.~46).};
+    \node[nota, below=0.4cm of n5] (n6) {Informe de cierre; constancias de notificación y evidencias archivadas.};
+    \node[nota, below=0.4cm of n6] (n7) {Revisión posterior, acciones de mejora y nueva versión del protocolo.};
+
+    \node[fase, left=0.6cm of n1] (f1) {1. Preparación};
+    \node[fase, left=0.6cm of n2] (f2) {2. Detección y reporte};
+    \node[decision, left=0.6cm of nd] (d) {¿Evento o\\incidente?};
+    \node[fase, left=0.6cm of n3] (f3) {3. Clasificación y escalamiento};
+    \node[fase, left=0.6cm of n4] (f4) {4. Respuesta};
+    \node[fase, left=0.6cm of n5] (f5) {5. Notificación};
+    \node[fase, left=0.6cm of n6] (f6) {6. Cierre};
+    \node[fase, left=0.6cm of n7] (f7) {7. Lecciones aprendidas};
+
+    \foreach \a/\b in {f1/f2, f2/d, d/f3, f3/f4, f4/f5, f5/f6, f6/f7}
+      \draw[flecha] (\a) -- (\b);
+    \node[font=\footnotesize, right=1pt] at ($(d.south)!0.5!(f3.north)$) {Incidente};
+    \foreach \i in {1,...,7}
+      \draw[densely dotted] (f\i) -- (n\i);
+    \draw[densely dotted] (d) -- (nd);
+    \draw[flecha, densely dashed] (f7.west) -- ++(-0.6,0) |- (f1.west)
+      node[pos=0.25, above, rotate=90, font=\footnotesize] {Mejora continua};
+  \end{tikzpicture}
+  \caption{Flujo del protocolo de gestión y notificación de incidentes.}
+  \label{fig:flujo_protocolo}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{iso27035_2023,nist80061r3,lofc2026,lopdp2021}}
+\end{figure}
+
+\subsubsection{Taxonomía de incidentes}
+El protocolo adopta las categorías de la taxonomía de referencia RSIT \cite{enisa2018taxonomy} y asocia a cada una un procedimiento de respuesta (Tabla~\ref{tab:taxonomia}). La categoría se asigna en la fase 3 y puede cambiar si aparecen hechos nuevos.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Taxonomía de incidentes y procedimiento de respuesta asociado.}
+  \label{tab:taxonomia}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.55\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Categoría (RSIT)} & \textbf{Ejemplos en una IES} & \textbf{\textit{Playbook}} \\
+    \hline
+    Contenido abusivo & Envío masivo de correo no deseado desde una cuenta institucional & PB-1 \\
+    \hline
+    Código malicioso & \textit{Ransomware}, troyanos, programas que roban credenciales & PB-2 \\
+    \hline
+    Obtención de información & Escaneos contra el portal, ingeniería social telefónica & PB-G \\
+    \hline
+    Intento de intrusión & Explotación de una vulnerabilidad del sistema académico o del aula virtual; intentos masivos de inicio de sesión & PB-4 \\
+    \hline
+    Intrusión & Cuenta comprometida de un docente, estudiante o administrador; sistema comprometido & PB-1, PB-4 \\
+    \hline
+    Disponibilidad & Denegación de servicio, sabotaje, caída de un servicio crítico & PB-6 \\
+    \hline
+    Seguridad del contenido de la información & Acceso o modificación no autorizada de calificaciones; fuga o publicación de datos & PB-3 \\
+    \hline
+    Fraude & \textit{Phishing} que suplanta a la IES; uso no autorizado de recursos & PB-1 \\
+    \hline
+    Vulnerable & Sistema expuesto o mal configurado, sin explotación confirmada & PB-4 \\
+    \hline
+    Otro & Lo que no encaja en las anteriores, o un incidente en un proveedor & PB-5, PB-G \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{enisa2018taxonomy}}
+\end{table}
+
+\subsubsection{Matriz de severidad}
+La severidad se calcula combinando el impacto y la urgencia, para que dos personas que clasifican el mismo incidente lleguen al mismo resultado. El impacto se evalúa en dos ejes separados, servicios y datos, porque una indisponibilidad sin datos expuestos y una fuga sin indisponibilidad requieren respuestas distintas; se toma el mayor de ambos (Tabla~\ref{tab:impacto}). La urgencia tiene tres niveles: alta, si el incidente está activo y se propaga o sigue extrayendo datos; media, si está activo pero parcialmente contenido; y baja, si está contenido o terminó. La Tabla~\ref{tab:severidad} combina ambos. La lista de referencia de servicios críticos de una IES comprende el sistema de gestión académica, el aula virtual, el correo y el directorio de usuarios, la matrícula, los pagos, el sitio web y la red del campus; cada IES la ajusta en la etapa I-3 y fija el tiempo máximo tolerable sin cada servicio.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Niveles de impacto de referencia.}
+  \label{tab:impacto}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.15\linewidth-2\tabcolsep}|L{\dimexpr0.46\linewidth-2\tabcolsep}|L{\dimexpr0.38\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Impacto} & \textbf{Eje servicios} & \textbf{Eje datos} \\
+    \hline
+    I4 Crítico & Servicio crítico sin funcionar más allá de su tiempo máximo tolerable, o en periodo crítico (matrícula, exámenes, grados); cuenta de administrador del dominio comprometida & Exposición confirmada de datos sensibles, de categorías especiales o de alto impacto; o más de 1\,000 titulares o del 10~\% de la comunidad \\
+    \hline
+    I3 Alto & Degradación de un servicio crítico; cuenta privilegiada comprometida & Sospecha fundada de exposición de datos personales; o de 100 a 1\,000 titulares \\
+    \hline
+    I2 Medio & Afectación de un servicio no crítico o de menos de 100 usuarios & Datos personales no sensibles de menos de 100 titulares \\
+    \hline
+    I1 Bajo & Sin impacto en servicios, por ejemplo un \textit{phishing} reportado y bloqueado & Sin datos afectados \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Severidad resultante según impacto y urgencia.}
+  \label{tab:severidad}
+  \small
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    \textbf{Impacto \textbackslash{} Urgencia} & \textbf{Alta} & \textbf{Media} & \textbf{Baja} \\
+    \hline
+    I4 Crítico & Crítica & Crítica & Alta \\
+    \hline
+    I3 Alto & Crítica & Alta & Media \\
+    \hline
+    I2 Medio & Alta & Media & Baja \\
+    \hline
+    I1 Bajo & Media & Baja & Baja \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize Regla adicional: la vulneración de datos sensibles o de categorías especiales (Tabla~\ref{tab:niveles_dato}) tiene una severidad mínima Alta.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+La severidad determina el escalamiento, cuyos tiempos dependen además del nivel de implementación de la IES (Tabla~\ref{tab:niveles_impl}). No determina las notificaciones legales, que se deciden con el árbol de la sección siguiente: un incidente de severidad baja puede, aun así, exigir una notificación a la SPDP.
+
+\subsubsection{Árbol de decisión de notificaciones}
+\label{sec:arbol_notificaciones}
+En la fase 3, el coordinador responde las siete preguntas siguientes y registra cada respuesta en la ficha de clasificación; las vuelve a revisar cada vez que aparecen hechos nuevos.
+\begin{enumerate}
+  \item \textbf{¿La IES es sujeto obligado de la LOFC y el incidente cumple los supuestos del art.~20-G?} Si la respuesta es sí, se notifica al órgano de control o al ente rector dentro de las 72 horas desde el $T_0$ de detección. Si es no, o si el criterio aún no está normado, se registra la justificación y se continúa.
+  \item \textbf{¿Hay datos personales afectados en su confidencialidad, integridad o disponibilidad?} Si la respuesta es sí, se registra el $T_0$ de constancia y se continúa; si es no, no aplican las notificaciones de la LOPDP y se registra la justificación.
+  \item \textbf{¿Concurre alguna causal de riesgo del art.~24 del Reglamento?} Datos destruidos o no disponibles, alterados o incompletos, pérdida de control o de acceso, o tratamiento no autorizado. Si concurre, se notifica por el SISPDP a los destinatarios del art.~43 en el término de cinco días desde el $T_0$ de constancia; si no, el delegado firma la justificación, que también es evidencia.
+  \item \textbf{¿La vulneración conlleva un riesgo para los derechos fundamentales de los titulares?} Si la respuesta es sí, se les comunica en el término de tres días.
+  \item \textbf{¿El incidente ocurrió en un proveedor?} Si la respuesta es sí, se exige su aviso formal en el término de dos días y la fecha de ese aviso se evalúa como posible $T_0$ de constancia.
+  \item \textbf{¿La LOFC no aplica, pero la severidad es Alta o Crítica?} Se recomienda un aviso voluntario al CSIRT Nacional, que ayuda a coordinar, a recibir indicadores de compromiso y a alertar a otras instituciones.
+  \item \textbf{¿Hay indicios de delito?} La asesoría jurídica evalúa la denuncia ante la Fiscalía y la autoridad decide.
+\end{enumerate}
+
+\textbf{Cómputo de plazos.} Las 72 horas de la LOFC son horas corridas: un incidente detectado un viernes a las 18:00 debe notificarse a más tardar el lunes a las 18:00, aunque medie un feriado. Los términos de la LOPDP se cuentan en días hábiles \cite{coa2017}. \pendiente{Verificar en el COA desde qué día empieza el cómputo de los términos.} Para cada notificación, la bitácora registra el $T_0$ que la activa, la fecha límite calculada y la fecha real de envío.
+
+\textbf{Pendientes de normativa.} Dos puntos del árbol dependen de normativa no expedida a la fecha de corte: qué incidentes deben notificarse según la LOFC, que precisará el reglamento de gestión y notificación de incidentes, y cuál es el organismo de regulación y control competente para las IES en el art.~43 de la LOPDP. El protocolo los marca para que cada IES los complete en la etapa I-8.
+
+\subsubsection{Fases del protocolo}
+Cada fase se describe con su objetivo, su inicio, su responsable, sus pasos con tiempo objetivo y su registro. Las siglas de los roles son las de la matriz RACI (Tabla~\ref{tab:raci}).
+
+\textbf{Fase 1. Preparación.} Busca que todo lo necesario exista antes del incidente; es el resultado de las etapas I-2 a I-6 de la metodología y se mantiene en la I-8. Responsable: COO. Debe estar listo: (1) política aprobada y designaciones vigentes con suplentes; (2) RACI institucional con el rol de proveedor; (3) capacidades mínimas del nivel (Tabla~\ref{tab:capacidades}); (4) canal formal de reporte publicado y canal alterno fuera de banda; (5) directorio de contactos con copia fuera de línea; (6) \textit{playbooks} seleccionados y plantillas con sus datos fijos; (7) cuenta del SISPDP activa, con credenciales que conozca más de una persona; (8) personal capacitado y ejercicio de mesa del periodo realizado; y (9) decisiones previas registradas sobre el pago de rescates, la denuncia y la autoridad para aislar servicios. Registro: lista de verificación de preparación, revisada cada trimestre y firmada por el COO.
+
+\textbf{Fase 2. Detección y reporte.} Registra todo evento y decide rápido si es un incidente. Inicia con un reporte del personal, un estudiante, un proveedor o un CSIRT, o con una alerta del antivirus, el EDR, la suite en la nube o el SIEM. Responsable: TEC de turno; rinde cuentas el COO. Pasos: (1) registrar el reporte en la plantilla P1 en un máximo de 15 minutos en horario laboral, con identificador, fecha y hora, canal, reportante y descripción; (2) hacer el triaje en un máximo de una hora: verificar si la alerta es real, identificar los sistemas y las cuentas involucradas y preguntar al reportante qué vio y qué hizo; (3) decidir si es un evento o un incidente: es un incidente cuando hay evidencia razonable de que se comprometió o se amenaza la confidencialidad, la integridad o la disponibilidad; (4) si es un incidente, registrar el $T_0$ de detección con la evidencia que lo sustenta; (5) dar al reportante instrucciones de contención inmediata: no apagar el equipo, desconectarlo de la red, no borrar nada y no reenviar el correo sospechoso; y (6) avisar al COO. En el nivel Básico, fuera de horario, el triaje lo hace el contacto de emergencia o el proveedor contratado.
+
+\textbf{Fase 3. Clasificación y escalamiento.} Determina qué tipo de incidente es, qué tan grave es y qué obligaciones activa. Responsable: COO; consultados: TEC y DPD. Pasos: (1) asignar la categoría de la taxonomía; (2) calcular el impacto, la urgencia y la severidad y registrar los datos que los justifican; (3) escalar según la severidad y el nivel: a la AUT, al DPD si hay datos personales y a COM si la severidad es Alta o Crítica; (4) recorrer el árbol de decisión de notificaciones y registrar el $T_0$ de constancia y las fechas límite; (5) si hay datos personales, caracterizar la vulneración: dimensión afectada, carácter temporal, permanente o irreversible, categorías de datos, número aproximado de titulares y presencia de datos sensibles o de menores \cite{spdp2026norma}; (6) activar el \textit{playbook}; y (7) reclasificar cuando aparezcan hechos nuevos, sin mover el $T_0$ original. Tiempo objetivo: clasificación inicial en dos horas desde el $T_0$ en los niveles Intermedio y Avanzado, y en la primera hora hábil en el Básico. Registro: plantilla P2.
+
+\textbf{Fase 4. Respuesta.} Detiene el daño, elimina la causa y restablece los servicios sin destruir la evidencia. Inicia al activarse el \textit{playbook}; en incidentes críticos, la contención puede empezar en la fase 2. Responsable: TEC; rinde cuentas el COO; participan el proveedor, si el incidente está en su plataforma, y JUR. Pasos: (1) preservar antes de contener: abrir la plantilla P5 y capturar, en orden de volatilidad \cite{rfc3227}, la memoria y las conexiones activas si el nivel lo permite, los registros de los sistemas afectados y de la suite en la nube y las copias de los correos o archivos maliciosos, con el \textit{hash} de cada evidencia; (2) contener según el \textit{playbook}; (3) activar al proveedor por su canal de seguridad, pedir sus registros y su informe y dejar constancia de la hora; (4) investigar el vector de entrada, los sistemas y cuentas afectados, los datos consultados o extraídos y desde cuándo ocurre, y actualizar la plantilla P2; (5) erradicar el código malicioso y los accesos persistentes, cerrar la vulnerabilidad y rotar credenciales; (6) recuperar desde respaldos verificados como limpios, comprobar la integridad de los datos restaurados y vigilar con atención reforzada; (7) decidir sobre la denuncia: JUR evalúa y AUT decide; y (8) si la severidad es Alta o Crítica o el incidente es público, activar la comunicación de crisis coordinada con la comunicación a los titulares. En el nivel Básico basta preservar registros y copias con su \textit{hash}; en el Avanzado se agrega la adquisición forense.
+
+\textbf{Fase 5. Notificación.} Cumple cada obligación con el contenido correcto, dentro de su plazo y con constancia. Inicia en paralelo con la fase 4, en cuanto el árbol activa una notificación: no espera a que termine la respuesta. Responsables: el COO ejecuta la notificación de la LOFC, el DPD la de la SPDP y COM la comunicación a los titulares; la AUT rinde cuentas de todas y aprueba cada una antes del envío. Pasos: (1) registrar el calendario de plazos con una alerta interna a la mitad de cada uno; (2) si aplica la LOFC, enviar la sección correspondiente de la plantilla P3 antes de las 72 horas, aunque falte información, e indicar que se completará; (3) presentar la sección de la SPDP por el SISPDP antes del vencimiento del término, informar a los demás destinatarios del art.~43 y guardar la constancia de recepción; (4) enviar la plantilla P4 a los titulares por los canales habituales y, si el correo institucional está comprometido, por un canal alterno documentado; (5) exigir por escrito al proveedor su aviso formal e informe, si corresponde; (6) enviar el aviso voluntario al CSIRT Nacional si corresponde; y (7) enviar notificaciones complementarias si aparecen hechos relevantes. Registro: plantillas P3 y P4, constancias y calendario de plazos.
+
+\textbf{Fase 6. Cierre.} Cierra formalmente el incidente con evidencia completa cuando los servicios están recuperados, la causa erradicada y las notificaciones enviadas. Responsable: COO. Pasos: verificar que no hubo recurrencia en el periodo de vigilancia y que todas las constancias están archivadas; cerrar la cadena de custodia y almacenar las evidencias con su plazo de retención; redactar el informe de cierre con la cronología, la categoría y la severidad final, la causa raíz, los datos y titulares afectados, las acciones, las notificaciones con su fecha límite y su fecha real, el costo estimado y los temas para las lecciones aprendidas; y presentarlo a la AUT.
+
+\textbf{Fase 7. Lecciones aprendidas.} Convierte el incidente en mejoras. Es obligatoria en los incidentes de severidad Alta y Crítica. Responsable: COO; participan los roles que intervinieron. Dentro del plazo que fije la IES, por ejemplo diez días hábiles, se revisa la cronología con enfoque en el proceso y no en culpables: qué funcionó, qué falló, qué faltó, si se cumplieron los plazos, si la severidad fue correcta y si los \textit{playbooks} sirvieron. Cada acción de mejora tiene responsable y fecha; se actualiza el protocolo y se registra la nueva versión en el acta de lecciones aprendidas.
+
+\subsubsection{Matriz RACI de referencia}
+La Tabla~\ref{tab:raci} asigna las actividades del protocolo a roles genéricos, que cada IES hace corresponder con sus cargos en la etapa I-3. Incluye al proveedor o encargado (PRV), porque la mayoría de las IES depende de terceros para el correo, el aula virtual, el sistema académico o los pagos, y si el incidente ocurre en su plataforma la IES no puede detectarlo ni contenerlo sin él. En las instituciones pequeñas, una persona puede asumir varios roles según su nivel (Tabla~\ref{tab:niveles_impl}), con una regla que no admite excepciones: quien ejecuta una notificación no es quien la aprueba.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matriz RACI de referencia del protocolo.}
+  \label{tab:raci}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.37\linewidth-2\tabcolsep}|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Actividad} & \textbf{AUT} & \textbf{COO} & \textbf{TEC} & \textbf{DPD} & \textbf{JUR} & \textbf{COM} & \textbf{PRV} \\
+    \hline
+    Registrar el evento, hacer el triaje y decidir si es un incidente & I & A & R & -- & -- & -- & C \\
+    \hline
+    Clasificar, escalar y recorrer el árbol de notificaciones & I & A/R & C & C & C & -- & -- \\
+    \hline
+    Determinar si hay vulneración de datos personales y riesgo & I & C & C & A/R & C & -- & C \\
+    \hline
+    Preservar evidencias y mantener la cadena de custodia & -- & A & R & -- & C & -- & C \\
+    \hline
+    Contener, erradicar y recuperar & I & A & R & I & -- & -- & R \\
+    \hline
+    Decidir sobre la denuncia penal & A & C & C & C & R & -- & -- \\
+    \hline
+    Notificar al órgano de control o ente rector (72 h) & A & R & C & I & C & I & -- \\
+    \hline
+    Notificar a la SPDP, al organismo de control y al CSIRT (5 días) & A & C & C & R & C & I & -- \\
+    \hline
+    Comunicar a los titulares (3 días) & A & I & -- & C & C & R & -- \\
+    \hline
+    Avisar al responsable de una vulneración en su plataforma (2 días) & I & C & -- & I & -- & -- & R \\
+    \hline
+    Comunicación de crisis con la comunidad y los medios & A & C & -- & C & C & R & -- \\
+    \hline
+    Cerrar el incidente y archivar constancias y evidencias & I & A/R & R & C & -- & -- & -- \\
+    \hline
+    Revisar lecciones aprendidas y actualizar el protocolo & I & A/R & C & C & C & C & C \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize AUT: autoridad institucional; COO: coordinador de incidentes; TEC: equipo técnico de TI; DPD: delegado de protección de datos; JUR: asesoría jurídica; COM: comunicación institucional; PRV: proveedor o encargado. R: ejecuta; A: rinde cuentas; C: es consultado; I: es informado.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsubsection{Procedimientos de respuesta}
+En la práctica, el error más frecuente no es notificar tarde, sino contener mal: apagar un equipo y perder la evidencia en memoria, restaurar respaldos ya cifrados o cambiar una contraseña sin revocar las sesiones abiertas. Por ello, el protocolo incluye siete procedimientos de respuesta (\textit{playbooks}) de una o dos páginas, que indican qué hacer en los primeros 60 minutos, cómo contener, investigar, erradicar y recuperar, qué decisiones de notificación revisar y qué evidencias preservar (Tabla~\ref{tab:playbooks}). Se construyeron con las técnicas de ataque documentadas en MITRE ATT\&CK \cite{mitre2018attack} y, para el \textit{ransomware}, con la guía de CISA \cite{cisa2023ransomware}. Su texto completo está en el Anexo~\ref{anx:playbooks}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Procedimientos de respuesta del protocolo.}
+  \label{tab:playbooks}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.25\linewidth-2\tabcolsep}|L{\dimexpr0.47\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{\textit{Playbook}} & \textbf{Acciones clave de los primeros 60 minutos} & \textbf{Notificaciones que revisa} \\
+    \hline
+    PB-1. Cuenta comprometida o \textit{phishing} & Restablecer la contraseña, revocar sesiones y \textit{tokens}, exigir MFA, preservar los registros de inicio de sesión y de auditoría del buzón & LOPDP si la cuenta accedió a datos personales \\
+    \hline
+    PB-2. \textit{Ransomware} & Aislar los equipos sin apagarlos, desconectar los respaldos en línea, deshabilitar cuentas privilegiadas sospechosas, fotografiar la nota de rescate & LOPDP: la indisponibilidad ya es una vulneración; LOFC si afecta servicios esenciales \\
+    \hline
+    PB-3. Exfiltración o publicación de datos & Confirmar qué se filtró, preservar la publicación, retirar el acceso, estimar titulares y tipos de datos & LOPDP (autoridad y titulares); denuncia \\
+    \hline
+    PB-4. Vulnerabilidad explotada en un sistema expuesto & Retirar o aislar el servicio con autorización del COO, preservar registros, aplicar la corrección o una mitigación temporal & Según los datos y servicios afectados \\
+    \hline
+    PB-5. Incidente en un proveedor de nube & Activar el canal de seguridad del proveedor, pedir registros e informe, proteger las cuentas de la IES en la plataforma & Aviso del encargado (2 días) y LOPDP \\
+    \hline
+    PB-6. Desfiguración del sitio o denegación de servicio & Preservar la página alterada, restaurar desde una versión limpia, activar la protección del proveedor de red & LOFC si afecta servicios esenciales \\
+    \hline
+    PB-G. Genérico & Preservar, contener lo mínimo, investigar y escalar según la severidad & Árbol completo \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{nist80061r3,mitre2018attack,cisa2023ransomware}}
+\end{table}
+
+\subsubsection{Plantillas}
+Las plantillas concentran los registros que demuestran el cumplimiento de los plazos. Son cinco, más el formato del informe de cierre y el del acta de lecciones aprendidas (Tabla~\ref{tab:plantillas}); su versión lista para usarse está en el Anexo~\ref{anx:plantillas}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Plantillas del protocolo y sus campos mínimos.}
+  \label{tab:plantillas}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.24\linewidth-2\tabcolsep}|L{\dimexpr0.75\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Plantilla} & \textbf{Campos mínimos} \\
+    \hline
+    P1. Reporte y bitácora & Identificador; fecha y hora de recepción; canal; reportante; descripción; sistemas y cuentas involucrados; decisión de evento o incidente; $T_0$ de detección; $T_0$ de constancia; registro cronológico de acciones con fecha, hora y autor; estado \\
+    \hline
+    P2. Ficha de clasificación & Categoría; impacto, urgencia y severidad con su justificación; respuestas del árbol de notificaciones; datos personales afectados, categorías y número de titulares; dimensión afectada y carácter; notificaciones activadas con su fecha límite; escalamientos \\
+    \hline
+    P3. Notificación externa & Sección LOFC: los datos que exija el ente rector. Sección SPDP: el contenido del art.~26 del Reglamento (naturaleza y tipo de vulneración, titulares afectados, sistemas vulnerados, causa presunta, volumen y tipos de datos, medidas adoptadas y previstas, evaluación del riesgo), los campos de la norma técnica y el contacto del DPD. Sección CSIRT: indicadores de compromiso y vector \\
+    \hline
+    P4. Comunicación a los titulares & Qué ocurrió y cuándo; qué datos se afectaron; qué hizo la IES; qué se recomienda hacer; contacto para consultas; derechos del titular; lenguaje claro \\
+    \hline
+    P5. Cadena de custodia & Identificador de la evidencia; descripción; origen; fecha y hora de recolección; quién la recolectó; método; \textit{hash}; lugar de almacenamiento; registro de cada transferencia con fecha, hora, quién entrega, quién recibe y motivo \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{reglamentolopdp2023,spdp2026norma,iso27037_2012}}
+\end{table}
+
+\pendiente{Verificar en la Resolución SPDP-SPD-2026-0040-R los campos obligatorios de la notificación y reflejarlos uno por uno en la plantilla P3.}
+
+% =====================================================================
+\subsection{Metodología de implementación}
+\label{sec:metodologia_implementacion}
+La metodología guía a una IES desde no tener un protocolo hasta tenerlo aprobado, adaptado, probado y en operación. Tiene nueve etapas: las cuatro primeras son documentales y pueden hacerse sin tocar los sistemas; las cinco siguientes son operativas y las ejecuta la IES durante la adopción. La adaptación al perfil de cada institución se hace con cuatro herramientas, que se presentan antes que las etapas.
+
+\subsubsection{Herramientas de adaptación}
+\textbf{Herramienta 1: ficha de perfil institucional.} La IES la llena en la etapa I-0 con evidencia de cada respuesta; cada respuesta activa una regla que cambia su nivel o sus obligaciones (Tabla~\ref{tab:ficha_perfil}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ficha de perfil institucional.}
+  \label{tab:ficha_perfil}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.08\linewidth-2\tabcolsep}|L{\dimexpr0.29\linewidth-2\tabcolsep}|L{\dimexpr0.24\linewidth-2\tabcolsep}|L{\dimexpr0.38\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{N.\textsuperscript{o}} & \textbf{Pregunta} & \textbf{Opciones} & \textbf{Qué activa} \\
+    \hline
+    F1 & Tipo de institución & Universidad, escuela politécnica, instituto superior & Informativo \\
+    \hline
+    F2 & Sostenimiento & Público; particular cofinanciado; particular autofinanciado & Público: delegado obligatorio (LOPDP, art.~48), procedimientos obligatorios (LOTDA, art.~20-F) y revisión de la LOFC \\
+    \hline
+    F3 & Usuarios: estudiantes, docentes y personal & Menos de 2\,000; de 2\,000 a 10\,000; más de 10\,000 & Nivel sugerido \\
+    \hline
+    F4 & Modelo tecnológico & Sistemas propios; nube; mixto & Nube o mixto: rol PRV obligatorio y cláusulas con proveedores \\
+    \hline
+    F5 & Equipo de TI & Ninguno o externalizado; de 1 a 3 personas; área con especialistas & Nivel, roles combinables y modelo de guardia \\
+    \hline
+    F6 & Delegado de protección de datos & Propio; externo; no designado & No designado: brecha crítica en I-1 \\
+    \hline
+    F7 & ¿Está en el Catálogo Nacional o presta servicios digitales a terceros? & Sí; no; no se sabe & Sí: régimen de la LOFC. No se sabe: pendiente de normativa y aviso voluntario al CSIRT \\
+    \hline
+    F8 & ¿Trata datos sensibles o de menores? & Sí; no & Sí: severidad mínima Alta y regla de ajuste de nivel \\
+    \hline
+    F9 & ¿Tiene sedes o extensiones? & Sí; no & Sí: contactos y canales por sede \\
+    \hline
+    F10 & ¿Tiene un SGSI o una certificación ISO/IEC 27001? & Sí; en proceso; no & Sí: integrar el protocolo con sus controles (Tabla~\ref{tab:iso27001}) \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\textbf{Herramienta 2: reglas para asignar el nivel.} El nivel se deriva de las respuestas con reglas escritas, para que no dependa de la aspiración de la institución sino de su capacidad real:
+\begin{enumerate}
+  \item \textbf{Básico:} F5 es ninguno o externalizado; o F5 es de 1 a 3 personas y F3 es menos de 2\,000 usuarios.
+  \item \textbf{Intermedio:} F5 es de 1 a 3 personas y F3 es 2\,000 usuarios o más; o F5 es un área con especialistas y F3 es menos de 10\,000 usuarios.
+  \item \textbf{Avanzado:} F5 es un área con especialistas y F3 es más de 10\,000 usuarios; o F7 es sí.
+  \item \textbf{Regla de ajuste:} si F8 es sí, la IES aplica al menos los requisitos del nivel Intermedio en evidencias y respaldos, aunque su nivel general sea Básico.
+\end{enumerate}
+\pendiente{Justificar los cortes de 2\,000 y 10\,000 usuarios con la distribución de la matrícula del SIIES.}
+
+\textbf{Herramienta 3: niveles de implementación.} Cada nivel fija los roles que pueden combinarse, la disponibilidad, los tiempos de escalamiento y los requisitos técnicos (Tabla~\ref{tab:niveles_impl}). Los tiempos y plazos de retención son valores de referencia, que cada IES ajusta en la etapa I-3; los modelos de guardia alternativos (turnos rotativos, un proveedor de seguridad gestionada o un acuerdo de apoyo mutuo entre IES) evitan exigir a un instituto pequeño una guardia propia de 24 horas que incumpliría desde el primer día.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Niveles de implementación.}
+  \label{tab:niveles_impl}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|L{\dimexpr0.24\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Aspecto} & \textbf{Básico} & \textbf{Intermedio} & \textbf{Avanzado} \\
+    \hline
+    Perfil típico & Instituto o IES pequeña; TI de 0 a 3 personas o externalizada; servicios en la nube & IES mediana con área de TI propia & Universidad grande o sujeta a la LOFC, con área de seguridad \\
+    \hline
+    Roles & COO y TEC pueden ser la misma persona; DPD y JUR pueden ser externos & COO con suplente; TEC distinto del COO & Equipo de respuesta formal; COO, TEC, DPD y JUR distintos \\
+    \hline
+    Disponibilidad & Horario laboral más un contacto de emergencia o un proveedor fuera de horario & Guardia rotativa fuera de horario & Guardia de 24 horas, propia o contratada \\
+    \hline
+    Escalamiento al COO de un incidente crítico & 2 horas en horario laboral; siguiente hora hábil fuera de él, salvo contacto de emergencia & 1 hora & 30 minutos \\
+    \hline
+    Registros & Auditoría de la suite en la nube y del cortafuegos; 90 días & Registros centralizados de sistemas críticos; 180 días & SIEM con alertas; 1 año \\
+    \hline
+    Respaldos & Copia aislada; restauración probada al año & Copia aislada o inmutable; pruebas semestrales & Copias inmutables; pruebas trimestrales \\
+    \hline
+    Evidencias & Registros y copias con su \textit{hash} & Además, imágenes de los equipos afectados & Además, capacidad forense propia o contratada \\
+    \hline
+    Ejercicios de mesa & Uno al año & Uno al año con dos escenarios & Dos al año \\
+    \hline
+    Revisión del protocolo & Anual & Anual & Semestral \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize En cualquier nivel: quien ejecuta una notificación no es quien la aprueba, y si la LOFC es aplicable el punto de contacto funciona las 24 horas.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{nistcsf2024}}
+\end{table}
+
+\textbf{Herramienta 4: lista de capacidades mínimas.} Se aplica en la etapa I-1 y se completa en la I-4. Cada capacidad se califica como S (existe y funciona), P (existe pero está incompleta) o N (no existe), con su evidencia (Tabla~\ref{tab:capacidades}). La metodología no implanta herramientas, pero sin estas capacidades una IES detecta tarde, no puede reconstruir qué pasó y no puede demostrar que cumplió un plazo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lista de capacidades mínimas por nivel.}
+  \label{tab:capacidades}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.08\linewidth-2\tabcolsep}|L{\dimexpr0.37\linewidth-2\tabcolsep}|c|c|c|L{\dimexpr0.22\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{N.\textsuperscript{o}} & \textbf{Capacidad} & \textbf{B} & \textbf{I} & \textbf{A} & \textbf{Para qué sirve} \\
+    \hline
+    C1 & Inventario de activos y servicios críticos, con su responsable y el nivel de dato que trata cada uno & Sí & Sí & Sí & Saber qué se afecta y a quién escalar \\
+    \hline
+    C2 & Relojes sincronizados por NTP en servidores y equipos de red & Sí & Sí & Sí & Demostrar las horas y los plazos \\
+    \hline
+    C3 & Auditoría activada en la suite de correo y nube & Sí & Sí & Sí & Detectar cuentas comprometidas \\
+    \hline
+    C4 & Registros centralizados de los sistemas críticos & -- & Sí & Sí & Reconstruir el incidente \\
+    \hline
+    C5 & SIEM o correlación de alertas & -- & -- & Sí & Detección temprana \\
+    \hline
+    C6 & Antivirus o EDR en equipos y servidores & Sí & Sí & Sí & Detectar código malicioso \\
+    \hline
+    C7 & MFA en cuentas privilegiadas y de correo & Sí & Sí & Sí & Prevenir y contener cuentas comprometidas \\
+    \hline
+    C8 & Respaldo aislado o inmutable de los sistemas críticos, con credenciales separadas del directorio institucional (regla 3-2-1-1-0) & Sí & Sí & Sí & Recuperarse de un \textit{ransomware} \\
+    \hline
+    C9 & Prueba de restauración documentada, con el tiempo de recuperación & Anual & Sem. & Trim. & Saber que el respaldo sirve \\
+    \hline
+    C10 & Canal formal de reporte (buzón o formulario dedicado) & Sí & Sí & Sí & Registrar el $T_0$ de detección \\
+    \hline
+    C11 & Canal alterno fuera de banda y directorio de contactos fuera de línea & Sí & Sí & Sí & Coordinar si el correo cae \\
+    \hline
+    C12 & Bitácora con control de integridad & Sí & Sí & Sí & Demostrar el cumplimiento \\
+    \hline
+    C13 & Cláusulas de seguridad y notificación con proveedores & Sí & Sí & Sí & Exigir el aviso en dos días \\
+    \hline
+    C14 & Registros SPF, DKIM y DMARC del dominio de correo & Sí & Sí & Sí & Reducir la suplantación del dominio \\
+    \hline
+    C15 & Cuenta registrada en el SISPDP & Sí & Sí & Sí & Notificar sin demoras \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize B: Básico; I: Intermedio; A: Avanzado. La regla 3-2-1-1-0 pide tres copias, en dos medios distintos, una fuera del sitio, una aislada o inmutable y cero errores en la prueba de restauración.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{nist80061r3,cisa2023ransomware,rfc7489}}
+\end{table}
+
+\subsubsection{Etapas de implementación}
+La Tabla~\ref{tab:etapas} resume las nueve etapas con su responsable, sus productos y su criterio de salida, que es la prueba de que la etapa terminó. A continuación se describen sus pasos, sus diferencias por nivel y sus errores frecuentes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Etapas de la metodología de implementación.}
+  \label{tab:etapas}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.23\linewidth-2\tabcolsep}|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|L{\dimexpr0.35\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Etapa} & \textbf{Resp.} & \textbf{Productos} & \textbf{Criterio de salida} \\
+    \hline
+    I-0. Perfil y aplicabilidad normativa & COO & Ficha de perfil; matriz de obligaciones aplicables; nivel asignado con su regla; lista de proveedores críticos & Cada pregunta tiene respuesta y evidencia, y el nivel se deriva de una regla escrita \\
+    \hline
+    I-1. Diagnóstico de capacidades & COO & Línea base de capacidades; plan de cierre de brechas & Todas las capacidades calificadas con evidencia; cada brecha crítica con responsable y fecha anterior a I-7 \\
+    \hline
+    I-2. Gobierno y aprobación & AUT & Política aprobada; resolución; designaciones; acta de decisiones previas & Documentos firmados y publicados; cada rol de la RACI con una persona nombrada \\
+    \hline
+    I-3. Adaptación del protocolo & COO & Protocolo institucional 1.0 con RACI, directorio, umbrales, plantillas y \textit{playbooks} adaptados & Ningún rol vacío, ningún umbral sin definir y todas las plantillas con sus datos fijos \\
+    \hline
+    I-4. Preparación técnica mínima & TEC & Capacidades del nivel en operación, con evidencias & Capacidades exigidas en S, o en P con plan aprobado por la AUT \\
+    \hline
+    I-5. Capacitación y concienciación & COO & Fichas por rol; campaña; registros de asistencia & Titulares y suplentes de la RACI capacitados; campaña difundida \\
+    \hline
+    I-6. Prueba mediante ejercicio de mesa & COO & Informe del ejercicio; protocolo 1.1 & Plazos legales cumplidos en el ejercicio; cada vacío con acción asignada \\
+    \hline
+    I-7. Puesta en operación & AUT & Disposición de vigencia; canal publicado; bitácora abierta & Vigencia comunicada, canal activo y bitácora abierta \\
+    \hline
+    I-8. Seguimiento y mejora & COO & Métricas trimestrales; informe anual; versiones del protocolo & Etapa permanente; se verifica con el informe anual \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\textbf{I-0. Perfil institucional y aplicabilidad normativa.} Determina qué obligaciones tiene la IES y en qué nivel implementará el protocolo. Pasos: (1) llenar la ficha de perfil con evidencia, por ejemplo el número de usuarios según el sistema académico; (2) determinar la aplicabilidad de la LOFC revisando el Catálogo Nacional y si la IES presta servicios digitales a terceros; si el Catálogo no se ha publicado, registrar \textit{no aplica a la fecha} y programar la revisión en I-8; (3) confirmar la aplicabilidad de la LOPDP, que siempre aplica, e identificar los tratamientos con datos sensibles o de menores; (4) identificar a los proveedores que tratan datos o alojan servicios críticos; (5) asignar el nivel con la Herramienta 2; y (6) presentar el resultado a la AUT. Errores frecuentes: suponer que la LOFC no aplica sin revisar el Catálogo, olvidar a los proveedores en la nube y elegir el nivel por aspiración y no por capacidad.
+
+\textbf{I-1. Diagnóstico de capacidades.} Mide la distancia entre lo que la IES tiene y lo que exige su nivel. Pasos: (1) calificar cada capacidad de la Tabla~\ref{tab:capacidades} con su evidencia, por ejemplo el informe de la última prueba de restauración; (2) revisar la política de seguridad, los procedimientos de TI, las designaciones, los contratos con proveedores y los registros de incidentes de los últimos doce meses, que orientan la elección de \textit{playbooks}; (3) clasificar cada brecha como crítica, si impide detectar, notificar a tiempo o recuperarse; alta, si dificulta investigar o demostrar; o media, si afecta la eficiencia; y (4) asignar a cada brecha un responsable, una fecha y un costo estimado. En el nivel Básico, varias capacidades se cubren con funciones nativas de la suite en la nube. Error frecuente: confundir \textit{tenemos respaldos} con \textit{tenemos un respaldo aislado que restauramos con éxito}.
+
+\textbf{I-2. Gobierno y aprobación.} Da respaldo formal al protocolo. Pasos: (1) redactar la política de gestión de incidentes con el modelo del Anexo~\ref{anx:politica}, que define evento, incidente y vulneración, obliga a reportar al personal, los estudiantes y los proveedores, y otorga al COO autoridad para aislar sistemas en incidentes críticos sin esperar una aprobación superior; (2) aprobarla por resolución de la máxima autoridad; (3) designar al COO y su suplente, al punto de contacto técnico permanente si aplica la LOFC, al DPD si falta y al responsable de comunicación de crisis; (4) fijar las decisiones previas: postura sobre el pago de rescates, criterio para denunciar, quién autoriza aislar servicios críticos y presupuesto de emergencia para apoyo externo; y (5) comunicar la política a la comunidad. En el nivel Básico, una sola resolución contiene la política y las designaciones; en el Avanzado, la política se integra al SGSI. Error frecuente: dejar la decisión sobre el rescate para el momento del incidente.
+
+\textbf{I-3. Adaptación del protocolo.} Convierte el protocolo de referencia en el de la institución. Pasos: (1) ajustar la lista de servicios críticos y fijar su tiempo máximo tolerable en periodo normal y en periodo crítico; (2) ajustar los umbrales de la Tabla~\ref{tab:impacto} a la escala de la IES; (3) reemplazar cada rol de la RACI por un cargo real con su suplente, verificando la separación de funciones; (4) armar el directorio de contactos internos, proveedores, SPDP, CSIRT Nacional, órgano de control y Fiscalía, con teléfono y una alternativa al correo institucional, y guardar una copia fuera de línea; (5) completar los datos fijos de las plantillas; (6) seleccionar los \textit{playbooks} según la tecnología y los incidentes históricos y ajustar sus pasos a las herramientas reales; (7) fijar los tiempos de escalamiento y el modelo de guardia del nivel; y (8) aprobar el protocolo institucional 1.0. En el nivel Básico bastan el \textit{playbook} genérico y los dos más probables. Error frecuente: dejar el correo institucional como único canal del directorio.
+
+\textbf{I-4. Preparación técnica mínima.} Da a la IES la capacidad real de detectar, responder y demostrar. Pasos: (1) cerrar las brechas críticas en este orden: respaldo aislado y su prueba de restauración (C8, C9), canal de reporte (C10), cuenta en el SISPDP (C15), auditoría de la suite (C3), MFA (C7) y NTP (C2); (2) habilitar un buzón o formulario dedicado con respuesta automática y número de caso, publicarlo en el sitio web y en un archivo \texttt{security.txt} \cite{rfc9116}; (3) habilitar el canal alterno con los integrantes de la RACI; (4) habilitar la bitácora con control de acceso y de integridad, por ejemplo un sistema de tickets que no permita borrar entradas; (5) solicitar a cada proveedor crítico su contacto de seguridad e incorporar las cláusulas mínimas del Anexo~\ref{anx:clausulas}, o registrar el compromiso de hacerlo al renovar el contrato; (6) revisar SPF, DKIM y DMARC; y (7) volver a aplicar la lista de capacidades. Error frecuente: dar la etapa por cerrada sin una prueba de restauración real.
+
+\textbf{I-5. Capacitación y concienciación.} Busca que cada persona con un rol sepa qué hacer y que toda la comunidad sepa cómo reportar. Pasos: (1) entregar a cada rol su ficha de una página (Anexo~\ref{anx:fichas}); (2) capacitar por rol: TEC en \textit{playbooks} y cadena de custodia; COO en clasificación, escalamiento y cómputo de plazos; DPD y JUR en la decisión de vulneración, el SISPDP, la comunicación a los titulares y la denuncia; AUT en decisiones previas y aprobación de notificaciones; COM en mensajes tipo y vocería; (3) hacer una campaña para estudiantes, docentes y personal sobre qué reportar, dónde y qué no hacer; (4) confirmar que los proveedores conocen el canal y el plazo de aviso; y (5) registrar la asistencia. En el nivel Básico basta una sesión conjunta; en el Avanzado se agregan simulaciones de \textit{phishing}. Error frecuente: capacitar solo a TI y olvidar a los suplentes.
+
+\textbf{I-6. Prueba mediante ejercicio de mesa.} Comprueba con personas reales que el protocolo funciona. Pasos, según la guía del Anexo~\ref{anx:ejercicio}: (1) elegir uno o dos escenarios de la tesis y adaptarlos; (2) definir de antemano los indicadores: tiempo simulado hasta el escalamiento y hasta cada notificación, decisiones correctas y vacíos detectados; (3) preparar inyecciones, como un incidente un viernes por la noche antes de un feriado, el correo caído, el coordinador ausente, el proveedor que avisa tarde o un medio que pregunta; (4) ejecutar el ejercicio con un facilitador externo al equipo, usando solo el protocolo, las plantillas y el directorio; (5) hacer la reunión posterior; (6) redactar el informe; y (7) publicar el protocolo 1.1. Error frecuente: usar un escenario demasiado fácil y no medir.
+
+\textbf{I-7. Puesta en operación.} Activa formalmente el protocolo. Pasos: emitir la disposición de vigencia; publicar el canal de reporte en el sitio web, el aula virtual y el correo a la comunidad; abrir la bitácora y numerar los incidentes desde 001; comunicar el punto de contacto al ente rector y al CSIRT Nacional si aplica la LOFC; avisar a los proveedores; y programar las revisiones y los ejercicios de I-8. Error frecuente: poner en vigencia el protocolo con brechas críticas abiertas.
+
+\textbf{I-8. Seguimiento y mejora continua.} Mantiene el protocolo vigente y mide su desempeño. Pasos: (1) calcular cada trimestre las métricas de operación: número de incidentes por tipo y severidad, tiempo medio de detección, de respuesta y de recuperación, porcentaje de notificaciones dentro del plazo, ejercicios de mesa realizados y porcentaje del personal capacitado; (2) revisar el protocolo con la frecuencia del nivel, después de cada incidente de severidad Alta o Crítica, cuando cambie la normativa (por ejemplo, al publicarse el reglamento de la LOFC o el Catálogo Nacional) y cuando cambie un proveedor o un sistema crítico; (3) volver a aplicar la ficha de perfil cada año y regresar a I-1 si cambia el nivel; (4) hacer los ejercicios que exige el nivel; y (5) presentar a la AUT un informe anual con las métricas, las mejoras y el plan del año siguiente, según el formato del Anexo~\ref{anx:metricas}. Error frecuente: no actualizar el protocolo cuando cambia la normativa.
+
+% =====================================================================
+\subsection{Relación con los controles de ISO/IEC 27001:2022}
+Muchas IES tienen o construyen un sistema de gestión de seguridad de la información basado en ISO/IEC 27001. Para que puedan integrar el protocolo sin duplicar trabajo, la Tabla~\ref{tab:iso27001} relaciona los controles del Anexo~A de la norma vinculados con la gestión de incidentes con la fase o la capacidad del protocolo que los atiende \cite{iso27001_2022}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Controles de ISO/IEC 27001:2022 atendidos por el protocolo.}
+  \label{tab:iso27001}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.13\linewidth-2\tabcolsep}|L{\dimexpr0.44\linewidth-2\tabcolsep}|L{\dimexpr0.42\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Control} & \textbf{Tema} & \textbf{Elemento del protocolo} \\
+    \hline
+    5.5 & Contacto con las autoridades & Directorio de contactos; fase 5 \\
+    \hline
+    5.6 & Contacto con grupos de interés especial & Aviso voluntario al CSIRT Nacional; acuerdos de apoyo mutuo entre IES \\
+    \hline
+    5.24 & Planificación y preparación de la gestión de incidentes & Fase 1; etapas I-2 a I-6 \\
+    \hline
+    5.25 & Evaluación y decisión sobre eventos de seguridad & Fases 2 y 3; taxonomía y matriz de severidad \\
+    \hline
+    5.26 & Respuesta a incidentes de seguridad & Fase 4; \textit{playbooks} \\
+    \hline
+    5.27 & Aprendizaje de los incidentes & Fase 7; etapa I-8 \\
+    \hline
+    5.28 & Recolección de evidencias & Fase 4; plantilla P5 \\
+    \hline
+    6.8 & Reporte de eventos de seguridad & Canal formal de reporte (C10); campaña de la etapa I-5 \\
+    \hline
+    8.13 & Copias de seguridad de la información & Capacidades C8 y C9 \\
+    \hline
+    8.15 & Registro de eventos & Capacidades C3 y C4 \\
+    \hline
+    8.16 & Actividades de monitoreo & Capacidad C5 \\
+    \hline
+    8.17 & Sincronización de relojes & Capacidad C2 \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{iso27001_2022}}
+\end{table}
