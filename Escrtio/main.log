@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  1 DEC 2026 07:39
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  1 DEC 2026 07:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1652,16 +1652,16 @@ Overfull \hbox (1.99994pt too wide) in paragraph at lines 229--248
  [][] 
  []
 
-[37] [38] [39]) (./Capítulos/02_Metodología.tex [40]
+[37] [38] [39]) (./Capítulos/02_Metodología.tex [40] [41]
 Capítulo II.
-[41
+[42
 
-] [42] [43] [44] [45] [46] [47] [48]
+] [43] [44] [45] [46] [47] [48] [49]
 Overfull \hbox (2.91222pt too wide) in paragraph at lines 256--256
 []|\TU/CenturyGothic(0)/b/n/10 Esc.|  
  []
 
-[49] [50] [51]
+[50] [51] [52]
 
 LaTeX Warning: Float too large for page by 80.56485pt on input line 340.
 
@@ -1670,8 +1670,8 @@ Overfull \hbox (1.60164pt too wide) in paragraph at lines 356--356
 []|\TU/CenturyGothic(0)/m/n/10 Confidencialidad 
  []
 
-(./Capítulos/02b_Diseño.tex [52] [53] [54] [55] [56] [57] [58] [59] [60]
-[61] [62] [63] [64] [65] [66] [67]
+(./Capítulos/02b_Diseño.tex [53] [54] [55] [56] [57] [58] [59] [60] [61]
+[62] [63] [64] [65] [66] [67] [68]
 Overfull \hbox (1.97246pt too wide) in paragraph at lines 412--413
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
@@ -1681,21 +1681,21 @@ Overfull \hbox (1.97246pt too wide) in paragraph at lines 420--421
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
-[68] [69] [70] [71] [72] [73] [74]) [75] [76])
-(./Capítulos/03_Implementación.tex [77]
+[69] [70] [71] [72] [73] [74] [75]) [76] [77])
+(./Capítulos/03_Implementación.tex [78]
 Capítulo III.
-[78
+[79
 
-] [79]
+] [80]
 Overfull \hbox (5.81464pt too wide) in paragraph at lines 63--63
 []|\TU/CenturyGothic(0)/b/n/10 Cantidad|  
  []
 
-) (./Capítulos/04_Conclusiones.tex [80]
+) (./Capítulos/04_Conclusiones.tex [81]
 Capítulo IV.
-) (./Capítulos/05_Referencias.tex [81
+) (./Capítulos/05_Referencias.tex [82
 
-] (./main.bbl [82
+] (./main.bbl [83
 
 
 ]
@@ -1710,7 +1710,7 @@ Underfull \hbox (badness 1337) in paragraph at lines 113--116
 ardization,
  []
 
-[83]
+[84]
 Underfull \hbox (badness 10000) in paragraph at lines 128--132
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-2:2023 Information Techn
 ology—
@@ -1728,16 +1728,16 @@ Underfull \hbox (badness 5652) in paragraph at lines 134--137
 bersecu-
  []
 
-[84]
+[85]
 Underfull \hbox (badness 4899) in paragraph at lines 167--170
 []\TU/CenturyGothic(0)/m/sc/12 Autoridade Nacional de Proteção de Dados, “Resol
 ução
  []
 
-[85])) (./Capítulos/06_Glosario.tex [86] [87
+[86])) (./Capítulos/06_Glosario.tex [87] [88
 
 
-] [88]
+] [89]
 Underfull \hbox (badness 1496) in paragraph at lines 35--36
 []\TU/CenturyGothic(0)/m/sc/12 Incidente que
  []
@@ -1748,40 +1748,40 @@ Underfull \hbox (badness 2503) in paragraph at lines 35--36
 lidad de
  []
 
-[89]) [90] (./Anexos/01_Anexo.tex
+[90]) [91] (./Anexos/01_Anexo.tex
 Apéndice A.
-[91
+[92
 
 
-] [92] [93] [94]
+] [93] [94] [95]
 Apéndice B.
-[95
+[96
 
-] [96] [97]
+] [97] [98]
 Apéndice C.
 
-Overfull \hbox (1.08772pt too wide) in paragraph at lines 191--192
+Overfull \hbox (1.08772pt too wide) in paragraph at lines 193--194
 []\TU/CenturyGothic(0)/b/n/12 Definiciones: \TU/CenturyGothic(0)/m/sc/12 evento
  de seguridad, incidente de ciberseguridad,
  []
 
-[98
+[99
 
-] [99]
+] [100]
 Apéndice D.
-[100
-
-]
-Apéndice E.
 [101
 
 ]
-Apéndice F.
+Apéndice E.
 [102
 
 ]
+Apéndice F.
+[103
+
+]
 Apéndice G.
-) [103
+) [104
 
 ] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
@@ -1807,4 +1807,4 @@ Here is how much of TeX's memory you used:
  1349 hyphenation exceptions out of 8191
  101i,12n,121p,2385b,884s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (104 pages, 1851732 bytes).
+Output written on main.xdv (105 pages, 1866312 bytes).

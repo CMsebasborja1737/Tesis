@@ -18,62 +18,62 @@
 \contentsline {subsection}{\numberline {1.7.7}Comparación con marcos de otros países}{37}{subsection.1.7.7}%
 \contentsline {subsection}{\numberline {1.7.8}Taxonomía de incidentes}{39}{subsection.1.7.8}%
 \contentsline {subsection}{\numberline {1.7.9}Evidencia digital}{39}{subsection.1.7.9}%
-\contentsline {subsection}{\numberline {1.7.10}Roles y matriz RACI}{39}{subsection.1.7.10}%
-\contentsline {subsection}{\numberline {1.7.11}Implementación por niveles}{39}{subsection.1.7.11}%
+\contentsline {subsection}{\numberline {1.7.10}Roles y matriz RACI}{40}{subsection.1.7.10}%
+\contentsline {subsection}{\numberline {1.7.11}Implementación por niveles}{40}{subsection.1.7.11}%
 \contentsline {subsection}{\numberline {1.7.12}Validación de artefactos y ejercicios de mesa}{40}{subsection.1.7.12}%
-\contentsline {chapter}{\numberline {II}Metodología}{41}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Diagnóstico de la Situación Actual}{41}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Requisitos normativos}{41}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Corpus normativo y fecha de corte}{41}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Estudios previos}{44}{subsection.2.1.3}%
-\contentsline {subsection}{\numberline {2.1.4}Caracterización de las IES del Ecuador}{44}{subsection.2.1.4}%
-\contentsline {section}{\numberline {2.2}Área de Estudio}{44}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Metodología de Desarrollo o Implementación}{44}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Técnicas e Instrumentos de Recolección de Información}{48}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Análisis documental normativo}{48}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Caracterización de las IES}{49}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Recorrido de la implementación}{49}{subsection.2.4.3}%
-\contentsline {subsection}{\numberline {2.4.4}Validación por escenarios}{49}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}Matriz de cumplimiento}{51}{subsection.2.4.5}%
-\contentsline {subsection}{\numberline {2.4.6}Limitaciones de la validación}{51}{subsection.2.4.6}%
-\contentsline {subsection}{\numberline {2.4.7}Consideraciones éticas}{52}{subsection.2.4.7}%
-\contentsline {section}{\numberline {2.5}Requerimientos del Proyecto}{52}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Requerimientos Funcionales}{52}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Requerimientos No Funcionales}{52}{subsection.2.5.2}%
-\contentsline {section}{\numberline {2.6}Diseño de la Solución}{52}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Protocolo de referencia}{55}{subsection.2.6.1}%
-\contentsline {subsubsection}{Flujo del protocolo}{55}{subsubsection*.17}%
-\contentsline {subsubsection}{Taxonomía de incidentes}{57}{subsubsection*.19}%
-\contentsline {subsubsection}{Matriz de severidad}{57}{subsubsection*.21}%
-\contentsline {subsubsection}{Árbol de decisión de notificaciones}{59}{subsubsection*.24}%
-\contentsline {subsubsection}{Fases del protocolo}{60}{subsubsection*.25}%
-\contentsline {subsubsection}{Matriz RACI de referencia}{63}{subsubsection*.26}%
-\contentsline {subsubsection}{Procedimientos de respuesta}{63}{subsubsection*.28}%
-\contentsline {subsubsection}{Plantillas}{65}{subsubsection*.30}%
-\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{65}{subsection.2.6.2}%
-\contentsline {subsubsection}{Herramientas de adaptación}{67}{subsubsection*.32}%
-\contentsline {subsubsection}{Etapas de implementación}{68}{subsubsection*.36}%
-\contentsline {subsection}{\numberline {2.6.3}Relación con los controles de ISO/IEC 27001:2022}{75}{subsection.2.6.3}%
-\contentsline {section}{\numberline {2.7}Justificación Técnica}{75}{section.2.7}%
-\contentsline {chapter}{\numberline {III}Implementación, Pruebas y Resultados}{78}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Descripción de la Solución}{78}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Proceso de Implementación}{78}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Pruebas y Validación}{78}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Resultados}{79}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Cronograma y Presupuesto}{79}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Cronograma}{79}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Presupuesto}{80}{subsection.3.5.2}%
-\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{81}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Conclusiones}{81}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Recomendaciones}{81}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Trabajos Futuros}{81}{section.4.3}%
-\contentsline {chapter}{REFERENCIAS}{82}{section*.41}%
-\contentsline {chapter}{GLOSARIO}{87}{chapter*.43}%
+\contentsline {chapter}{\numberline {II}Metodología}{42}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Diagnóstico de la Situación Actual}{42}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Requisitos normativos}{42}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Corpus normativo y fecha de corte}{42}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Estudios previos}{45}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Caracterización de las IES del Ecuador}{45}{subsection.2.1.4}%
+\contentsline {section}{\numberline {2.2}Área de Estudio}{45}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Metodología de Desarrollo o Implementación}{45}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Técnicas e Instrumentos de Recolección de Información}{49}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Análisis documental normativo}{49}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Caracterización de las IES}{50}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Recorrido de la implementación}{50}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Validación por escenarios}{50}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Matriz de cumplimiento}{52}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.6}Limitaciones de la validación}{52}{subsection.2.4.6}%
+\contentsline {subsection}{\numberline {2.4.7}Consideraciones éticas}{53}{subsection.2.4.7}%
+\contentsline {section}{\numberline {2.5}Requerimientos del Proyecto}{53}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Requerimientos Funcionales}{53}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Requerimientos No Funcionales}{53}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Diseño de la Solución}{53}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Protocolo de referencia}{56}{subsection.2.6.1}%
+\contentsline {subsubsection}{Flujo del protocolo}{56}{subsubsection*.17}%
+\contentsline {subsubsection}{Taxonomía de incidentes}{58}{subsubsection*.19}%
+\contentsline {subsubsection}{Matriz de severidad}{58}{subsubsection*.21}%
+\contentsline {subsubsection}{Árbol de decisión de notificaciones}{60}{subsubsection*.24}%
+\contentsline {subsubsection}{Fases del protocolo}{61}{subsubsection*.25}%
+\contentsline {subsubsection}{Matriz RACI de referencia}{64}{subsubsection*.26}%
+\contentsline {subsubsection}{Procedimientos de respuesta}{64}{subsubsection*.28}%
+\contentsline {subsubsection}{Plantillas}{66}{subsubsection*.30}%
+\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{66}{subsection.2.6.2}%
+\contentsline {subsubsection}{Herramientas de adaptación}{68}{subsubsection*.32}%
+\contentsline {subsubsection}{Etapas de implementación}{69}{subsubsection*.36}%
+\contentsline {subsection}{\numberline {2.6.3}Relación con los controles de ISO/IEC 27001:2022}{76}{subsection.2.6.3}%
+\contentsline {section}{\numberline {2.7}Justificación Técnica}{76}{section.2.7}%
+\contentsline {chapter}{\numberline {III}Implementación, Pruebas y Resultados}{79}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Descripción de la Solución}{79}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Proceso de Implementación}{79}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Pruebas y Validación}{79}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Resultados}{80}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Cronograma y Presupuesto}{80}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Cronograma}{80}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Presupuesto}{81}{subsection.3.5.2}%
+\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{82}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Conclusiones}{82}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Recomendaciones}{82}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Trabajos Futuros}{82}{section.4.3}%
+\contentsline {chapter}{REFERENCIAS}{83}{section*.41}%
+\contentsline {chapter}{GLOSARIO}{88}{chapter*.43}%
 \renewcommand {\cftchappresnum }{ANEXO~}
-\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{91}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{95}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{98}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{100}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Fichas por rol}{101}{appendix.E}%
-\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{102}{appendix.F}%
-\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{103}{appendix.G}%
+\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{92}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{96}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{99}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{101}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Fichas por rol}{102}{appendix.E}%
+\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{103}{appendix.F}%
+\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{104}{appendix.G}%
