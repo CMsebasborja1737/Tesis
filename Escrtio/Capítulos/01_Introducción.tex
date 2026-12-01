@@ -217,6 +217,43 @@ La LOPDP, reformada por la LOFC, regula la notificación de vulneraciones de dat
 
 La norma técnica de la SPDP desarrolla tres aspectos que el protocolo debe incorporar \cite{spdp2026norma}. El primero es el canal: las notificaciones a la autoridad se presentan de forma digital a través del Sistema Nacional de Registro de Datos Personales (SISPDP), que emite una constancia de recepción que debe conservarse como evidencia. El segundo es la clasificación: las vulneraciones se caracterizan según afecten la confidencialidad, la integridad o la disponibilidad de los datos, y según su carácter temporal, permanente o irreversible; las vulneraciones de confidencialidad se consideran esencialmente permanentes, y la exposición de datos sensibles o de categorías especiales incrementa el nivel de riesgo. El tercero es la comunicación a los titulares: cuando corresponda, debe ser clara, accesible y oportuna; debe describir la vulneración, su fecha de detección o período estimado, las medidas adoptadas y recomendaciones de protección, y se realiza por los canales habituales de relación con los titulares, de modo que la publicación en medios masivos solo procede si la organización no cuenta con un canal oficial preestablecido. La omisión de las notificaciones constituye una infracción grave conforme a la LOPDP. Por último, el Código Orgánico Integral Penal tipifica delitos informáticos, como el acceso no consentido a un sistema informático y el ataque a la integridad de sistemas informáticos (arts.~229 a 234.1), por lo que un incidente puede dar lugar a una denuncia ante la Fiscalía, para la cual la institución necesita evidencias preservadas \cite{coip2014}.
 
+\subsection{Comparación con marcos de otros países}
+\label{sec:comparacion_internacional}
+La LOFC y la LOPDP siguen una tendencia internacional de convertir la notificación de incidentes en una obligación legal con plazos definidos. La Tabla~\ref{tab:comparacion_internacional} compara el régimen ecuatoriano con los de Chile, la Unión Europea, Brasil y los Estados Unidos, con el fin de identificar qué modelo se le parece más y qué prácticas conviene incorporar al protocolo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparación de plazos de notificación en distintas jurisdicciones.}
+  \label{tab:comparacion_internacional}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.24\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.26\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Norma} & \textbf{Sujetos obligados} & \textbf{Plazos de notificación} & \textbf{Relación con las IES} \\
+    \hline
+    Ecuador: LOFC (LOTDA, art.~20-G) & Sector público en servicios esenciales; prestadores digitales; privados críticos & Una notificación en máximo 72 horas desde la detección & IES públicas; deben tener procedimientos (art.~20-F) \\
+    \hline
+    Ecuador: LOPDP (arts.~43 y 46) & Responsables y encargados & Autoridad: 5 días; titulares: 3 días; encargado: 2 días & Todas las IES \\
+    \hline
+    Chile: Ley 21.663 (art.~9) & Servicios esenciales, incluidos los del Estado, y operadores de importancia vital & Alerta temprana: 3 h; actualización: 72 h (24 h si es operador vital); informe final: 15 días & No las menciona expresamente \\
+    \hline
+    UE: Directiva NIS2 (art.~23) & Entidades esenciales e importantes & Alerta temprana: 24 h; notificación: 72 h; informe final: un mes después & Opcional para centros de enseñanza (art.~2.5) \\
+    \hline
+    UE: RGPD (arts.~33 y 34) & Responsables del tratamiento & Autoridad: 72 h si es posible; interesados: sin dilación si hay alto riesgo & Todas las universidades \\
+    \hline
+    Brasil: Res. CD/ANPD 15/2024 & Controladores de datos & ANPD y titulares: 3 días hábiles & Todas las IES \\
+    \hline
+    EE.\,UU.: CIRCIA (2022) & Infraestructura crítica & Propuesta: 72 h; pago de rescate: 24 h; reglamento aún no vigente & Sin régimen específico \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{lofc2026,lopdp2021,chile2024ciber,nis2_2022,rgpd2016,anpd2024res15,cisa2024circia}}
+\end{table}
+
+En materia de ciberseguridad, la LOFC se asemeja más a la Ley 21.663 de Chile y a la Directiva NIS2: las tres combinan un ente rector, un CSIRT nacional, la protección de servicios esenciales e infraestructura crítica y obligaciones para los prestadores de servicios digitales \cite{lofc2026,chile2024ciber,nis2_2022}. La ley chilena es el referente regional más cercano, porque también incluye entre los servicios esenciales a los provistos por organismos del Estado. La diferencia principal está en los plazos: la LOFC fija una sola notificación de 72 horas, mientras que Chile y la Unión Europea escalonan el reporte en una alerta temprana, una actualización con la evaluación inicial y un informe final \cite{chile2024ciber,nis2_2022}. En protección de datos, la LOPDP sigue el modelo del RGPD (roles de responsable y encargado, notificación a la autoridad y a los titulares, evaluación del riesgo), pero expresa sus plazos en días hábiles, como Brasil, y no en horas \cite{lopdp2021,rgpd2016,anpd2024res15}.
+
+Para el protocolo, el esquema escalonado es el más conveniente: es compatible con la LOFC, porque la primera notificación se envía dentro de las 72 horas aunque falte información; reconoce que en las primeras horas rara vez se conoce el alcance del incidente; y anticipa el contenido probable de la normativa secundaria que debe expedir el ente rector. Por ello, la fase de notificación incorpora un informe final, inspirado en la NIS2 y en la ley chilena, que se presenta cuando la normativa ecuatoriana no fija otro plazo.
+
 \subsection{Taxonomía de incidentes}
 Clasificar los incidentes por tipo permite elegir el procedimiento de respuesta adecuado, comparar incidentes entre periodos y comunicarse con los CSIRT en un lenguaje común. La taxonomía de referencia de incidentes de seguridad (\textit{Reference Security Incident Taxonomy}, RSIT), mantenida por la comunidad de CSIRT con el apoyo de ENISA, agrupa los incidentes en categorías como contenido abusivo, código malicioso, obtención de información, intento de intrusión, intrusión, disponibilidad, seguridad del contenido de la información, fraude y sistemas vulnerables \cite{enisa2018taxonomy}. El protocolo la adopta y asocia cada categoría con un procedimiento de respuesta.
 
