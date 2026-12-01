@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex main"] 1796129065.57121 "main.aux" "main.bbl" "main" 1796129074.93737 0
-  "./referencias.bib" 1796128623 13837 b93604209ba5ac04691a7f118f5fecf6 ""
+["bibtex main"] 1796130146.01414 "main.aux" "main.bbl" "main" 1796130155.82834 0
+  "./referencias.bib" 1796130130 14829 3d5b911e1bb005bebf720cbebeaecc74 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1791940382 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "main.aux" 1796129070 28908 b9d2e6824eb76f6901395ba6be152403 "xelatex"
+  "main.aux" 1796130151 29140 919b8620042c5674b6ffefb8df6d7d59 "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796129072.64553 "main.xdv" "main.pdf" "main" 1796129074.95714 0
-  "main.xdv" 1796129070 1866312 c6636a1d3e5aa981785bc11542ee5604 "xelatex"
+["xdvipdfmx"] 1796130153.43303 "main.xdv" "main.pdf" "main" 1796130155.86585 0
+  "main.xdv" 1796130151 1882760 227bbaac222ccfd2c9c02e58fcf13a57 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796129066.27154 "main.tex" "main.xdv" "main" 1796129074.93877 0
+["xelatex"] 1796130146.73006 "main.tex" "main.xdv" "main" 1796130155.82983 0
   "Anexos/01_Anexo.tex" 1796129047 22461 267052ea531928ccbc71ccf193ab9ffc ""
-  "Capítulos/01_Introducción.tex" 1796129057 51601 cbe7cb89ce2c617d81f7d33e3d650e97 ""
+  "Capítulos/01_Introducción.tex" 1796130130 52413 531ec4a882c103d8c3cd9cefabfffce7 ""
   "Capítulos/02_Metodología.tex" 1795787078 35908 a5cbcbeba88fe85a2fcc7cd1d36191c5 ""
   "Capítulos/02b_Diseño.tex" 1796128623 54533 0bac7b30efc69f4f062ca8a16a5f146c ""
   "Capítulos/03_Implementación.tex" 1795786816 5909 5f6d996dd38127a348ff9df56e2f628b ""
@@ -179,16 +179,16 @@
   "c:/texlive/2026/texmf-dist/web2c/texmf.cnf" 1791922838 43815 bcd8835056a2dfac260166a1c9541261 ""
   "c:/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1791953987 6015433 566c955d6834546559422f7e87be3d82 ""
   "c:/texlive/2026/texmf.cnf" 1791953703 713 e69b156964470283e0530f5060668171 ""
-  "main.aux" 1796129070 28908 b9d2e6824eb76f6901395ba6be152403 "xelatex"
-  "main.bbl" 1796129066 10135 465f1265a180ac72ac6358d6f14031c1 "bibtex main"
-  "main.loa" 1796129070 571 1f059171fa3ef30d4c7fd6e3588a4645 "xelatex"
-  "main.loe" 1796129070 94 cdcc711baf1a58fefc26fb68c7f1de2e "xelatex"
-  "main.lof" 1796129070 500 276e46829528f9064e19530ce40d9763 "xelatex"
-  "main.loi" 1796129070 220 8f403a86bcc1838cdd603ac8eaa2b5aa "xelatex"
-  "main.lot" 1796129070 3988 fe0a2348e89759a1d19223e5b78b778e "xelatex"
-  "main.out" 1796129070 13244 5f76392545485e290ff60c228aad9728 "xelatex"
+  "main.aux" 1796130151 29140 919b8620042c5674b6ffefb8df6d7d59 "xelatex"
+  "main.bbl" 1796130146 11060 31e55e3c012cd08efc12e19530cb6da0 "bibtex main"
+  "main.loa" 1796130151 571 1f059171fa3ef30d4c7fd6e3588a4645 "xelatex"
+  "main.loe" 1796130151 94 cdcc711baf1a58fefc26fb68c7f1de2e "xelatex"
+  "main.lof" 1796130151 500 276e46829528f9064e19530ce40d9763 "xelatex"
+  "main.loi" 1796130151 220 8f403a86bcc1838cdd603ac8eaa2b5aa "xelatex"
+  "main.lot" 1796130151 3988 fe0a2348e89759a1d19223e5b78b778e "xelatex"
+  "main.out" 1796130151 13244 5f76392545485e290ff60c228aad9728 "xelatex"
   "main.tex" 1795785319 7352 45099c9a46a179498ffd26fa08c6a917 ""
-  "main.toc" 1796129070 7027 5f4993be863c194d676d52a230e8912a "xelatex"
+  "main.toc" 1796130151 7027 4d79d9c0591010328b537677313c2226 "xelatex"
   "uti_tfm.sty" 1792676205 25980 314c98703139d5ef427e9b2dde6a3201 ""
   (generated)
   "main.aux"

@@ -14,10 +14,10 @@
 \contentsline {subsection}{\numberline {1.7.3}Gestión de incidentes según ISO/IEC 27035}{33}{subsection.1.7.3}%
 \contentsline {subsection}{\numberline {1.7.4}Respuesta a incidentes según NIST SP 800-61 Rev. 3}{34}{subsection.1.7.4}%
 \contentsline {subsection}{\numberline {1.7.5}Equivalencia de fases entre la metodología y los marcos de referencia}{34}{subsection.1.7.5}%
-\contentsline {subsection}{\numberline {1.7.6}Marco normativo ecuatoriano}{34}{subsection.1.7.6}%
+\contentsline {subsection}{\numberline {1.7.6}Marco normativo ecuatoriano}{36}{subsection.1.7.6}%
 \contentsline {subsection}{\numberline {1.7.7}Comparación con marcos de otros países}{37}{subsection.1.7.7}%
 \contentsline {subsection}{\numberline {1.7.8}Taxonomía de incidentes}{39}{subsection.1.7.8}%
-\contentsline {subsection}{\numberline {1.7.9}Evidencia digital}{39}{subsection.1.7.9}%
+\contentsline {subsection}{\numberline {1.7.9}Evidencia digital}{40}{subsection.1.7.9}%
 \contentsline {subsection}{\numberline {1.7.10}Roles y matriz RACI}{40}{subsection.1.7.10}%
 \contentsline {subsection}{\numberline {1.7.11}Implementación por niveles}{40}{subsection.1.7.11}%
 \contentsline {subsection}{\numberline {1.7.12}Validación de artefactos y ejercicios de mesa}{40}{subsection.1.7.12}%
