@@ -124,6 +124,11 @@ A.~Nelson, S.~Rekhi, M.~Souppaya, and K.~Scarfone, ``Incident response
 A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information
   systems research,'' \emph{MIS Quarterly}, vol.~28, no.~1, pp. 75--105, 2004.
 
+\bibitem{aiken1985}
+L.~R. Aiken, ``Three coefficients for analyzing the reliability and validity of
+  ratings,'' \emph{Educational and Psychological Measurement}, vol.~45, no.~1,
+  pp. 131--142, 1985.
+
 \bibitem{checkpoint2025edu}
 \BIBentryALTinterwordspacing
 {Check Point Research}, ``{Back to School: Cyber Risks Surge as Education
@@ -221,6 +226,16 @@ K.~Peffers, T.~Tuunanen, M.~A. Rothenberger, and S.~Chatterjee, ``A design
   science research methodology for information systems research,''
   \emph{Journal of Management Information Systems}, vol.~24, no.~3, pp. 45--77,
   2007.
+
+\bibitem{escobar2008juicio}
+J.~Escobar-Pérez and �.~Cuervo-Martínez, ``Validez de contenido y juicio de
+  expertos: una aproximación a su utilización,'' \emph{Avances en Medición},
+  vol.~6, pp. 27--36, 2008.
+
+\bibitem{edpb2023breach}
+{European Data Protection Board}, ``Guidelines 9/2022 on personal data breach
+  notification under {GDPR},'' European Data Protection Board, Guidelines
+  Version 2.0, Mar. 2023.
 
 \bibitem{mitre2018attack}
 B.~E. Strom, A.~Applebaum, D.~P. Miller, K.~C. Nickels, A.~G. Pennington, and

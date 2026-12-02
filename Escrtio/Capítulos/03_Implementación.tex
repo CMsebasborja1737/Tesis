@@ -2,22 +2,483 @@
 \label{chap:implementacion}
 
 \section{Descripción de la Solución}
-La solución tiene dos componentes, descritos en la Sección~\ref{sec:diseno_solucion}: el protocolo de referencia de gestión y notificación de incidentes y la metodología para implementarlo en cualquier IES del Ecuador según su perfil. \pendiente{Resumir la versión final de ambos componentes, con los cambios introducidos en la validación.}
+La solución tiene dos componentes, descritos en la Sección~\ref{sec:diseno_solucion}: el protocolo de referencia de gestión y notificación de incidentes y la metodología para implementarlo en cualquier IES del Ecuador según su perfil. La versión que se presenta como final es la 1.1, que incorpora las correcciones de las seis fallas detectadas en el recorrido de la versión 1 y en su revisión (Tabla~\ref{tab:fallas}). En síntesis, la versión final:
+\begin{itemize}
+  \item define el $T_0$ de constancia como el momento de certeza razonable de que hay datos personales afectados y le fija un límite de 72 horas desde el $T_0$ de detección, o la recepción del aviso del proveedor;
+  \item agrega una regla de precedencia a los umbrales de impacto, de modo que un incidente que cumple criterios de dos niveles recibe el mayor;
+  \item fija tres criterios escritos para decidir si una vulneración conlleva un riesgo para los derechos de los titulares;
+  \item establece una regla de prudencia para que las IES públicas notifiquen según el art.~20-G mientras el reglamento no precise los sujetos obligados;
+  \item amplía la pregunta F8 de la ficha de perfil al tratamiento ocasional de datos sensibles; y
+  \item designa un suplente de la AUT y un segundo suplente para aprobar las notificaciones, con lo que la separación de funciones se cumple también en el nivel Básico.
+\end{itemize}
 
 \section{Proceso de Implementación}
 \label{sec:recorrido_implementacion}
-Como el proyecto no interviene en ninguna institución, la implementación se demuestra con dos IES ficticias de perfil distinto, que recorren las etapas I-0 a I-4 de la metodología usando solo este documento y sus anexos: la Universidad Pública del Ejemplo (UPE), una universidad pública mediana con área de TI propia, y el Instituto Superior Particular del Ejemplo (ISPE), un instituto particular pequeño con dos personas de TI y servicios mayormente en la nube. \pendiente{Presentar la ficha de perfil, la matriz de obligaciones, el nivel asignado con su regla, la línea base de capacidades, el plan de cierre de brechas y el protocolo institucional de cada IES, y la tabla de diferencias entre la referencia y cada versión institucional.}
+Como el proyecto no interviene en ninguna institución, la implementación se demuestra con las dos IES ficticias de la Tabla~\ref{tab:ies_ficticias}: la Universidad Pública del Ejemplo (UPE), una universidad pública mediana con área de TI propia, y el Instituto Superior Particular del Ejemplo (ISPE), un instituto particular pequeño con dos personas de TI y servicios en la nube. Cada una recorrió las etapas I-0 a I-4 usando solo este documento y sus anexos, primero con la versión 1 y luego con la versión final. Las etapas I-5 a I-8 dependen de personas reales y se verificaron con su lista de verificación: para cada una existe el modelo que la IES necesita (fichas por rol, guía del ejercicio de mesa y formato del informe anual).
+
+\subsection{Etapa I-0: perfil y aplicabilidad normativa}
+La Tabla~\ref{tab:ficha_ies} presenta la ficha de perfil de cada IES y el nivel que resulta de las reglas escritas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ficha de perfil de las IES ficticias.}
+  \label{tab:ficha_ies}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.08\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{N.\textsuperscript{o}} & \textbf{Pregunta} & \textbf{UPE} & \textbf{ISPE} \\
+    \hline
+    F1 & Tipo de institución & Universidad & Instituto superior \\
+    \hline
+    F2 & Sostenimiento & Público & Particular autofinanciado \\
+    \hline
+    F3 & Usuarios & De 2\,000 a 10\,000 (unos 9\,000) & Menos de 2\,000 (unos 600) \\
+    \hline
+    F4 & Modelo tecnológico & Mixto & Nube \\
+    \hline
+    F5 & Equipo de TI & Área con especialistas & De 1 a 3 personas (dos) \\
+    \hline
+    F6 & Delegado de protección de datos & Propio & Externo \\
+    \hline
+    F7 & Catálogo Nacional o servicios digitales a terceros & No se sabe: el Catálogo no se ha publicado & No \\
+    \hline
+    F8 & Datos sensibles o de menores, aun ocasionales & Sí: fichas médicas y de bienestar & Sí: certificados médicos ocasionales \\
+    \hline
+    F9 & Sedes o extensiones & No & No \\
+    \hline
+    F10 & SGSI o certificación ISO/IEC 27001 & No & No \\
+    \hline
+    \multicolumn{2}{|l|}{\textbf{Nivel asignado}} & \textbf{Intermedio} (regla 2: especialistas y menos de 10\,000 usuarios) & \textbf{Básico} (regla 1), con requisitos del Intermedio en evidencias y respaldos (regla 4) \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+La matriz de obligaciones de la UPE comprende N1, N2, N3, N4, N6, N7 y N8 de la Tabla~\ref{tab:requisitos_normativos}, además de N5, que cumplen sus dos proveedores críticos (correo y aula virtual en la nube). La del ISPE comprende N4, N6 y N8, y N5 para sus tres proveedores críticos (correo, aula virtual y sistema académico); el ISPE no está sujeto a la LOFC y, en los incidentes graves, aplica el aviso voluntario al CSIRT Nacional. Su delegado externo es voluntario, porque como IES particular solo está obligado en los casos del art.~48 de la LOPDP.
+
+El recorrido de la versión 1 reveló dos fallas en esta etapa. En la UPE, la ficha remitía a una ``revisión de la LOFC'' sin regla: el art.~20-G obliga a notificar a las entidades públicas, pero el art.~20-A limita el título a la gestión de servicios esenciales, y la pregunta 1 del árbol permitía registrar una justificación y no notificar mientras el criterio no estuviera normado (falla F1). En el ISPE, la pregunta F8 no indicaba cómo responder ante un tratamiento ocasional de certificados médicos, que son datos de salud y, por tanto, sensibles: según la respuesta, el instituto quedaba o no sujeto a la regla de ajuste (falla F2).
+
+\subsection{Etapas I-1 a I-4: capacidades, gobierno, adaptación y preparación}
+La Tabla~\ref{tab:capacidades_ies} presenta la línea base de capacidades de cada IES, calificada desde su estado inicial declarado, y su estado al cerrar la etapa I-4. Las brechas críticas, las que impiden detectar, notificar a tiempo o recuperarse, se cerraron en el orden que fija la etapa I-4. La única que quedó en P fue C13 en el ISPE, con el plan aprobado por la AUT de incorporar las cláusulas mínimas al renovar cada contrato, como admite el criterio de salida de la etapa.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Capacidades mínimas de las IES ficticias antes y después de la etapa I-4.}
+  \label{tab:capacidades_ies}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.46\linewidth-2\tabcolsep}|c|c|c|c|}
+    \hline
+    \textbf{Capacidad} & \textbf{UPE inicial} & \textbf{UPE I-4} & \textbf{ISPE inicial} & \textbf{ISPE I-4} \\
+    \hline
+    C1. Inventario de activos con nivel de dato & P & S & N & S \\
+    \hline
+    C2. Relojes sincronizados & S & S & S & S \\
+    \hline
+    C3. Auditoría de la suite de correo y nube & S & S & S & S \\
+    \hline
+    C4. Registros centralizados & P & S & -- & -- \\
+    \hline
+    C5. SIEM & -- & -- & -- & -- \\
+    \hline
+    C6. Antivirus o EDR & S & S & S & S \\
+    \hline
+    C7. MFA en cuentas privilegiadas y de correo & P & S & P & S \\
+    \hline
+    C8. Respaldo aislado o inmutable & P & S & N & S \\
+    \hline
+    C9. Prueba de restauración (semestral en ambas) & N & S & N & S \\
+    \hline
+    C10. Canal formal de reporte & N & S & N & S \\
+    \hline
+    C11. Canal alterno y directorio fuera de línea & N & S & N & S \\
+    \hline
+    C12. Bitácora con control de integridad & N & S & N & S \\
+    \hline
+    C13. Cláusulas con proveedores & P & S & N & P \\
+    \hline
+    C14. SPF, DKIM y DMARC & P & S & P & S \\
+    \hline
+    C15. Cuenta en el SISPDP & N & S & N & S \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize S: existe y funciona; P: existe pero está incompleta; N: no existe; --: no exigida en el nivel.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+En la etapa I-2, ambas IES obtuvieron con los modelos del Anexo~\ref{anx:politica} su política, su resolución, sus designaciones y el acta de decisiones previas, entre ellas no pagar rescates. En la etapa I-3, al reemplazar los roles de la RACI por cargos, el ISPE asignó al jefe de TI como COO y al analista de TI como TEC y suplente del COO; el DPD y la asesoría jurídica son externos y COM corresponde a la secretaría general. Aquí aparecieron otras dos fallas de la versión 1. La primera: el modelo de resolución no designaba un suplente de la AUT. Si el rector no respondía, nadie fuera del área de TI podía aprobar una notificación, y en un instituto con dos personas de TI la separación de funciones (RNF10) quedaba en riesgo (falla F6). La segunda: al ajustar los umbrales de impacto a su escala, los criterios absolutos y porcentuales se contradecían. En el ISPE, el 10~\% de la comunidad son 60 titulares, de modo que una fuga de entre 60 y 99 titulares era a la vez I2 e I4. En la UPE, el 10~\% son 900 titulares, y una fuga de entre 900 y 1\,000 era a la vez I3 e I4 (falla F3). Con las correcciones, el ISPE designó al vicerrector académico como suplente de la AUT y al coordinador académico como segundo suplente; la UPE designó al vicerrector administrativo y al procurador.
+
+La Tabla~\ref{tab:diferencias_ies} muestra en qué se diferencian los protocolos institucionales resultantes. Cada diferencia se deriva de una regla escrita.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diferencias entre los protocolos institucionales de las IES ficticias.}
+  \label{tab:diferencias_ies}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.21\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Aspecto} & \textbf{UPE} & \textbf{ISPE} & \textbf{Regla que lo deriva} \\
+    \hline
+    Nivel & Intermedio & Básico con ajuste & Herramienta 2, reglas 1, 2 y 4 \\
+    \hline
+    Roles & COO con suplente; TEC distinto del COO & COO y TEC combinables; DPD y JUR externos & Tabla~\ref{tab:niveles_impl}, roles \\
+    \hline
+    Fuera de horario & Guardia rotativa & Contacto de emergencia y proveedor & Tabla~\ref{tab:niveles_impl}, disponibilidad \\
+    \hline
+    Escalamiento crítico & 1 hora & 2 horas en horario laboral & Tabla~\ref{tab:niveles_impl}, escalamiento \\
+    \hline
+    Registros & Centralizados; 180 días & Suite y cortafuegos; 90 días & Tabla~\ref{tab:niveles_impl}, registros \\
+    \hline
+    Respaldos & Aislado; prueba semestral & Aislado; prueba semestral & Nivel Intermedio; regla 4 en el ISPE \\
+    \hline
+    Evidencias & Con imágenes de equipos & Con imágenes de equipos & Nivel Intermedio; regla 4 en el ISPE \\
+    \hline
+    LOFC & Regla de prudencia del art.~20-G y punto de contacto de 24 horas & No aplica; aviso voluntario al CSIRT & F2 y F7; pregunta 1 del árbol \\
+    \hline
+    Delegado & Obligatorio & Voluntario, externo & F2 y F6 \\
+    \hline
+    Proveedores críticos & Dos, con cláusulas & Tres, cláusulas al renovar & F4; capacidad C13 \\
+    \hline
+    Umbral del 10~\% & 900 titulares & 60 titulares & Tabla~\ref{tab:impacto}, regla de precedencia \\
+    \hline
+    Ejercicios de mesa & Uno al año con dos escenarios & Uno al año & Tabla~\ref{tab:niveles_impl}, ejercicios \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
 
 \section{Pruebas y Validación}
 \label{sec:pruebas_validacion}
-El protocolo institucional de cada IES ficticia se aplica a los escenarios A, B y C, con sus condiciones adversas, y se completa la matriz de cumplimiento. \pendiente{Presentar el recorrido fase por fase de cada escenario con su línea de tiempo, las plantillas completadas y la matriz de cumplimiento.}
+El protocolo institucional de cada IES se aplicó a los escenarios de la Tabla~\ref{tab:escenarios} con las condiciones adversas definidas en la Sección~\ref{sec:metodologia_dsr}. Cada escenario se recorrió primero con la versión 1 y después con la versión final. Las tablas de esta sección presentan el recorrido con la versión final e indican dónde falló la versión 1. Las fechas corresponden al calendario de 2026, con los feriados nacionales del 2 y el 3 de noviembre y del 25 de diciembre; los términos se cuentan con la lectura más estricta, en la que el día del $T_0$ cuenta como primer día si es hábil.
+
+\subsection{Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}
+Una funcionaria de bienestar estudiantil ingresó sus credenciales en un sitio falso. El viernes 30 de octubre, antes de dos días de feriado, la cuenta descargó 1\,200 expedientes de estudiantes, algunos con fichas médicas. Condiciones adversas: (a) detección un viernes a las 18:00 antes de un feriado, (c) coordinador de vacaciones y (e) activación simultánea de la LOFC y la LOPDP (Tabla~\ref{tab:escenario_a}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Recorrido del escenario A en la UPE.}
+  \label{tab:escenario_a}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.16\linewidth-2\tabcolsep}|L{\dimexpr0.57\linewidth-2\tabcolsep}|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Momento} & \textbf{Hecho y decisión} & \textbf{Rol} & \textbf{Registro} \\
+    \hline
+    Vie. 30-oct, 17:40 & La auditoría de la suite alerta un inicio de sesión desde otro país y una descarga masiva & TEC & Alerta (C3) \\
+    \hline
+    18:00 & El técnico de guardia registra el reporte & TEC & P1 \\
+    \hline
+    18:50 & El triaje confirma el acceso indebido: es un incidente. $T_0$ de detección; vencen las 72 horas el lun. 2-nov, 18:50 & TEC & P1 \\
+    \hline
+    19:10 & El COO está de vacaciones: se escala a su suplente, dentro de la hora del nivel & TEC & P1 \\
+    \hline
+    19:15 & PB-1: se preservan los registros, se restablece la contraseña, se revocan las sesiones y se exige MFA & TEC & P5, P1 \\
+    \hline
+    19:40 & Clasificación: intrusión; impacto I4 (datos de salud y más de 1\,000 titulares); urgencia media; severidad Crítica. Certeza razonable de datos personales afectados: $T_0$ de constancia & COO & P2 \\
+    \hline
+    19:40 & Árbol: pregunta 1, sí, por la regla de prudencia (la versión 1 no permitía decidir, F1); pregunta 3, sí: acceso no autorizado; pregunta 4, sí, por el criterio (a), datos de salud (la versión 1 no tenía regla, F4). Fechas límite: titulares, jue. 5-nov; SPDP, lun. 9-nov & COO, DPD & P2, calendario \\
+    \hline
+    Sáb. 31-oct, 12:00 & La AUT aprueba por el canal alterno y el suplente del COO envía al MINTEL la sección LOFC de P3 & COO & P3, constancia \\
+    \hline
+    Mié. 4-nov, 10:00 & COM envía P4 a los titulares por el correo institucional, que no está comprometido; aprobó la AUT & COM & P4 \\
+    \hline
+    Mié. 4-nov, 16:00 & El DPD presenta la vulneración por el SISPDP, con copia al CSIRT; aprobó la AUT & DPD & P3, constancia \\
+    \hline
+    Jue. 5-nov & JUR recomienda la denuncia por acceso no consentido y la AUT la aprueba & JUR, AUT & P1 \\
+    \hline
+    Vie. 27-nov & Se envía el informe final al MINTEL, dentro del mes desde la notificación inicial & COO & P3 \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Escenario B: \textit{ransomware} en el ISPE}
+El lunes 16 de noviembre, una secretaria encuentra los archivos del servidor de secretaría cifrados y una nota de rescate que afirma que los datos fueron extraídos. El servidor contiene los expedientes de matrícula de los 600 estudiantes, entre ellos algunos certificados médicos. Condiciones adversas: (b) el atacante usó una cuenta administradora, por lo que el correo institucional no es confiable, y (c) el coordinador está con licencia médica (Tabla~\ref{tab:escenario_b}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Recorrido del escenario B en el ISPE.}
+  \label{tab:escenario_b}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.16\linewidth-2\tabcolsep}|L{\dimexpr0.57\linewidth-2\tabcolsep}|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Momento} & \textbf{Hecho y decisión} & \textbf{Rol} & \textbf{Registro} \\
+    \hline
+    Lun. 16-nov, 07:30 & La secretaria llama a TI; el analista registra el reporte & TEC & P1 \\
+    \hline
+    07:50 & PB-2: aísla el servidor sin apagarlo, desconecta las copias en línea (ya cifradas), deshabilita la cuenta administradora y fotografía la nota & TEC & P5, P1 \\
+    \hline
+    08:00 & $T_0$ de detección. El COO no está disponible: el analista asume como su suplente, combinación que admite el nivel Básico. Por el riesgo sobre el correo, la coordinación pasa al canal alterno & TEC & P1 \\
+    \hline
+    08:30 & Escalamiento a la AUT por teléfono, dentro de las dos horas del nivel & TEC & P1 \\
+    \hline
+    09:00 & Clasificación: código malicioso; datos de 600 titulares, el 100~\% de la comunidad: I4 por la regla de precedencia (la versión 1 daba I3 por número e I4 por porcentaje, F3); urgencia media; severidad Crítica. $T_0$ de constancia por la indisponibilidad de los datos & TEC & P2 \\
+    \hline
+    09:00 & Árbol: pregunta 1, no aplica la LOFC; pregunta 3, sí: datos no disponibles; pregunta 4, sí, por el criterio (a): no puede descartarse la extracción de certificados médicos (la versión 1 no tenía regla, F4); pregunta 6, aviso voluntario al CSIRT. Fechas límite: titulares, mié. 18-nov; SPDP, vie. 20-nov & TEC, DPD & P2, calendario \\
+    \hline
+    Mar. 17-nov, 10:00 & Aviso voluntario al CSIRT Nacional con los indicadores de compromiso & TEC & P3 \\
+    \hline
+    Mar. 17-nov, 14:00 & Restauración desde la copia aislada del viernes 13; se aplica la decisión previa de no pagar el rescate & TEC & P1 \\
+    \hline
+    Mar. 17-nov, 15:00 & COM envía P4 por el aula virtual y por mensajes de texto, no por el correo; aprobó la AUT & COM & P4 \\
+    \hline
+    Mié. 18-nov & JUR externo recomienda la denuncia y la AUT la aprueba & JUR, AUT & P1 \\
+    \hline
+    Jue. 19-nov, 11:00 & El DPD externo presenta la vulneración por el SISPDP; aprobó la AUT & DPD & P3, constancia \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Escenario C: acceso indebido al aula virtual en el proveedor del ISPE}
+Un tercero accedió a la base de datos del aula virtual del ISPE, alojada por un proveedor de nube. La base contiene nombres, cédulas, correos, calificaciones, contraseñas cifradas con \textit{hash} y archivos subidos por los estudiantes, entre ellos certificados médicos que justifican faltas. Condición adversa: (d) el proveedor avisa el último día de su término de dos días (Tabla~\ref{tab:escenario_c}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Recorrido del escenario C en el ISPE.}
+  \label{tab:escenario_c}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.16\linewidth-2\tabcolsep}|L{\dimexpr0.57\linewidth-2\tabcolsep}|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Momento} & \textbf{Hecho y decisión} & \textbf{Rol} & \textbf{Registro} \\
+    \hline
+    Vie. 18-dic, 17:30 & El proveedor envía su aviso formal al buzón de seguridad y llama al contacto de emergencia: hubo acceso a la base del aula virtual y ya está contenido. $T_0$ de detección y $T_0$ de constancia: la recepción del aviso es su límite (la versión 1 permitía esperar el informe forense, que llega el 4 de enero, F5) & PRV, COO & P1 \\
+    \hline
+    18:00 & El COO registra el reporte y pide al proveedor sus registros y su informe; se fuerza el cambio de contraseñas del aula virtual & COO & P1, P5 \\
+    \hline
+    Lun. 21-dic, 08:30 & Clasificación en la primera hora hábil: seguridad del contenido; impacto I4 (datos sensibles expuestos); urgencia baja; severidad Alta & COO & P2 \\
+    \hline
+    08:30 & Árbol: pregunta 1, no aplica la LOFC; pregunta 3, sí: acceso no autorizado; pregunta 4, sí, por los criterios (a), datos sensibles y credenciales, y (b), datos en poder de un tercero (la versión 1 no tenía regla, F4); pregunta 5, sí; pregunta 6, aviso voluntario al CSIRT. Fechas límite: titulares, mar. 22-dic; SPDP, jue. 24-dic & COO, DPD & P2, calendario \\
+    \hline
+    Lun. 21-dic, 12:00 & Aviso voluntario al CSIRT Nacional & COO & P3 \\
+    \hline
+    Lun. 21-dic, 16:00 & COM envía P4 por el correo institucional, no por el aula virtual comprometida; aprobó la AUT & COM & P4 \\
+    \hline
+    Mar. 22-dic, 15:00 & El DPD externo presenta la vulneración por el SISPDP; la IES notifica como responsable aunque el incidente ocurrió en el encargado; aprobó la AUT & DPD & P3, constancia \\
+    \hline
+    Lun. 4-ene-2027 & Llega el informe forense del proveedor; se envía una notificación complementaria a la SPDP & DPD & P3 \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Plazos y márgenes}
+La Tabla~\ref{tab:margenes} reúne las notificaciones de los tres escenarios con su fecha límite, su envío y el margen restante. Ninguna venció. El margen mínimo de una notificación legal de la IES fue de un día hábil: la comunicación a los titulares en los tres escenarios y la notificación a la SPDP en el escenario B. Con la versión 1, en el escenario C la IES podía registrar el $T_0$ de constancia con el informe forense del 4 de enero. Su fecha límite habría pasado al 8 de enero, nueve días hábiles después de la que resulta de la versión final, y la notificación se habría presentado fuera del término sin incumplir ninguna regla escrita.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Notificaciones de los escenarios y margen frente a su plazo.}
+  \label{tab:margenes}
+  \footnotesize
+  \begin{tabular}{|c|L{\dimexpr0.25\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.23\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Esc.} & \textbf{Notificación} & \textbf{Fecha límite} & \textbf{Envío} & \textbf{Margen} \\
+    \hline
+    A & MINTEL (LOFC, 72 h) & Lun. 2-nov, 18:50 & Sáb. 31-oct, 12:00 & 54 h 50 min \\
+    \hline
+    A & Titulares (3 días) & Jue. 5-nov & Mié. 4-nov & 1 día hábil \\
+    \hline
+    A & SPDP (5 días) & Lun. 9-nov & Mié. 4-nov & 3 días hábiles \\
+    \hline
+    A & Informe final al MINTEL & Lun. 30-nov & Vie. 27-nov & 1 día hábil \\
+    \hline
+    B & Titulares (3 días) & Mié. 18-nov & Mar. 17-nov & 1 día hábil \\
+    \hline
+    B & SPDP (5 días) & Vie. 20-nov & Jue. 19-nov & 1 día hábil \\
+    \hline
+    C & Aviso del proveedor a la IES (2 días) & Vie. 18-dic & Vie. 18-dic & Cumple, sin margen \\
+    \hline
+    C & Titulares (3 días) & Mar. 22-dic & Lun. 21-dic & 1 día hábil \\
+    \hline
+    C & SPDP (5 días) & Jue. 24-dic & Mar. 22-dic & 2 días hábiles \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \noindent{\footnotesize Los avisos voluntarios al CSIRT Nacional (escenarios B y C) no tienen plazo legal. El aviso del proveedor es una obligación del encargado, no de la IES.\par}
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+Las cinco condiciones adversas se resolvieron con una regla escrita. La detección antes de un feriado (a) se resolvió con el cómputo separado de las 72 horas corridas y de los términos en días hábiles. El correo comprometido (b), con el canal alterno (C11) y el envío de P4 por otro canal habitual. El coordinador ausente (c), con su suplente. El aviso tardío del proveedor (d), con el $T_0$ de constancia fijado a la recepción de su aviso. Y la activación simultánea de la LOFC y la LOPDP (e), con responsables distintos para cada notificación y un calendario de plazos único.
+
+\subsection{Plantilla completada}
+Como muestra de los registros que produce el recorrido, la Tabla~\ref{tab:p2_escenario_a} presenta la ficha de clasificación (P2) del escenario A.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ficha de clasificación P2 del escenario A.}
+  \label{tab:p2_escenario_a}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.69\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Campo} & \textbf{Contenido} \\
+    \hline
+    Categoría & Intrusión: cuenta comprometida; seguridad del contenido de la información \\
+    \hline
+    Impacto en servicios & I1: ningún servicio crítico se interrumpió \\
+    \hline
+    Impacto en datos & I4: datos de salud de estudiantes y 1\,200 titulares, por encima de 1\,000 y del 10~\% de la comunidad \\
+    \hline
+    Urgencia y severidad & Media: activo y parcialmente contenido al clasificar. Severidad Crítica \\
+    \hline
+    Árbol & Pregunta 1: sí (regla de prudencia, supuesto a del art.~20-G); 2: sí; 3: sí (tratamiento no autorizado); 4: sí (criterio a); 5: no; 6: no aplica; 7: sí (acceso no consentido) \\
+    \hline
+    Vulneración & Confidencialidad; permanente; datos de identificación, académicos y de salud; 1\,200 titulares; hay datos sensibles \\
+    \hline
+    Notificaciones activadas & MINTEL, lun. 2-nov, 18:50 (COO); titulares, jue. 5-nov (COM); SPDP y CSIRT, lun. 9-nov (DPD) \\
+    \hline
+    Escalamientos & Suplente del COO, 19:10, por teléfono; AUT, 19:45, por el canal alterno; DPD y COM, 19:50 \\
+    \hline
+    \textit{Playbook} & PB-1 \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Matriz de cumplimiento}
+La Tabla~\ref{tab:matriz_obligaciones} relaciona cada obligación legal con el elemento del protocolo que la atiende. Las fases de ISO/IEC 27035-1 y las funciones del CSF 2.0 se relacionan en la Tabla~\ref{tab:equivalencia_fases}, y los controles de ISO/IEC 27001 en la Tabla~\ref{tab:iso27001}. La Tabla~\ref{tab:cobertura} resume la cobertura por grupo según la Ecuación~\ref{eq:cobertura}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matriz de cumplimiento de las obligaciones legales.}
+  \label{tab:matriz_obligaciones}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.42\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Obligación} & \textbf{Fase o actividad} & \textbf{Plantilla o modelo} \\
+    \hline
+    N1. Procedimientos de gestión de incidentes & Protocolo completo; etapa I-2 & Política y resolución \\
+    \hline
+    N2. Notificación en 72 horas (LOFC) & Árbol, pregunta 1; fase 5, paso 2 & P3, sección LOFC \\
+    \hline
+    N3. Punto de contacto permanente & Etapa I-2, paso 3; etapa I-7 & Resolución; directorio \\
+    \hline
+    N4. Notificación a la SPDP en cinco días & Árbol, preguntas 2 y 3; fase 5, paso 3 & P3, sección SPDP; P1 \\
+    \hline
+    N5. Aviso del encargado en dos días & Árbol, pregunta 5; fase 4, paso 3; fase 5, paso 5 & Cláusulas mínimas; P1 \\
+    \hline
+    N6. Comunicación a los titulares en tres días & Árbol, pregunta 4; fase 5, paso 4 & P4 \\
+    \hline
+    N7. Delegado de protección de datos & Ficha, pregunta F6; etapa I-2, paso 3 & Resolución \\
+    \hline
+    N8. Constancia de recepción & Fase 5, paso 3; fase 6 & P3, aprobación; P1 \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cobertura de requisitos por grupo.}
+  \label{tab:cobertura}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.46\linewidth-2\tabcolsep}|c|c|c|}
+    \hline
+    \textbf{Grupo de requisitos} & \textbf{Total} & \textbf{Atendidos} & \textbf{Cobertura} \\
+    \hline
+    Obligaciones de la LOFC y la LOPDP (Tabla~\ref{tab:requisitos_normativos}) & 8 & 8 & 100~\% \\
+    \hline
+    Fases de ISO/IEC 27035-1:2023 & 5 & 5 & 100~\% \\
+    \hline
+    Funciones del CSF 2.0 (NIST SP 800-61 Rev.~3) & 6 & 6 & 100~\% \\
+    \hline
+    Controles de incidentes de ISO/IEC 27001:2022 & 12 & 12 & 100~\% \\
+    \hline
+    Requerimientos funcionales (Tabla~\ref{tab:requerimientos_funcionales}) & 16 & 16 & 100~\% \\
+    \hline
+    \textbf{Total} & \textbf{47} & \textbf{47} & \textbf{100~\%} \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+La cobertura fue del 100~\% ya en la versión 1. Este resultado confirma lo que advierte la Sección~\ref{sec:metodologia_dsr}: la matriz comprueba que el protocolo está completo, pero no que funcione. Las seis fallas aparecieron en el recorrido y en los escenarios, no en la matriz.
+
+\subsection{Juicio de expertos}
+El juicio de expertos se aplica a la versión final con el instrumento del Anexo~\ref{anx:expertos}. \pendiente{Aplicar el cuestionario a tres a cinco expertos, presentar el coeficiente V de Aiken de cada ítem y criterio, y registrar como fallas los ítems con $V < 0{,}70$ y las observaciones pertinentes, con su corrección.}
 
 \section{Resultados}
-\pendiente{Presentar los indicadores de la Tabla~\ref{tab:indicadores_validacion}: productos de implementación por perfil, diferencias derivadas de reglas, margen mínimo frente a cada plazo legal, decisiones no resueltas en la primera versión y en la final, fallas detectadas con su corrección y cobertura de requisitos.}
+La Tabla~\ref{tab:resultados_indicadores} presenta el valor de cada indicador de la Tabla~\ref{tab:indicadores_validacion} en la versión 1 y en la final.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados de los indicadores de validación.}
+  \label{tab:resultados_indicadores}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.24\linewidth-2\tabcolsep}|L{\dimexpr0.26\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Indicador} & \textbf{Versión 1} & \textbf{Versión final} & \textbf{Estado de la meta} \\
+    \hline
+    Productos de implementación & 12 de 12 por IES; criterios de salida cumplidos: 3 de 5 en cada IES (fallaron I-0 e I-3) & 12 de 12 por IES; criterios de salida: 5 de 5 en cada IES & Cumplida \\
+    \hline
+    Diferenciación por perfil & 12 diferencias; 9 con regla: la de la LOFC (F1) y las de respaldos y evidencias del ISPE (F2) dependían de una interpretación & 12 de 12 diferencias con su regla & Cumplida \\
+    \hline
+    Margen frente a los plazos legales & En el escenario C, la notificación a la SPDP podía vencer & Ningún plazo vencido; margen mínimo de 1 día hábil & Cumplida \\
+    \hline
+    Decisiones no resueltas & 6: dos en cada escenario & 0 & Cumplida \\
+    \hline
+    Fallas corregidas & 6 detectadas & 6 corregidas y documentadas & Cumplida \\
+    \hline
+    Cobertura de requisitos & 47 de 47 (100~\%) & 47 de 47 (100~\%) & Cumplida \\
+    \hline
+    Validez según expertos & -- & \pendiente{resultado} & Pendiente \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+La Tabla~\ref{tab:fallas} documenta cada falla, dónde se detectó y cómo se corrigió. Las fallas F3, F4, F5 y F6 también fueron señaladas en la revisión externa de la versión 1.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fallas detectadas en la versión 1 y su corrección.}
+  \label{tab:fallas}
+  \footnotesize
+  \begin{tabular}{|c|L{\dimexpr0.17\linewidth-2\tabcolsep}|L{\dimexpr0.35\linewidth-2\tabcolsep}|L{\dimexpr0.38\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{ID} & \textbf{Dónde} & \textbf{Falla} & \textbf{Corrección} \\
+    \hline
+    F1 & I-0 de la UPE; escenario A & No había regla para decidir si una IES pública debe notificar según el art.~20-G mientras el reglamento no precise los sujetos & Regla de prudencia en la pregunta 1 del árbol y en la pregunta F2 de la ficha \\
+    \hline
+    F2 & I-0 del ISPE & La pregunta F8 no decía cómo tratar los datos sensibles ocasionales & F8 pregunta por el tratamiento, aunque sea ocasional \\
+    \hline
+    F3 & I-3 de ambas IES; escenario B & Los umbrales absolutos y porcentuales de impacto daban dos niveles para el mismo incidente & Regla de precedencia: se asigna el mayor nivel (Tabla~\ref{tab:impacto}) \\
+    \hline
+    F4 & Escenarios A, B y C & No había regla para decidir si existe riesgo para los derechos de los titulares & Tres criterios escritos, una excepción y la regla de la duda en la pregunta 4 del árbol \\
+    \hline
+    F5 & Escenario C & El $T_0$ de constancia ``cuando se confirma'' permitía postergar el término de cinco días & Certeza razonable, con un límite de 72 horas desde la detección o la recepción del aviso del proveedor \\
+    \hline
+    F6 & I-3 del ISPE & La AUT no tenía suplente; en el nivel Básico, la separación de funciones quedaba en riesgo & Suplente de la AUT y segundo suplente que no ejecuta notificaciones (fase 5, RACI y etapa I-2) \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+En conjunto, los resultados muestran tres cosas. Primero, que la metodología produce protocolos distintos para IES distintas y que cada diferencia sale de una regla escrita, no de una opinión. Segundo, que el protocolo final permite cumplir todos los plazos aun en condiciones desfavorables, aunque con un margen mínimo de un día hábil, lo que indica que la comunicación a los titulares es el plazo más exigente. Tercero, que las fallas de la versión 1 no eran vacíos de contenido, porque la matriz de cumplimiento ya daba el 100~\%, sino decisiones sin regla. Este tipo de falla solo aparece al recorrer el protocolo con casos concretos. La validación sigue siendo analítica: la prueba con personal real corresponde a cada IES en su ejercicio de mesa (etapa I-6).
 
 \section{Cronograma y Presupuesto}
 \subsection{Cronograma}
-El proyecto se ejecuta en quince semanas, del 19 de octubre de 2026 al 29 de enero de 2027, con cuatro hitos de revisión con la tutora. La Tabla~\ref{tab:cronograma} presenta las actividades por semana; el cronograma se ajustó en la semana 6 para incorporar la metodología de implementación y la nueva validación, sin modificar la fecha de entrega.
+El proyecto se ejecuta en quince semanas, del 19 de octubre de 2026 al 29 de enero de 2027, con cuatro hitos de revisión con la tutora. La Tabla~\ref{tab:cronograma} presenta las actividades por semana; el cronograma se ajustó en la semana 6 para incorporar la metodología de implementación y la nueva validación, y en la semana 7 para incorporar el juicio de expertos, sin modificar la fecha de entrega.
 
 \begin{table}[htbp]
   \centering
@@ -38,7 +499,7 @@ El proyecto se ejecuta en quince semanas, del 19 de octubre de 2026 al 29 de ene
     \hline
     Diseño de la metodología de implementación: etapas I-0 a I-8 y herramientas de adaptación (OE3) & 8 a 10 & Metodología v1 \\
     \hline
-    Recorrido de la implementación con las dos IES ficticias y validación por escenarios y matriz de cumplimiento (OE4) & 10 a 12 & Informe de validación; versiones finales \\
+    Recorrido de la implementación con las dos IES ficticias, validación por escenarios, matriz de cumplimiento y juicio de expertos (OE4) & 10 a 13 & Informe de validación; versiones finales \\
     \hline
     Redacción de los Capítulos III y IV y de los anexos & 11 a 14 & Documento completo \\
     \hline
@@ -83,5 +544,5 @@ El proyecto no requiere infraestructura ni licencias y no tiene financiamiento e
   \end{tabular}
   \par\normalsize\raggedright
   \elaboradopor{Teobaldo Sebastián Borja Luque}
-  \fuente{Elaboración propia con valores de referencia}
+  \fuente{Elaboración propia}
 \end{table}

@@ -162,7 +162,7 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
     \hline
     4. Demostración & Recorrido de la implementación con dos IES ficticias de perfil distinto y aplicación del protocolo resultante a tres escenarios con condiciones adversas. & OE4 & Semanas 10 y 11 \\
     \hline
-    5. Evaluación & Matriz de cumplimiento, medición de los indicadores, corrección de las fallas detectadas y nuevo recorrido. & OE4 & Semanas 11 y 12 \\
+    5. Evaluación & Matriz de cumplimiento, medición de los indicadores, corrección de las fallas detectadas, nuevo recorrido y juicio de expertos. & OE4 & Semanas 11 a 13 \\
     \hline
     6. Comunicación & Resultados, conclusiones y recomendaciones de adopción; documento final. & -- & Semanas 12 a 15 \\
     \hline
@@ -198,6 +198,8 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas y lista de verificación por fase & Tres incidentes en las IES ficticias & Semanas 10 y 11 \\
     \hline
     Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, ISO/IEC 27001, LOFC y LOPDP & Semanas 11 y 12 \\
+    \hline
+    Juicio de expertos & Cuestionario con escala de 1 a 4 (Anexo~\ref{anx:expertos}) & De 3 a 5 expertos académicos o profesionales, a título personal & Semanas 12 y 13 \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -257,7 +259,7 @@ El protocolo institucional de cada IES ficticia se aplica a tres escenarios de i
     \hline
     A & UPE & Credenciales de un funcionario comprometidas por \textit{phishing}; la cuenta descarga expedientes de estudiantes, algunos con datos de salud & Clasificación con la taxonomía y la matriz de severidad; $T_0$ de detección y de constancia; árbol de notificaciones; término de cinco días ante la SPDP y de tres días ante los titulares; plazo de 72 horas si la LOFC es aplicable \\
     \hline
-    B & ISPE & \textit{Ransomware} que cifra el sistema académico y sus copias en línea & Contención sin perder evidencia; recuperación según exista o no un respaldo aislado; roles combinados; decisión sobre si hubo vulneración de datos personales y sobre la denuncia \\
+    B & ISPE & \textit{Ransomware} que cifra el servidor de archivos de secretaría, con los expedientes de matrícula, y sus copias en línea & Contención sin perder evidencia; recuperación según exista o no un respaldo aislado; roles combinados; decisión sobre si hubo vulneración de datos personales y sobre la denuncia \\
     \hline
     C & ISPE & Acceso indebido a la base de datos del aula virtual, alojada por un proveedor de nube & Activación del proveedor; término de dos días del encargado; $T_0$ de constancia a partir del aviso del proveedor; comunicación cuando la IES no controla el sistema \\
     \hline
@@ -280,11 +282,25 @@ C_g\,(\%) = \frac{r_g}{R_g} \times 100
 
 Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un elemento del protocolo y $R_g$ el total de requisitos del grupo. La matriz comprueba que el protocolo esté completo, pero no que funcione; por eso se complementa con los indicadores de implementación y de escenarios de la Tabla~\ref{tab:indicadores_validacion}, que sí pueden fallar.
 
+\subsection{Juicio de expertos}
+\label{sec:juicio_expertos}
+Como el autor diseña tanto el protocolo como los escenarios que lo validan, la versión final se somete además a un juicio de expertos breve, que aporta una evaluación externa \cite{escobar2008juicio}. Participan de tres a cinco expertos académicos o profesionales con al menos cinco años de experiencia en ciberseguridad, gestión de incidentes o protección de datos personales. Participan a título personal: evalúan el documento, no representan a ninguna IES y no se les pide información de sus instituciones, por lo que el juicio no contradice la regla de no contactar a las IES.
+
+Cada experto recibe el protocolo de referencia, la metodología de implementación y un cuestionario (Anexo~\ref{anx:expertos}) que califica cada componente según cuatro criterios: pertinencia, claridad, suficiencia y aplicabilidad. Usa una escala de 1 (no cumple) a 4 (cumple totalmente) y deja observaciones abiertas. El acuerdo entre expertos se mide con el coeficiente V de Aiken de cada ítem (Ecuación~\ref{eq:aiken}) \cite{aiken1985}.
+
+\begin{equation}
+\label{eq:aiken}
+V = \frac{S}{n\,(c-1)}, \qquad S = \sum_{i=1}^{n} (r_i - l)
+\end{equation}
+\addeqtolist{Coeficiente V de Aiken}
+
+Donde $r_i$ es la calificación del experto $i$, $l$ la calificación mínima de la escala (1), $c$ el número de categorías (4) y $n$ el número de expertos. $V$ varía entre 0 y 1. Se adopta como criterio de aceptación $V \geq 0{,}70$: cada ítem por debajo de ese valor y cada observación pertinente se tratan como una falla, se corrigen en el protocolo o en la metodología y se documentan con las demás fallas de la validación.
+
 \subsection{Limitaciones de la validación}
-La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, y los indicadores se eligieron para poder fallar. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
+La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, los indicadores se eligieron para poder fallar y la versión final se somete a un juicio de expertos externos al proyecto. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
 
 \subsection{Consideraciones éticas}
-El proyecto no accede a los sistemas ni a la información interna de ninguna institución: la caracterización usa cifras agregadas de fuentes oficiales, sin identificar ni evaluar a IES concretas. Los escenarios de validación utilizan únicamente instituciones y datos ficticios.
+El proyecto no accede a los sistemas ni a la información interna de ninguna institución: la caracterización usa cifras agregadas de fuentes oficiales, sin identificar ni evaluar a IES concretas. Los escenarios de validación utilizan únicamente instituciones y datos ficticios. Los expertos del juicio participan de forma voluntaria y con consentimiento informado; sus calificaciones se reportan de forma agregada, sin identificarlos.
 
 \section{Requerimientos del Proyecto}
 Los requerimientos se derivan de los estándares de referencia, de la normativa ecuatoriana y de los hallazgos de la literatura; se complementarán con las brechas que identifique el diagnóstico.

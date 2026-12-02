@@ -26,7 +26,7 @@ Las plantillas se presentan con sus campos; cada IES completa los datos fijos (n
   \hline
   $T_0$ de detección & Fecha, hora y evidencia que lo sustenta \\
   \hline
-  $T_0$ de constancia & Fecha, hora y evidencia de que hay datos personales afectados \\
+  $T_0$ de constancia & Fecha, hora y evidencia de la certeza razonable de que hay datos personales afectados; a más tardar, 72 horas después del $T_0$ de detección o la recepción del aviso del proveedor \\
   \hline
   Registro cronológico & Una fila por acción: fecha y hora, acción, autor, referencia a la evidencia \\
   \hline
@@ -61,6 +61,8 @@ La bitácora solo admite nuevas entradas: una corrección se registra como una e
   \hline
   Causal de riesgo (Reglamento, art.~24) & Causal que concurre o justificación firmada por el DPD de que no concurre ninguna \\
   \hline
+  Riesgo para los titulares (pregunta 4) & Criterio (a), (b) o (c) que concurre, o justificación firmada por el DPD de que no hay riesgo \\
+  \hline
   Notificaciones activadas & Destinatario, fecha límite y responsable de cada una \\
   \hline
   Escalamientos realizados & A quién, hora y medio \\
@@ -88,7 +90,7 @@ La bitácora solo admite nuevas entradas: una corrección se registra como una e
   \hline
   Sección CSIRT & Indicadores de compromiso (direcciones, dominios, \textit{hashes}), vector de entrada y técnicas observadas \\
   \hline
-  Aprobación & Nombre y firma de quien aprueba, distinto de quien ejecuta; fecha y hora de envío; constancia de recepción \\
+  Aprobación & Nombre, cargo y firma de quien aprueba (AUT, su suplente o el segundo suplente), distinto de quien ejecuta; fecha y hora de envío; constancia de recepción \\
   \hline
 \end{tabular}
 \par}
@@ -153,7 +155,7 @@ Cada procedimiento indica qué hacer, en orden, y remite a las fases del protoco
   \item \textbf{Contención:} eliminar las reglas de reenvío y las aplicaciones OAuth no autorizadas; bloquear el dominio o la dirección del sitio falso; buscar y retirar el mismo correo de otros buzones.
   \item \textbf{Investigación:} qué consultó, descargó o reenvió la cuenta desde el primer acceso indebido; si tenía acceso a sistemas con datos personales, como el sistema académico o los expedientes.
   \item \textbf{Erradicación y recuperación:} verificar que no hay otras cuentas comprometidas por la misma campaña; revisar la política DMARC; alertar a la comunidad.
-  \item \textbf{Notificación:} si la cuenta accedió a datos personales, recorrer las preguntas 2 a 4 del árbol de decisión; el $T_0$ de constancia es el momento en que se confirma ese acceso.
+  \item \textbf{Notificación:} si la cuenta accedió a datos personales, recorrer las preguntas 2 a 4 del árbol de decisión; el $T_0$ de constancia es el momento en que hay certeza razonable de ese acceso y, a más tardar, 72 horas después del $T_0$ de detección si no puede descartarse.
   \item \textbf{Evidencias:} registros de inicio de sesión, auditoría del buzón, copia del correo de \textit{phishing} con sus encabezados.
 \end{enumerate}
 
@@ -173,7 +175,7 @@ Cada procedimiento indica qué hacer, en orden, y remite a las fases del protoco
 \begin{enumerate}
   \item \textbf{Indicadores:} datos de la IES publicados en un sitio, un foro o una red social; transferencias inusuales; aviso de un proveedor, de un CSIRT o de un tercero.
   \item \textbf{Primeros 60 minutos:} capturar la publicación con fecha y hora; preservar los registros de acceso; retirar el acceso que permitió la extracción.
-  \item \textbf{Si ocurrió en un proveedor:} activar su canal de seguridad y registrar la hora; proteger las cuentas de la IES en la plataforma (contraseñas, MFA, accesos administrativos); pedir sus registros y su informe; exigir su aviso formal en el término de dos días y evaluar esa fecha como $T_0$ de constancia.
+  \item \textbf{Si ocurrió en un proveedor:} activar su canal de seguridad y registrar la hora; proteger las cuentas de la IES en la plataforma (contraseñas, MFA, accesos administrativos); pedir sus registros y su informe; exigir su aviso formal en el término de dos días; su recepción marca, a más tardar, el $T_0$ de constancia.
   \item \textbf{Investigación:} confirmar qué se filtró; estimar el número de titulares y el nivel de los datos (Tabla~\ref{tab:niveles_dato}); determinar el origen.
   \item \textbf{Notificación:} recorrer el árbol completo; la IES notifica como responsable aunque el incidente haya ocurrido en el encargado; solicitar la remoción del contenido al sitio que lo publica; evaluar la denuncia.
   \item \textbf{Evidencias:} captura de la publicación, registros de acceso, comunicaciones con el proveedor.
@@ -199,7 +201,7 @@ Para los tipos de incidente sin procedimiento específico (por ejemplo, denegaci
 \end{enumerate}
 
 \subsection*{Modelo de resolución de aprobación y designación}
-La resolución de la máxima autoridad contiene: (1) los considerandos con la normativa aplicable (LOPDP; LOTDA, arts.~20-F y 20-G, si corresponde); (2) la aprobación de la política y del protocolo institucional; (3) la designación del coordinador de incidentes y su suplente, del delegado de protección de datos si no existe, del punto de contacto técnico permanente si aplica la LOFC y del responsable de comunicación de crisis; (4) las decisiones previas: postura sobre el pago de rescates, criterio para presentar denuncias, quién autoriza aislar servicios críticos y presupuesto de emergencia para apoyo externo; y (5) la fecha de vigencia.
+La resolución de la máxima autoridad contiene: (1) los considerandos con la normativa aplicable (LOPDP; LOTDA, arts.~20-F y 20-G, si corresponde); (2) la aprobación de la política y del protocolo institucional; (3) la designación del coordinador de incidentes y su suplente, del suplente de la autoridad con delegación para aprobar notificaciones y de un segundo suplente que no ejecute notificaciones, del delegado de protección de datos si no existe, del punto de contacto técnico permanente si aplica la LOFC y del responsable de comunicación de crisis; (4) las decisiones previas: postura sobre el pago de rescates, criterio para presentar denuncias, quién autoriza aislar servicios críticos y presupuesto de emergencia para apoyo externo; y (5) la fecha de vigencia.
 
 % =====================================================================
 \Anexo{Cláusulas mínimas para contratos con proveedores}
@@ -240,7 +242,7 @@ Cada persona con un rol en la RACI recibe una ficha de una página. La Tabla~\re
     \hline
     COM & Comunica a los titulares y gestiona la comunicación de crisis & Mensajes y vocería; coordina con DPD & P4; tres días de la LOPDP \\
     \hline
-    AUT & Aprueba notificaciones y decide la denuncia y el rescate & Decisiones previas de I-2 & Aprobación de P3 y P4 \\
+    AUT & Aprueba notificaciones y decide la denuncia y el rescate; si no responde, aprueba su suplente & Decisiones previas de I-2 & Aprobación de P3 y P4 antes de la mitad de cada plazo \\
     \hline
     PRV & Avisa al responsable, coopera y entrega registros & Activa su procedimiento interno & Dos días para avisar \\
     \hline
@@ -298,3 +300,46 @@ Las métricas no forman parte de la validación de la tesis: sirven para que la 
   \elaboradopor{Teobaldo Sebastián Borja Luque}
   \fuente{Elaboración propia}
 \end{table}
+
+% =====================================================================
+\Anexo{Instrumento del juicio de expertos}
+\label{anx:expertos}
+
+El experto recibe el protocolo de referencia, la metodología de implementación y este cuestionario, junto con un formulario de consentimiento informado. Califica cada ítem de 1 a 4 según cuatro criterios: \textbf{pertinencia}, si el elemento responde al problema y a la normativa; \textbf{claridad}, si una persona con el rol correspondiente puede entenderlo sin ayuda; \textbf{suficiencia}, si contiene lo necesario para tomar la decisión o hacer la tarea; y \textbf{aplicabilidad}, si una IES del perfil indicado podría ejecutarlo con sus recursos. La escala es: 1, no cumple; 2, cumple poco; 3, cumple en gran medida; y 4, cumple totalmente. Cada ítem tiene un espacio para observaciones.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ítems del cuestionario de juicio de expertos.}
+  \label{tab:items_expertos}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.10\linewidth-2\tabcolsep}|L{\dimexpr0.62\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Ítem} & \textbf{Elemento evaluado} & \textbf{Sección} \\
+    \hline
+    E1 & Las siete fases del protocolo y sus pasos & Sección~\ref{sec:protocolo_referencia} \\
+    \hline
+    E2 & La taxonomía y la matriz de severidad, con su regla de precedencia & Tablas~\ref{tab:taxonomia} a~\ref{tab:severidad} \\
+    \hline
+    E3 & El árbol de decisión de notificaciones, incluidas la regla de riesgo para los titulares y la regla de prudencia de la LOFC & Sección~\ref{sec:arbol_notificaciones} \\
+    \hline
+    E4 & El cómputo de plazos y la definición de los $T_0$ de detección y de constancia & Sección~\ref{sec:arbol_notificaciones} \\
+    \hline
+    E5 & La matriz RACI, los suplentes y la separación de funciones & Tabla~\ref{tab:raci} \\
+    \hline
+    E6 & Los procedimientos de respuesta (\textit{playbooks}) & Anexo~\ref{anx:playbooks} \\
+    \hline
+    E7 & Las plantillas P1 a P5 & Anexo~\ref{anx:plantillas} \\
+    \hline
+    E8 & La ficha de perfil y las reglas para asignar el nivel & Tabla~\ref{tab:ficha_perfil} \\
+    \hline
+    E9 & Los niveles de implementación y la lista de capacidades mínimas & Tablas~\ref{tab:niveles_impl} y~\ref{tab:capacidades} \\
+    \hline
+    E10 & Las etapas I-0 a I-8, con sus productos y criterios de salida & Tabla~\ref{tab:etapas} \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia a partir de \cite{escobar2008juicio}}
+\end{table}
+
+Cada combinación de ítem y criterio se analiza con el coeficiente V de Aiken (Ecuación~\ref{eq:aiken}). Al final, el cuestionario pide tres respuestas abiertas: qué cambiaría el experto antes de que una IES adopte la metodología, qué riesgo de incumplimiento de los plazos observa y qué elemento le parece innecesario.
