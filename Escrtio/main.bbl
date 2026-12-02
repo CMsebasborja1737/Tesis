@@ -129,17 +129,55 @@ L.~R. Aiken, ``Three coefficients for analyzing the reliability and validity of
   ratings,'' \emph{Educational and Psychological Measurement}, vol.~45, no.~1,
   pp. 131--142, 1985.
 
-\bibitem{checkpoint2025edu}
+\bibitem{checkpoint2026edu}
 \BIBentryALTinterwordspacing
-{Check Point Research}, ``{Back to School: Cyber Risks Surge as Education
-  Remains the World's Most Attacked Sector},'' Check Point Blog, 2025.
+{Check Point Research}, ``{Back-to-School Cyber Risks Surge as Education
+  Remains the World's Most Attacked Sector},'' Check Point Blog, Aug. 2026.
   [Online]. Available:
   \url{https://blog.checkpoint.com/research/back-to-school-cyber-risks-surge-as-education-remains-the-worlds-most-attacked-sector/}
 \BIBentrySTDinterwordspacing
 
+\bibitem{checkpoint2022edu}
+\BIBentryALTinterwordspacing
+------, ``{Education Sector Experiencing More than Double Monthly Attacks,
+  Compared to Other Industries},'' Check Point Blog, Aug. 2022. [Online].
+  Available:
+  \url{https://blog.checkpoint.com/2022/08/09/check-point-research-education-sector-experiencing-more-than-double-monthly-attacks-compared-to-other-industries/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{checkpoint2023edu}
+\BIBentryALTinterwordspacing
+------, ``{Summer Break Isn't a Vacation for Cybercriminals: Education and
+  Research Organizations Are Top Targets},'' Check Point Blog, 2023. [Online].
+  Available:
+  \url{https://blog.checkpoint.com/security/summer-break-isnt-a-vacation-for-cybercriminals-education-and-research-organizations-are-top-targets-according-to-check-point-research/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{checkpoint2024edu}
+\BIBentryALTinterwordspacing
+------, ``{Check Point Research Warns Every Day is a School Day for Cyber
+  Criminals with the Education Sector as the Top Target in 2024},'' Check Point
+  Blog, Aug. 2024. [Online]. Available:
+  \url{https://blog.checkpoint.com/research/check-point-research-warns-every-day-is-a-school-day-for-cybercriminals-with-the-education-sector-as-the-top-target-in-2024/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{checkpoint2025edu}
+\BIBentryALTinterwordspacing
+------, ``{Back-to-School Sees Cyber Attacks Surge in Education},'' Check Point
+  Blog, Aug. 2025. [Online]. Available:
+  \url{https://blog.checkpoint.com/research/cyber-attacks-surge-against-education-sector-ahead-of-back-to-school-season/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{verizon2026dbir}
+\BIBentryALTinterwordspacing
+{Verizon Business}, ``{2026 Data Breach Investigations Report},'' Verizon,
+  Tech. Rep., 2026. [Online]. Available:
+  \url{https://www.verizon.com/business/resources/reports/dbir/}
+\BIBentrySTDinterwordspacing
+
 \bibitem{verizon2025dbir}
-{Verizon Business}, ``{2025 Data Breach Investigations Report},'' Verizon,
-  Tech. Rep., 2025.
+------, ``{2025 Data Breach Investigations Report},'' Verizon, Tech. Rep.,
+  2025.
 
 \bibitem{sophos2025edu}
 {Sophos}, ``{The State of Ransomware in Education 2025},'' Sophos, Tech. Rep.,

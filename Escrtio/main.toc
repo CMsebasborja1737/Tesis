@@ -13,14 +13,14 @@
 \contentsline {subsection}{\numberline {1.7.2}Datos personales y su nivel de protección}{32}{subsection.1.7.2}%
 \contentsline {subsection}{\numberline {1.7.3}Gestión de incidentes según ISO/IEC 27035}{34}{subsection.1.7.3}%
 \contentsline {subsection}{\numberline {1.7.4}Respuesta a incidentes según NIST SP 800-61 Rev. 3}{34}{subsection.1.7.4}%
-\contentsline {subsection}{\numberline {1.7.5}Equivalencia de fases entre la metodología y los marcos de referencia}{34}{subsection.1.7.5}%
+\contentsline {subsection}{\numberline {1.7.5}Equivalencia de fases entre la metodología y los marcos de referencia}{35}{subsection.1.7.5}%
 \contentsline {subsection}{\numberline {1.7.6}Marco normativo ecuatoriano}{35}{subsection.1.7.6}%
-\contentsline {subsection}{\numberline {1.7.7}Comparación con marcos de otros países}{37}{subsection.1.7.7}%
+\contentsline {subsection}{\numberline {1.7.7}Comparación con marcos de otros países}{38}{subsection.1.7.7}%
 \contentsline {subsection}{\numberline {1.7.8}Taxonomía de incidentes}{39}{subsection.1.7.8}%
 \contentsline {subsection}{\numberline {1.7.9}Evidencia digital}{40}{subsection.1.7.9}%
 \contentsline {subsection}{\numberline {1.7.10}Roles y matriz RACI}{40}{subsection.1.7.10}%
 \contentsline {subsection}{\numberline {1.7.11}Implementación por niveles}{40}{subsection.1.7.11}%
-\contentsline {subsection}{\numberline {1.7.12}Validación de artefactos y ejercicios de mesa}{40}{subsection.1.7.12}%
+\contentsline {subsection}{\numberline {1.7.12}Validación de artefactos y ejercicios de mesa}{41}{subsection.1.7.12}%
 \contentsline {chapter}{\numberline {II}Metodología}{42}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Diagnóstico de la Situación Actual}{42}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Requisitos normativos}{42}{subsection.2.1.1}%
@@ -78,13 +78,13 @@
 \contentsline {section}{\numberline {4.2}Recomendaciones}{98}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Trabajos Futuros}{98}{section.4.3}%
 \contentsline {chapter}{REFERENCIAS}{99}{section*.53}%
-\contentsline {chapter}{GLOSARIO}{105}{chapter*.55}%
+\contentsline {chapter}{GLOSARIO}{106}{chapter*.55}%
 \renewcommand {\cftchappresnum }{ANEXO~}
-\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{109}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{113}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{116}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{118}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Fichas por rol}{119}{appendix.E}%
-\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{120}{appendix.F}%
-\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{121}{appendix.G}%
-\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{122}{appendix.H}%
+\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{110}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{114}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{117}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{119}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Fichas por rol}{120}{appendix.E}%
+\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{121}{appendix.F}%
+\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{122}{appendix.G}%
+\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{123}{appendix.H}%
