@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  2 DEC 2026 12:18
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  2 DEC 2026 23:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1655,16 +1655,16 @@ Overfull \hbox (1.99994pt too wide) in paragraph at lines 231--250
  [][] 
  []
 
-[38] [39] [40]) (./Capítulos/02_Metodología.tex [41]
+[38] [39] [40]) (./Capítulos/02_Metodología.tex [41] [42]
 Capítulo II.
-[42
+[43
 
-] [43] [44] [45] [46] [47] [48] [49]
+] [44] [45] [46] [47] [48] [49] [50]
 Overfull \hbox (2.91222pt too wide) in paragraph at lines 258--258
 []|\TU/CenturyGothic(0)/b/n/10 Esc.|  
  []
 
-[50] [51] [52] [53]
+[51] [52] [53] [54]
 
 LaTeX Warning: Float too large for page by 80.56485pt on input line 356.
 
@@ -1673,8 +1673,8 @@ Overfull \hbox (1.60164pt too wide) in paragraph at lines 372--372
 []|\TU/CenturyGothic(0)/m/n/10 Confidencialidad 
  []
 
-(./Capítulos/02b_Diseño.tex [54] [55] [56] [57] [58] [59] [60] [61] [62]
-[63] [64] [65] [66] [67] [68] [69] [70] [71] [72]
+(./Capítulos/02b_Diseño.tex [55] [56] [57] [58] [59] [60] [61] [62] [63]
+[64] [65] [66] [67] [68] [69] [70] [71] [72] [73]
 Overfull \hbox (1.97246pt too wide) in paragraph at lines 413--414
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
@@ -1684,22 +1684,22 @@ Overfull \hbox (1.97246pt too wide) in paragraph at lines 421--422
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
-[73] [74] [75] [76] [77]) [78] [79]) (./Capítulos/03_Implementación.tex
-[80]
+[74] [75] [76] [77] [78]) [79] [80]) (./Capítulos/03_Implementación.tex
+[81]
 Capítulo III.
-[81
+[82
 
 ]
 Overfull \hbox (1.99994pt too wide) in paragraph at lines 27--54
  [][] 
  []
 
-[82] [83]
+[83] [84]
 Overfull \hbox (0.87602pt too wide) in paragraph at lines 71--106
  [][] 
  []
 
-[84]
+[85]
 Overfull \hbox (2.00603pt too wide) in paragraph at lines 121--150
  [][] 
  []
@@ -1709,7 +1709,7 @@ Overfull \hbox (2.00603pt too wide) in paragraph at lines 167--196
  [][] 
  []
 
-[85] [86] [87]
+[86] [87] [88]
 Overfull \hbox (2.00603pt too wide) in paragraph at lines 209--236
  [][] 
  []
@@ -1719,21 +1719,21 @@ Overfull \hbox (2.00603pt too wide) in paragraph at lines 249--270
  [][] 
  []
 
-[88] [89] [90] [91] [92]
+[89] [90] [91] [92] [93]
 Overfull \hbox (1.99994pt too wide) in paragraph at lines 424--443
  [][] 
  []
 
-[93] [94] [95] [96]
+[94] [95] [96] [97]
 Overfull \hbox (5.81464pt too wide) in paragraph at lines 524--524
 []|\TU/CenturyGothic(0)/b/n/10 Cantidad|  
  []
 
-) (./Capítulos/04_Conclusiones.tex [97]
+) (./Capítulos/04_Conclusiones.tex [98]
 Capítulo IV.
-) (./Capítulos/05_Referencias.tex [98
+) (./Capítulos/05_Referencias.tex [99
 
-] (./main.bbl [99
+] (./main.bbl [100
 
 
 ]
@@ -1748,7 +1748,7 @@ Underfull \hbox (badness 1337) in paragraph at lines 113--116
 ardization,
  []
 
-[100] [101]
+[101] [102]
 Underfull \hbox (badness 10000) in paragraph at lines 193--197
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-2:2023 Information Techn
 ology—
@@ -1766,21 +1766,21 @@ Underfull \hbox (badness 5652) in paragraph at lines 199--202
 bersecu-
  []
 
-[102]
+[103]
 Underfull \hbox (badness 4899) in paragraph at lines 241--244
 []\TU/CenturyGothic(0)/m/sc/12 Autoridade Nacional de Proteção de Dados, “Resol
 ução
  []
 
-[103]
+[104]
 Invalid UTF-8 byte or sequence at line 278 replaced by U+FFFD.
 
 Missing character: There is no � (U+FFFD) in font Century Gothic/OT:language=df
 lt;mapping=tex-text;!
-[104])) (./Capítulos/06_Glosario.tex [105] [106
+[105])) (./Capítulos/06_Glosario.tex [106] [107
 
 
-] [107]
+] [108]
 Underfull \hbox (badness 1496) in paragraph at lines 35--36
 []\TU/CenturyGothic(0)/m/sc/12 Incidente que
  []
@@ -1791,16 +1791,16 @@ Underfull \hbox (badness 2503) in paragraph at lines 35--36
 lidad de
  []
 
-[108]) [109] (./Anexos/01_Anexo.tex
+[109]) [110] (./Anexos/01_Anexo.tex
 Apéndice A.
-[110
+[111
 
 
-] [111] [112] [113]
+] [112] [113] [114]
 Apéndice B.
-[114
+[115
 
-] [115] [116]
+] [116] [117]
 Apéndice C.
 
 Overfull \hbox (1.08772pt too wide) in paragraph at lines 195--196
@@ -1808,29 +1808,29 @@ Overfull \hbox (1.08772pt too wide) in paragraph at lines 195--196
  de seguridad, incidente de ciberseguridad,
  []
 
-[117
+[118
 
-] [118]
+] [119]
 Apéndice D.
-[119
-
-]
-Apéndice E.
 [120
 
 ]
-Apéndice F.
+Apéndice E.
 [121
 
 ]
-Apéndice G.
+Apéndice F.
 [122
 
 ]
-Apéndice H.
-) [123
+Apéndice G.
+[123
 
-] [124] (./main.aux
+]
+Apéndice H.
+) [124
+
+] [125] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1841,6 +1841,9 @@ L3 programming layer <2026-09-09>
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 92EB748506187F86411F57267196A6FB;16155.
@@ -1854,4 +1857,4 @@ Here is how much of TeX's memory you used:
  1349 hyphenation exceptions out of 8191
  101i,12n,121p,2303b,884s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (125 pages, 2304892 bytes).
+Output written on main.pdf (126 pages).
