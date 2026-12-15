@@ -14,14 +14,14 @@ La solución tiene dos componentes, descritos en la Sección~\ref{sec:diseno_sol
 
 \section{Proceso de Implementación}
 \label{sec:recorrido_implementacion}
-Como el proyecto no interviene en ninguna institución, la implementación se demuestra con las dos IES ficticias de la Tabla~\ref{tab:ies_ficticias}: la Universidad Pública del Ejemplo (UPE), una universidad pública mediana con área de TI propia, y el Instituto Superior Particular del Ejemplo (ISPE), un instituto particular pequeño con dos personas de TI y servicios en la nube. Cada una recorrió las etapas I-0 a I-4 usando solo este documento y sus anexos, primero con la versión 1 y luego con la versión final. Las etapas I-5 a I-8 dependen de personas reales y se verificaron con su lista de verificación: para cada una existe el modelo que la IES necesita (fichas por rol, guía del ejercicio de mesa y formato del informe anual).
+Como el proyecto no interviene en ninguna institución, la implementación se demuestra con las cinco IES ficticias de la Tabla~\ref{tab:ies_ficticias}, en dos rondas. Esta sección presenta la primera ronda, con dos perfiles opuestos: la Universidad Pública del Ejemplo (UPE), una universidad pública mediana con área de TI propia, y el Instituto Superior Particular del Ejemplo (ISPE), un instituto particular pequeño con dos personas de TI y servicios en la nube. \pendiente{Segunda ronda: recorrer las etapas I-0 a I-4 con la UPGE, el ISUE y la UPAE, y agregar sus resultados a las tablas de esta sección.} La UPE y el ISPE recorrieron las etapas I-0 a I-4 usando solo este documento y sus anexos, primero con la versión 1 y luego con la versión final. Las etapas I-5 a I-8 dependen de personas reales y se verificaron con su lista de verificación: para cada una existe el modelo que la IES necesita (fichas por rol, guía del ejercicio de mesa y formato del informe anual).
 
 \subsection{Etapa I-0: perfil y aplicabilidad normativa}
 La Tabla~\ref{tab:ficha_ies} presenta la ficha de perfil de cada IES y el nivel que resulta de las reglas escritas.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ficha de perfil de las IES ficticias.}
+  \caption{Ficha de perfil de la UPE y del ISPE.}
   \label{tab:ficha_ies}
   \footnotesize
   \begin{tabular}{|L{\dimexpr0.08\linewidth-2\tabcolsep}|L{\dimexpr0.30\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|L{\dimexpr0.31\linewidth-2\tabcolsep}|}
@@ -48,7 +48,7 @@ La Tabla~\ref{tab:ficha_ies} presenta la ficha de perfil de cada IES y el nivel 
     \hline
     F10 & SGSI o certificación ISO/IEC 27001 & No & No \\
     \hline
-    \multicolumn{2}{|l|}{\textbf{Nivel asignado}} & \textbf{Intermedio} (regla 2: especialistas y menos de 10\,000 usuarios) & \textbf{Básico} (regla 1), con requisitos del Intermedio en evidencias y respaldos (regla 4) \\
+    \multicolumn{2}{|l|}{\textbf{Nivel asignado}} & \textbf{Intermedio} (regla 2: especialistas y 10\,000 usuarios o menos) & \textbf{Básico} (regla 1), con requisitos del Intermedio en evidencias y respaldos (regla 4) \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
@@ -65,7 +65,7 @@ La Tabla~\ref{tab:capacidades_ies} presenta la línea base de capacidades de cad
 
 \begin{table}[htbp]
   \centering
-  \caption{Capacidades mínimas de las IES ficticias antes y después de la etapa I-4.}
+  \caption{Capacidades mínimas de la UPE y del ISPE antes y después de la etapa I-4.}
   \label{tab:capacidades_ies}
   \footnotesize
   \begin{tabular}{|L{\dimexpr0.46\linewidth-2\tabcolsep}|c|c|c|c|}
@@ -115,7 +115,7 @@ La Tabla~\ref{tab:diferencias_ies} compara los protocolos institucionales result
 
 \begin{table}[htbp]
   \centering
-  \caption{Comparación de los protocolos institucionales de las IES ficticias.}
+  \caption{Comparación de los protocolos institucionales de la UPE y del ISPE.}
   \label{tab:diferencias_ies}
   \footnotesize
   \begin{tabular}{|L{\dimexpr0.21\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|}
@@ -154,7 +154,7 @@ La Tabla~\ref{tab:diferencias_ies} compara los protocolos institucionales result
 
 \section{Pruebas y Validación}
 \label{sec:pruebas_validacion}
-El protocolo institucional de cada IES se aplicó a los escenarios de la Tabla~\ref{tab:escenarios} con las condiciones adversas definidas en la Sección~\ref{sec:metodologia_dsr}. Cada escenario se recorrió primero con la versión 1 y después con la versión final. Las tablas de esta sección presentan el recorrido con la versión final e indican dónde falló la versión 1. Las fechas corresponden al calendario de 2026, con los feriados nacionales del 2 y el 3 de noviembre y del 25 de diciembre, y al inicio de 2027, con el feriado del 1 de enero; los términos se cuentan con la lectura más estricta, en la que el día del $T_0$ cuenta como primer día si es hábil.
+En la primera ronda, los protocolos institucionales de la UPE y del ISPE se aplicaron a los escenarios A, B y C de la Tabla~\ref{tab:escenarios} con las condiciones adversas definidas en la Sección~\ref{sec:metodologia_dsr}. \pendiente{Segunda ronda: aplicar los escenarios D (UPGE), E (UPAE) y F (ISUE).} Los tres primeros escenarios se recorrieron con la versión 1 y después con la versión final. Las tablas de esta sección presentan el recorrido con la versión final e indican dónde falló la versión 1. Las fechas corresponden al calendario de 2026, con los feriados nacionales del 2 y el 3 de noviembre y del 25 de diciembre, y al inicio de 2027, con el feriado del 1 de enero; los términos se cuentan con la lectura más estricta, en la que el día del $T_0$ cuenta como primer día si es hábil.
 
 \subsection{Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}
 Una funcionaria de bienestar estudiantil ingresó sus credenciales en un sitio falso. El viernes 30 de octubre, antes de dos días de feriado, la cuenta descargó 1\,200 expedientes de estudiantes, algunos con fichas médicas. Condiciones adversas: (a) detección un viernes a las 18:00 antes de un feriado, (c) coordinador de vacaciones y (e) activación simultánea de la LOFC y la LOPDP (Tabla~\ref{tab:escenario_a}).
@@ -414,7 +414,7 @@ La cobertura fue del 100~\% ya en la versión 1. Este resultado confirma lo que 
 El juicio de expertos se aplica a la versión final con el instrumento del Anexo~\ref{anx:expertos}. \pendiente{Aplicar el cuestionario a tres a cinco expertos, presentar el coeficiente V de Aiken de cada ítem y criterio, y registrar como fallas los ítems con $V < 0{,}70$ y las observaciones pertinentes, con su corrección.}
 
 \section{Resultados}
-La Tabla~\ref{tab:resultados_indicadores} presenta el valor de cada indicador de la Tabla~\ref{tab:indicadores_validacion} en la versión 1 y en la final.
+La Tabla~\ref{tab:resultados_indicadores} presenta el valor de cada indicador de la Tabla~\ref{tab:indicadores_validacion} en la versión 1 y en la final. Los valores corresponden a la primera ronda (UPE, ISPE y escenarios A, B y C), salvo la cobertura de requisitos, que no depende de la institución. \pendiente{Actualizar los indicadores con la segunda ronda.}
 
 \begin{table}[htbp]
   \centering
@@ -425,15 +425,15 @@ La Tabla~\ref{tab:resultados_indicadores} presenta el valor de cada indicador de
     \hline
     \textbf{Indicador} & \textbf{Versión 1} & \textbf{Versión final} & \textbf{Estado de la meta} \\
     \hline
-    Productos de implementación & 12 de 12 por IES; criterios de salida cumplidos: 3 de 5 en cada IES (fallaron I-0 e I-3) & 12 de 12 por IES; criterios de salida: 5 de 5 en cada IES & Cumplida \\
+    Productos de implementación & 12 de 12 por IES; criterios de salida cumplidos: 3 de 5 en cada IES (fallaron I-0 e I-3) & 12 de 12 por IES; criterios de salida: 5 de 5 en cada IES & Cumplida en la primera ronda \\
     \hline
-    Diferenciación por perfil & 9 de 12 aspectos con regla: el de la LOFC (F1) y los de respaldos y evidencias del ISPE (F2) dependían de una interpretación & 12 de 12 aspectos con su regla: 10 diferencias y 2 coincidencias por la regla 4 & Cumplida \\
+    Diferenciación por perfil & 9 de 12 aspectos con regla: el de la LOFC (F1) y los de respaldos y evidencias del ISPE (F2) dependían de una interpretación & 12 de 12 aspectos con su regla: 10 diferencias y 2 coincidencias por la regla 4 & Cumplida en la primera ronda \\
     \hline
-    Margen frente a los plazos legales & En el escenario C, la notificación a la SPDP podía vencer & Ningún plazo vencido; margen mínimo de 1 día hábil & Cumplida \\
+    Margen frente a los plazos legales & En el escenario C, la notificación a la SPDP podía vencer & Ningún plazo vencido; margen mínimo de 1 día hábil & Cumplida en la primera ronda \\
     \hline
-    Decisiones no resueltas & 6: dos en cada escenario & 0 & Cumplida \\
+    Decisiones no resueltas & 6: dos en cada escenario & 0 & Cumplida en la primera ronda \\
     \hline
-    Fallas corregidas & 6 detectadas & 6 corregidas y documentadas & Cumplida \\
+    Fallas corregidas & 6 detectadas & 6 corregidas y documentadas & Cumplida en la primera ronda \\
     \hline
     Cobertura de requisitos & 47 de 47 (100~\%) & 47 de 47 (100~\%) & Cumplida \\
     \hline
@@ -474,7 +474,7 @@ La Tabla~\ref{tab:fallas} documenta cada falla, dónde se detectó y cómo se co
   \fuente{Elaboración propia}
 \end{table}
 
-En conjunto, los resultados muestran tres cosas. Primero, que la metodología produce protocolos distintos para IES distintas y que cada diferencia sale de una regla escrita, no de una opinión. Segundo, que el protocolo final permite cumplir todos los plazos aun en condiciones desfavorables, aunque con un margen mínimo de un día hábil, lo que indica que la comunicación a los titulares es el plazo más exigente. Tercero, que las fallas de la versión 1 no eran vacíos de contenido, porque la matriz de cumplimiento ya daba el 100~\%, sino decisiones sin regla. Este tipo de falla solo aparece al recorrer el protocolo con casos concretos. La validación sigue siendo analítica: la prueba con personal real corresponde a cada IES en su ejercicio de mesa (etapa I-6).
+En conjunto, los resultados de la primera ronda muestran tres cosas. Primero, que la metodología produce protocolos distintos para IES distintas y que cada diferencia sale de una regla escrita, no de una opinión. Segundo, que el protocolo final permite cumplir todos los plazos aun en condiciones desfavorables, aunque con un margen mínimo de un día hábil, lo que indica que la comunicación a los titulares es el plazo más exigente. Tercero, que las fallas de la versión 1 no eran vacíos de contenido, porque la matriz de cumplimiento ya daba el 100~\%, sino decisiones sin regla. Este tipo de falla solo aparece al recorrer el protocolo con casos concretos. La validación sigue siendo analítica: la prueba con personal real corresponde a cada IES en su ejercicio de mesa (etapa I-6).
 
 \section{Cronograma y Presupuesto}
 \subsection{Cronograma}
@@ -499,7 +499,7 @@ El proyecto se ejecuta en quince semanas, del 19 de octubre de 2026 al 29 de ene
     \hline
     Diseño de la metodología de implementación: etapas I-0 a I-8 y herramientas de adaptación (OE3) & 8 a 10 & Metodología v1 \\
     \hline
-    Recorrido de la implementación con las dos IES ficticias, validación por escenarios, matriz de cumplimiento y juicio de expertos (OE4) & 10 a 13 & Informe de validación; versiones finales \\
+    Recorrido de la implementación con las cinco IES ficticias, validación por escenarios, matriz de cumplimiento y juicio de expertos (OE4) & 10 a 13 & Informe de validación; versiones finales \\
     \hline
     Redacción de los Capítulos III y IV y de los anexos & 11 a 14 & Documento completo \\
     \hline

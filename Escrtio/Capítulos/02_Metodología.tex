@@ -160,7 +160,7 @@ Dado que el resultado principal es un artefacto, una metodología y el protocolo
     \hline
     3. Diseño y desarrollo & Protocolo de referencia: fases, taxonomía, severidad, árbol de notificaciones, RACI, \textit{playbooks} y plantillas. Metodología de implementación: etapas I-0 a I-8 y herramientas de adaptación. & OE2, OE3 & Semanas 6 a 10 \\
     \hline
-    4. Demostración & Recorrido de la implementación con dos IES ficticias de perfil distinto y aplicación del protocolo resultante a tres escenarios con condiciones adversas. & OE4 & Semanas 10 y 11 \\
+    4. Demostración & Recorrido de la implementación con cinco IES ficticias de distinto tamaño y sostenimiento y aplicación del protocolo resultante a seis escenarios con condiciones adversas. & OE4 & Semanas 10 y 11 \\
     \hline
     5. Evaluación & Matriz de cumplimiento, medición de los indicadores, corrección de las fallas detectadas, nuevo recorrido y juicio de expertos. & OE4 & Semanas 11 a 13 \\
     \hline
@@ -193,9 +193,9 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     \hline
     Caracterización de las IES & Ficha de datos estadísticos & Estadísticas del SIIES y registros del CES & Semanas 4 a 6 \\
     \hline
-    Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa & Dos IES ficticias de perfil distinto & Semanas 10 y 11 \\
+    Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa & Cinco IES ficticias de distinto tamaño y sostenimiento & Semanas 10 y 11 \\
     \hline
-    Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas y lista de verificación por fase & Tres incidentes en las IES ficticias & Semanas 10 y 11 \\
+    Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas y lista de verificación por fase & Seis escenarios en las IES ficticias & Semanas 10 y 11 \\
     \hline
     Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, ISO/IEC 27001, LOFC y LOPDP & Semanas 11 y 12 \\
     \hline
@@ -214,39 +214,36 @@ Cada disposición legal relacionada con la gestión y notificación de incidente
 Se recopilan de las estadísticas que publican el SIIES y el CES el número de IES por tipo y sostenimiento y la distribución de su matrícula (Tabla~\ref{tab:caracterizacion_ies}). Solo se usan datos ya publicados: no se solicita información a ninguna IES ni a otra entidad, no se accede a sus sistemas y no se identifica a instituciones individuales, porque se trabaja con cifras agregadas.
 
 \subsection{Recorrido de la implementación}
-La metodología de implementación se valida con dos IES ficticias de perfil distinto (Tabla~\ref{tab:ies_ficticias}). Para cada una se recorren las etapas I-0 a I-4 usando solo este documento y sus anexos: se llena la ficha de perfil, se asigna el nivel con las reglas escritas, se califican las capacidades mínimas desde un estado inicial declarado, se redactan la política y las designaciones con los modelos, y se adapta el protocolo de referencia. Para cada etapa se registra si se obtuvo cada producto y si se cumplió su criterio de salida. Las etapas I-5 a I-8 se verifican con su lista de verificación, porque dependen de personas reales. El resultado esperado es que ambas instituciones lleguen a niveles, roles, tiempos y obligaciones distintos, y que cada diferencia se derive de una regla escrita.
+La metodología de implementación se valida con cinco IES ficticias (Tabla~\ref{tab:ies_ficticias}). Cuatro combinan el sostenimiento, público o particular, con el tamaño, grande o pequeño; la quinta es una universidad pública mediana, que cubre el nivel Intermedio. Esta combinación permite separar el efecto de cada factor: entre dos IES de tamaño similar, las diferencias deben provenir del sostenimiento, y entre dos del mismo sostenimiento, del tamaño y de la capacidad de TI. Con ellas se prueban, además, los tres niveles de implementación. Para cada una se recorren las etapas I-0 a I-4 usando solo este documento y sus anexos: se llena la ficha de perfil, se asigna el nivel con las reglas escritas, se califican las capacidades mínimas desde un estado inicial declarado, se redactan la política y las designaciones con los modelos, y se adapta el protocolo de referencia. Para cada etapa se registra si se obtuvo cada producto y si se cumplió su criterio de salida. Las etapas I-5 a I-8 se verifican con su lista de verificación, porque dependen de personas reales. El resultado esperado es que cada institución llegue al nivel previsto en la tabla y a los roles, tiempos y obligaciones de su perfil, y que cada diferencia se derive de una regla escrita.
 
 \begin{table}[htbp]
   \centering
   \caption{Instituciones ficticias para la validación.}
   \label{tab:ies_ficticias}
   \footnotesize
-  \begin{tabular}{|L{\dimexpr0.22\linewidth-2\tabcolsep}|L{\dimexpr0.39\linewidth-2\tabcolsep}|L{\dimexpr0.38\linewidth-2\tabcolsep}|}
+  \begin{tabular}{|L{\dimexpr0.19\linewidth-2\tabcolsep}|L{\dimexpr0.23\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.20\linewidth-2\tabcolsep}|L{\dimexpr0.17\linewidth-2\tabcolsep}|}
     \hline
-    \textbf{Característica} & \textbf{Universidad Pública del Ejemplo (UPE)} & \textbf{Instituto Superior Particular del Ejemplo (ISPE)} \\
+    \textbf{Institución} & \textbf{Tamaño, tecnología y equipo de TI} & \textbf{Datos sensibles y delegado} & \textbf{Estado inicial declarado} & \textbf{Nivel previsto} \\
     \hline
-    Tipo y sostenimiento & Universidad pública & Instituto superior tecnológico particular autofinanciado \\
+    Universidad Pública Grande del Ejemplo (UPGE) & Unos 30\,000 usuarios; mixto, con centro de datos propio; área de TI con especialistas en seguridad; varias sedes & Fichas médicas y datos de investigación en salud; delegado propio & Registros sin correlación de alertas; contactos sin definir por sede & Avanzado (regla 3) \\
     \hline
-    Usuarios & Unos 9\,000 entre estudiantes, docentes y personal & Unos 600 \\
+    Universidad Pública del Ejemplo (UPE), mediana & Unos 9\,000 usuarios; mixto: sistema académico propio, correo y aula virtual en la nube; área de TI con especialistas & Fichas médicas y de bienestar estudiantil; delegado propio & Sin canal formal de reporte ni bitácora; respaldos sin prueba de restauración & Intermedio (regla 2) \\
     \hline
-    Modelo tecnológico & Mixto: sistema académico propio; correo y aula virtual en la nube & Nube: correo, aula virtual y sistema académico contratados a terceros \\
+    Instituto Superior Público del Ejemplo (ISUE) & Unos 1\,200 usuarios; nube; una persona de TI & Certificados médicos ocasionales; delegado no designado & Sin delegado, canal de reporte ni respaldo aislado & Básico con ajuste (reglas 1 y 4) \\
     \hline
-    Equipo de TI & Área de TI con especialistas & Dos personas \\
+    Universidad Particular Grande del Ejemplo (UPAE) & Unos 14\,000 usuarios; mixto; área de TI con especialistas; dos sedes & Fichas médicas y de bienestar estudiantil; delegado propio & SGSI en proceso; protocolo de TI sin notificaciones legales & Avanzado (regla 3) \\
     \hline
-    Delegado de protección de datos & Propio & Externo \\
-    \hline
-    Datos sensibles & Sí: fichas médicas y de bienestar estudiantil & No, salvo certificados médicos ocasionales \\
-    \hline
-    Estado inicial declarado & Sin canal formal de reporte ni bitácora; respaldos sin prueba de restauración & Sin respaldo aislado; sin cláusulas de seguridad con los proveedores \\
+    Instituto Superior Particular del Ejemplo (ISPE) & Unos 600 usuarios; nube: correo, aula virtual y sistema académico contratados; dos personas de TI & Certificados médicos ocasionales; delegado externo & Sin respaldo aislado; sin cláusulas de seguridad con los proveedores & Básico con ajuste (reglas 1 y 4) \\
     \hline
   \end{tabular}
   \par\normalsize\raggedright
+  \noindent{\footnotesize Las dos IES particulares son autofinanciadas. El nivel previsto resulta de las reglas de la herramienta 2 (Sección~\ref{sec:diseno_solucion}).\par}
   \elaboradopor{Teobaldo Sebastián Borja Luque}
   \fuente{Elaboración propia}
 \end{table}
 
 \subsection{Validación por escenarios}
-El protocolo institucional de cada IES ficticia se aplica a tres escenarios de incidentes, elegidos para cubrir los dos perfiles, los dos regímenes de notificación y la dependencia de proveedores (Tabla~\ref{tab:escenarios}). Cada escenario se redacta como una secuencia de hechos con su momento, desde el primer evento hasta el cierre, y el protocolo se aplica fase por fase. Para cada fase se registra qué paso corresponde, quién lo ejecuta y quién rinde cuentas según la matriz RACI, qué \textit{playbook} y qué plantilla se usan, cuáles son el $T_0$ de detección y el $T_0$ de constancia, y en qué momento se completa cada notificación respecto de su plazo legal.
+El protocolo institucional de cada IES ficticia se aplica a escenarios de incidentes. Son seis, elegidos para cubrir las cinco instituciones, los dos regímenes de notificación y la dependencia de proveedores (Tabla~\ref{tab:escenarios}). Cada tipo de ataque priorizado se recorre en dos instituciones de perfil distinto, para comprobar que el mismo protocolo de referencia resuelve el mismo ataque en contextos diferentes. Cada escenario se redacta como una secuencia de hechos con su momento, desde el primer evento hasta el cierre, y el protocolo se aplica fase por fase. Para cada fase se registra qué paso corresponde, quién lo ejecuta y quién rinde cuentas según la matriz RACI, qué \textit{playbook} y qué plantilla se usan, cuáles son el $T_0$ de detección y el $T_0$ de constancia, y en qué momento se completa cada notificación respecto de su plazo legal.
 
 \begin{table}[htbp]
   \centering
@@ -263,13 +260,19 @@ El protocolo institucional de cada IES ficticia se aplica a tres escenarios de i
     \hline
     C & ISPE & Acceso indebido a la base de datos del aula virtual, alojada por un proveedor de nube & Activación del proveedor; término de dos días del encargado; $T_0$ de constancia a partir del aviso del proveedor; comunicación cuando la IES no controla el sistema \\
     \hline
+    D & UPGE & \textit{Ransomware} que cifra servidores del centro de datos propio, entre ellos el del sistema académico, en periodo de matrícula & Impacto por servicio crítico en periodo crítico; guardia de 24 horas y escalamiento en 30 minutos; contención entre sedes; activación simultánea de la LOFC y la LOPDP \\
+    \hline
+    E & UPAE & Credenciales de un docente comprometidas por \textit{phishing}; la cuenta descarga expedientes y reenvía el engaño a otra sede & El mismo ataque del escenario A en una IES particular, sin la regla de prudencia de la LOFC; coordinación con la segunda sede; integración con el SGSI \\
+    \hline
+    F & ISUE & Fuga de datos en el proveedor de nube del sistema académico & El mismo tipo de incidente del escenario C en una IES pública: plazo de 72 horas con una sola persona de TI; separación de funciones; suplencias \\
+    \hline
   \end{tabular}
   \par\normalsize\raggedright
   \elaboradopor{Teobaldo Sebastián Borja Luque}
   \fuente{Elaboración propia}
 \end{table}
 
-Para que la validación no ocurra en condiciones ideales, cada escenario se recorre también con condiciones adversas, introducidas como hechos nuevos a lo largo de la línea de tiempo: (a) el incidente se detecta un viernes a las 18:00 antes de un feriado, lo que pone a prueba la diferencia entre las 72 horas corridas de la LOFC y los términos en días hábiles de la LOPDP; (b) el correo institucional está comprometido y no puede usarse para escalar ni notificar; (c) el coordinador de incidentes no está disponible; (d) el proveedor avisa al final de su término de dos días; y (e) el incidente activa a la vez la LOFC y la LOPDP. Cada condición se registra en el recorrido junto con la regla del protocolo que la resuelve o, si no existe, como decisión no resuelta.
+Para que la validación no ocurra en condiciones ideales, cada escenario se recorre también con condiciones adversas, introducidas como hechos nuevos a lo largo de la línea de tiempo: (a) el incidente se detecta un viernes a las 18:00 antes de un feriado, lo que pone a prueba la diferencia entre las 72 horas corridas de la LOFC y los términos en días hábiles de la LOPDP; (b) el correo institucional está comprometido y no puede usarse para escalar ni notificar; (c) el coordinador de incidentes no está disponible; (d) el proveedor avisa al final de su término de dos días; y (e) el incidente activa a la vez la LOFC y la LOPDP. Las condiciones se reparten así: (a), (c) y (e) en el escenario A; (b) y (c) en el B; (d) en el C; (b) y (e) en el D; (a) y (c) en el E; y (d) y (e) en el F. Cada condición se registra en el recorrido junto con la regla del protocolo que la resuelve o, si no existe, como decisión no resuelta.
 
 \subsection{Matriz de cumplimiento}
 La matriz de cumplimiento relaciona cada requisito con el elemento del protocolo que lo atiende. Sus filas son las obligaciones de la Tabla~\ref{tab:requisitos_normativos}, las fases de ISO/IEC 27035-1:2023, las funciones del CSF 2.0 que emplea NIST SP 800-61 Rev.~3, los controles de gestión de incidentes del Anexo A de ISO/IEC 27001:2022 \cite{iso27001_2022} y los requerimientos funcionales de la Tabla~\ref{tab:requerimientos_funcionales}; sus columnas indican la fase, la actividad y la plantilla que atienden cada requisito. El porcentaje de cobertura de cada grupo de requisitos se calcula con la Ecuación~\ref{eq:cobertura}.
