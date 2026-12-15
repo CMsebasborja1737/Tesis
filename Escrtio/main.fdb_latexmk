@@ -1,23 +1,23 @@
 # Fdb version 4
-["bibtex main"] 1796231910.2717 "main.aux" "main.bbl" "main" 1796231920.85192 0
-  "./referencias.bib" 1796231888 17782 f8b25be398e20e5c6c01262fe0925517 ""
+["bibtex main"] 1797337047.60262 "main.aux" "main.bbl" "main" 1797337087.61599 0
+  "./referencias.bib" 1797337013 17294 69ec938d5aad743d946ed842460e75a2 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1791940382 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "main.aux" 1796231916 35554 96089e5e79800969a70184d3898f52dd "xelatex"
+  "main.aux" 1797337083 35555 568a750fdc1d25a6a64696fd5190d51f "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796231918.08706 "main.xdv" "main.pdf" "main" 1796231920.87242 0
-  "main.xdv" 1796231916 2304892 88a747b886dd48af4ab1c0ad340c8e53 "xelatex"
+["xdvipdfmx"] 1797337085.10384 "main.xdv" "main.pdf" "main" 1797337087.63532 0
+  "main.xdv" 1797337083 2313568 befe4092afb67f073d61ddf5376d7c8d "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796231911.03184 "main.tex" "main.xdv" "main" 1796231920.85298 0
+["xelatex"] 1797337078.56095 "main.tex" "main.xdv" "main" 1797337087.61654 0
   "Anexos/01_Anexo.tex" 1796227237 26077 4a187753753a6339634674425c5c3e57 ""
-  "Capítulos/01_Introducción.tex" 1796231888 54381 1676ca4cb0bccbc8ea18b920cc0971db ""
-  "Capítulos/02_Metodología.tex" 1796226855 38096 88d892cefac05b2445ae06e0992c322a ""
-  "Capítulos/02b_Diseño.tex" 1796226809 58181 4a9447e0443377ce847948d87a9ebc41 ""
-  "Capítulos/03_Implementación.tex" 1796230805 37627 b7a637c3880f6fdee57535d9d687dcdf ""
+  "Capítulos/01_Introducción.tex" 1797337077 54774 6c81d8768573ff6cf8f435eb37b8de8d ""
+  "Capítulos/02_Metodología.tex" 1797337077 38180 b1fa2357e5de40ca351875dc04a52528 ""
+  "Capítulos/02b_Diseño.tex" 1797337077 58213 c6c8a6c9c5898939e0adfb9f5b91618f ""
+  "Capítulos/03_Implementación.tex" 1797336961 37982 64bc983bb86d098ecd8cd749521399bc ""
   "Capítulos/04_Conclusiones.tex" 1795784735 563 16c90ee5bb4f45267347f6ef4af8c06a ""
   "Capítulos/05_Referencias.tex" 1792157213 216 5ab44107c2dcf843c1270c6a97d893fd ""
   "Capítulos/06_Glosario.tex" 1795784735 5737 fb89c5c598881947d28b9c732596aeed ""
@@ -180,16 +180,16 @@
   "c:/texlive/2026/texmf-dist/web2c/texmf.cnf" 1791922838 43815 bcd8835056a2dfac260166a1c9541261 ""
   "c:/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1791953987 6015433 566c955d6834546559422f7e87be3d82 ""
   "c:/texlive/2026/texmf.cnf" 1791953703 713 e69b156964470283e0530f5060668171 ""
-  "main.aux" 1796231916 35554 96089e5e79800969a70184d3898f52dd "xelatex"
-  "main.bbl" 1796231911 14115 cb7924303dae03cf34045c3044bfa55a "bibtex main"
-  "main.loa" 1796231916 659 7e8c8180a2f5094bf8e94f1f33a5cf11 "xelatex"
-  "main.loe" 1796231916 173 5f3b4e825b538e957ada69340abc3d13 "xelatex"
-  "main.lof" 1796231916 520 7008b6f7b0c0a521fe4f95da6ec93cc6 "xelatex"
-  "main.loi" 1796231916 240 e05ce8f6d55998047d9d56bf4dd44d25 "xelatex"
-  "main.lot" 1796231916 5659 0d130a6ce04d306c2b07534f54e99229 "xelatex"
-  "main.out" 1796231916 16155 92eb748506187f86411f57267196a6fb "xelatex"
-  "main.tex" 1796230846 7444 6e0a3e7e60a3f67f381f3b423d946ef7 ""
-  "main.toc" 1796231916 8228 51d86ac526020bb513006d748106a674 "xelatex"
+  "main.aux" 1797337083 35555 568a750fdc1d25a6a64696fd5190d51f "xelatex"
+  "main.bbl" 1797337048 14119 e0bef63b8c4669d7d6145ca3d1b73b2a "bibtex main"
+  "main.loa" 1797337083 659 1dbfc2bbe1c5e16e4a96ca8d7e82c4e8 "xelatex"
+  "main.loe" 1797337083 173 2d40ab6185035f58cfe4b35690c2fdce "xelatex"
+  "main.lof" 1797337083 520 97825f571a7f2ae73b0083deed84b6c2 "xelatex"
+  "main.loi" 1797337083 240 e05ce8f6d55998047d9d56bf4dd44d25 "xelatex"
+  "main.lot" 1797337083 5657 2f9e6ad31c6d2ea16955a63556b79c1e "xelatex"
+  "main.out" 1797337083 16155 92eb748506187f86411f57267196a6fb "xelatex"
+  "main.tex" 1797337040 7536 b5b26beefd9cdce492d1130afb423e45 ""
+  "main.toc" 1797337083 8233 a1014e64200fae1ed1cc9c876cdd0a06 "xelatex"
   "uti_tfm.sty" 1792676205 25980 314c98703139d5ef427e9b2dde6a3201 ""
   (generated)
   "main.aux"

@@ -34,7 +34,7 @@
 \contentsline {subsection}{\numberline {2.4.2}Caracterización de las IES}{51}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Recorrido de la implementación}{51}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {2.4.4}Validación por escenarios}{51}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}Matriz de cumplimiento}{53}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.5}Matriz de cumplimiento}{52}{subsection.2.4.5}%
 \contentsline {subsection}{\numberline {2.4.6}Juicio de expertos}{53}{subsection.2.4.6}%
 \contentsline {subsection}{\numberline {2.4.7}Limitaciones de la validación}{54}{subsection.2.4.7}%
 \contentsline {subsection}{\numberline {2.4.8}Consideraciones éticas}{55}{subsection.2.4.8}%
@@ -45,15 +45,15 @@
 \contentsline {subsection}{\numberline {2.6.1}Protocolo de referencia}{58}{subsection.2.6.1}%
 \contentsline {subsubsection}{Flujo del protocolo}{58}{subsubsection*.17}%
 \contentsline {subsubsection}{Taxonomía de incidentes}{59}{subsubsection*.19}%
-\contentsline {subsubsection}{Matriz de severidad}{59}{subsubsection*.21}%
+\contentsline {subsubsection}{Matriz de severidad}{61}{subsubsection*.21}%
 \contentsline {subsubsection}{Árbol de decisión de notificaciones}{62}{subsubsection*.24}%
 \contentsline {subsubsection}{Fases del protocolo}{64}{subsubsection*.25}%
 \contentsline {subsubsection}{Matriz RACI de referencia}{67}{subsubsection*.26}%
-\contentsline {subsubsection}{Procedimientos de respuesta}{69}{subsubsection*.28}%
-\contentsline {subsubsection}{Plantillas}{69}{subsubsection*.30}%
-\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{71}{subsection.2.6.2}%
+\contentsline {subsubsection}{Procedimientos de respuesta}{68}{subsubsection*.28}%
+\contentsline {subsubsection}{Plantillas}{68}{subsubsection*.30}%
+\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{68}{subsection.2.6.2}%
 \contentsline {subsubsection}{Herramientas de adaptación}{71}{subsubsection*.32}%
-\contentsline {subsubsection}{Etapas de implementación}{74}{subsubsection*.36}%
+\contentsline {subsubsection}{Etapas de implementación}{75}{subsubsection*.36}%
 \contentsline {subsection}{\numberline {2.6.3}Relación con los controles de ISO/IEC 27001:2022}{79}{subsection.2.6.3}%
 \contentsline {section}{\numberline {2.7}Justificación Técnica}{79}{section.2.7}%
 \contentsline {chapter}{\numberline {III}Implementación, Pruebas y Resultados}{82}{chapter.3}%
@@ -63,28 +63,28 @@
 \contentsline {subsection}{\numberline {3.2.2}Etapas I-1 a I-4: capacidades, gobierno, adaptación y preparación}{85}{subsection.3.2.2}%
 \contentsline {section}{\numberline {3.3}Pruebas y Validación}{86}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}{86}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Escenario B: \textit {ransomware} en el ISPE}{89}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Escenario C: acceso indebido al aula virtual en el proveedor del ISPE}{89}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Plazos y márgenes}{89}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.2}Escenario B: \textit {ransomware} en el ISPE}{88}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Escenario C: acceso indebido al aula virtual en el proveedor del ISPE}{88}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Plazos y márgenes}{88}{subsection.3.3.4}%
 \contentsline {subsection}{\numberline {3.3.5}Plantilla completada}{92}{subsection.3.3.5}%
 \contentsline {subsection}{\numberline {3.3.6}Matriz de cumplimiento}{92}{subsection.3.3.6}%
-\contentsline {subsection}{\numberline {3.3.7}Juicio de expertos}{92}{subsection.3.3.7}%
+\contentsline {subsection}{\numberline {3.3.7}Juicio de expertos}{94}{subsection.3.3.7}%
 \contentsline {section}{\numberline {3.4}Resultados}{94}{section.3.4}%
 \contentsline {section}{\numberline {3.5}Cronograma y Presupuesto}{97}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Cronograma}{97}{subsection.3.5.1}%
 \contentsline {subsection}{\numberline {3.5.2}Presupuesto}{97}{subsection.3.5.2}%
-\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{99}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Conclusiones}{99}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Recomendaciones}{99}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Trabajos Futuros}{99}{section.4.3}%
-\contentsline {chapter}{REFERENCIAS}{100}{section*.53}%
-\contentsline {chapter}{GLOSARIO}{107}{chapter*.55}%
+\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{100}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Conclusiones}{100}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Recomendaciones}{100}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Trabajos Futuros}{100}{section.4.3}%
+\contentsline {chapter}{REFERENCIAS}{101}{section*.53}%
+\contentsline {chapter}{GLOSARIO}{108}{chapter*.55}%
 \renewcommand {\cftchappresnum }{ANEXO~}
-\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{111}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{115}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{118}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{120}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Fichas por rol}{121}{appendix.E}%
-\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{122}{appendix.F}%
-\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{123}{appendix.G}%
-\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{124}{appendix.H}%
+\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{112}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{116}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{119}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{121}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Fichas por rol}{122}{appendix.E}%
+\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{123}{appendix.F}%
+\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{124}{appendix.G}%
+\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{125}{appendix.H}%

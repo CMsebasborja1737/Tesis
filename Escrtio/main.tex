@@ -24,6 +24,7 @@
 % Tablas con columnas alineadas a la izquierda (sin guiones de corte)
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000}p{#1}}
+\setlength{\extrarowheight}{2.5pt} % evita que el texto toque la línea superior de la fila
 % Evita que "ciberseguridad" se corte con guion (p. ej., en la portada)
 \hyphenation{ciberseguridad}
 \setlength{\emergencystretch}{3em} % reparte espacio en vez de desbordar el margen

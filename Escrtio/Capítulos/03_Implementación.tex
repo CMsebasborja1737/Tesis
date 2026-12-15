@@ -111,11 +111,11 @@ La Tabla~\ref{tab:capacidades_ies} presenta la línea base de capacidades de cad
 
 En la etapa I-2, ambas IES obtuvieron con los modelos del Anexo~\ref{anx:politica} su política, su resolución, sus designaciones y el acta de decisiones previas, entre ellas no pagar rescates. En la etapa I-3, al reemplazar los roles de la RACI por cargos, el ISPE asignó al jefe de TI como COO y al analista de TI como TEC y suplente del COO; el DPD y la asesoría jurídica son externos y COM corresponde a la secretaría general. Aquí aparecieron otras dos fallas de la versión 1. La primera: el modelo de resolución no designaba un suplente de la AUT. Si el rector no respondía, nadie fuera del área de TI podía aprobar una notificación, y en un instituto con dos personas de TI la separación de funciones (RNF10) quedaba en riesgo (falla F6). La segunda: al ajustar los umbrales de impacto a su escala, los criterios absolutos y porcentuales se contradecían. En el ISPE, el 10~\% de la comunidad son 60 titulares, de modo que una fuga de entre 60 y 99 titulares era a la vez I2 e I4. En la UPE, el 10~\% son 900 titulares, y una fuga de entre 900 y 1\,000 era a la vez I3 e I4 (falla F3). Con las correcciones, el ISPE designó al vicerrector académico como suplente de la AUT y al coordinador académico como segundo suplente; la UPE designó al vicerrector administrativo y al procurador.
 
-La Tabla~\ref{tab:diferencias_ies} muestra en qué se diferencian los protocolos institucionales resultantes. Cada diferencia se deriva de una regla escrita.
+La Tabla~\ref{tab:diferencias_ies} compara los protocolos institucionales resultantes en doce aspectos. Diez son distintos. Los otros dos, respaldos y evidencias, coinciden porque la regla 4 exige al ISPE, que trata datos sensibles de forma ocasional, los requisitos del nivel Intermedio. Tanto las diferencias como las coincidencias se derivan de una regla escrita.
 
 \begin{table}[htbp]
   \centering
-  \caption{Diferencias entre los protocolos institucionales de las IES ficticias.}
+  \caption{Comparación de los protocolos institucionales de las IES ficticias.}
   \label{tab:diferencias_ies}
   \footnotesize
   \begin{tabular}{|L{\dimexpr0.21\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.27\linewidth-2\tabcolsep}|L{\dimexpr0.25\linewidth-2\tabcolsep}|}
@@ -154,7 +154,7 @@ La Tabla~\ref{tab:diferencias_ies} muestra en qué se diferencian los protocolos
 
 \section{Pruebas y Validación}
 \label{sec:pruebas_validacion}
-El protocolo institucional de cada IES se aplicó a los escenarios de la Tabla~\ref{tab:escenarios} con las condiciones adversas definidas en la Sección~\ref{sec:metodologia_dsr}. Cada escenario se recorrió primero con la versión 1 y después con la versión final. Las tablas de esta sección presentan el recorrido con la versión final e indican dónde falló la versión 1. Las fechas corresponden al calendario de 2026, con los feriados nacionales del 2 y el 3 de noviembre y del 25 de diciembre; los términos se cuentan con la lectura más estricta, en la que el día del $T_0$ cuenta como primer día si es hábil.
+El protocolo institucional de cada IES se aplicó a los escenarios de la Tabla~\ref{tab:escenarios} con las condiciones adversas definidas en la Sección~\ref{sec:metodologia_dsr}. Cada escenario se recorrió primero con la versión 1 y después con la versión final. Las tablas de esta sección presentan el recorrido con la versión final e indican dónde falló la versión 1. Las fechas corresponden al calendario de 2026, con los feriados nacionales del 2 y el 3 de noviembre y del 25 de diciembre, y al inicio de 2027, con el feriado del 1 de enero; los términos se cuentan con la lectura más estricta, en la que el día del $T_0$ cuenta como primer día si es hábil.
 
 \subsection{Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}
 Una funcionaria de bienestar estudiantil ingresó sus credenciales en un sitio falso. El viernes 30 de octubre, antes de dos días de feriado, la cuenta descargó 1\,200 expedientes de estudiantes, algunos con fichas médicas. Condiciones adversas: (a) detección un viernes a las 18:00 antes de un feriado, (c) coordinador de vacaciones y (e) activación simultánea de la LOFC y la LOPDP (Tabla~\ref{tab:escenario_a}).
@@ -273,7 +273,7 @@ Un tercero accedió a la base de datos del aula virtual del ISPE, alojada por un
 \end{table}
 
 \subsection{Plazos y márgenes}
-La Tabla~\ref{tab:margenes} reúne las notificaciones de los tres escenarios con su fecha límite, su envío y el margen restante. Ninguna venció. El margen mínimo de una notificación legal de la IES fue de un día hábil: la comunicación a los titulares en los tres escenarios y la notificación a la SPDP en el escenario B. Con la versión 1, en el escenario C la IES podía registrar el $T_0$ de constancia con el informe forense del 4 de enero. Su fecha límite habría pasado al 8 de enero, nueve días hábiles después de la que resulta de la versión final, y la notificación se habría presentado fuera del término sin incumplir ninguna regla escrita.
+La Tabla~\ref{tab:margenes} reúne las notificaciones de los tres escenarios con su fecha límite, su envío y el margen restante. Ninguna venció. El margen mínimo de una notificación legal de la IES fue de un día hábil: la comunicación a los titulares en los tres escenarios, la notificación a la SPDP en el escenario B y el informe final al ente rector en el escenario A. Con la versión 1, en el escenario C la IES podía registrar el $T_0$ de constancia con el informe forense del 4 de enero. Su fecha límite habría pasado al 8 de enero, nueve días hábiles después de la que resulta de la versión final, y la notificación se habría presentado fuera del término sin incumplir ninguna regla escrita.
 
 \begin{table}[htbp]
   \centering
@@ -427,7 +427,7 @@ La Tabla~\ref{tab:resultados_indicadores} presenta el valor de cada indicador de
     \hline
     Productos de implementación & 12 de 12 por IES; criterios de salida cumplidos: 3 de 5 en cada IES (fallaron I-0 e I-3) & 12 de 12 por IES; criterios de salida: 5 de 5 en cada IES & Cumplida \\
     \hline
-    Diferenciación por perfil & 12 diferencias; 9 con regla: la de la LOFC (F1) y las de respaldos y evidencias del ISPE (F2) dependían de una interpretación & 12 de 12 diferencias con su regla & Cumplida \\
+    Diferenciación por perfil & 9 de 12 aspectos con regla: el de la LOFC (F1) y los de respaldos y evidencias del ISPE (F2) dependían de una interpretación & 12 de 12 aspectos con su regla: 10 diferencias y 2 coincidencias por la regla 4 & Cumplida \\
     \hline
     Margen frente a los plazos legales & En el escenario C, la notificación a la SPDP podía vencer & Ningún plazo vencido; margen mínimo de 1 día hábil & Cumplida \\
     \hline
