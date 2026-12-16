@@ -193,9 +193,9 @@ La Tabla~\ref{tab:tecnicas} resume las técnicas, los instrumentos, las fuentes 
     \hline
     Caracterización de las IES & Ficha de datos estadísticos & Estadísticas del SIIES y registros del CES & Semanas 4 a 6 \\
     \hline
-    Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa & Cinco IES ficticias de distinto tamaño y sostenimiento & Semanas 10 y 11 \\
+    Recorrido de la implementación & Ficha de perfil, reglas de nivel y lista de capacidades, aplicadas por etapa, con apoyo de una herramienta de IA (Sección~\ref{sec:uso_ia}) & Cinco IES ficticias de distinto tamaño y sostenimiento & Semanas 10 y 11 \\
     \hline
-    Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas y lista de verificación por fase & Seis escenarios en las IES ficticias & Semanas 10 y 11 \\
+    Validación por escenarios & Guion del escenario con línea de tiempo, condiciones adversas lista de verificación por fase y herramienta de IA (Sección~\ref{sec:uso_ia}) & Seis escenarios en las IES ficticias & Semanas 10 y 11 \\
     \hline
     Análisis de cumplimiento & Matriz de cumplimiento & ISO/IEC 27035, NIST SP 800-61 Rev.~3, ISO/IEC 27001, LOFC y LOPDP & Semanas 11 y 12 \\
     \hline
@@ -285,11 +285,53 @@ C_g\,(\%) = \frac{r_g}{R_g} \times 100
 
 Donde $r_g$ es el número de requisitos del grupo $g$ atendidos por al menos un elemento del protocolo y $R_g$ el total de requisitos del grupo. La matriz comprueba que el protocolo esté completo, pero no que funcione; por eso se complementa con los indicadores de implementación y de escenarios de la Tabla~\ref{tab:indicadores_validacion}, que sí pueden fallar.
 
+\subsection{Uso de inteligencia artificial en las pruebas}
+\label{sec:uso_ia}
+El recorrido de la implementación, los escenarios y la revisión de la matriz de cumplimiento se apoyan en una herramienta de inteligencia artificial (IA) generativa basada en un modelo de lenguaje. Estos modelos pueden asumir un rol descrito en texto y actuar de forma coherente con él \cite{park2023generative}. En este proyecto, la herramienta asume el rol del personal de cada IES ficticia y toma las decisiones que el protocolo le pide. Su uso responde a tres motivos:
+\begin{itemize}
+  \item \textbf{Falta de acceso a una institución.} El proyecto no interviene en ninguna IES, por lo que no dispone de personal que aplique el protocolo. La herramienta permite simular a un usuario que solo conoce el documento, sin recurrir a personas ni a datos reales.
+  \item \textbf{Eficiencia.} Recorrer cinco perfiles y seis escenarios, con tres repeticiones de cada uno, supone 33 ejecuciones. La herramienta permite completarlas dentro del plazo del proyecto y repetirlas cuando una falla obliga a corregir el protocolo.
+  \item \textbf{Detección de ambigüedades.} El autor conoce la intención de cada regla y puede completar sin advertirlo lo que el texto no dice. La herramienta trabaja solo con lo escrito, lo que ayuda a descubrir decisiones sin regla.
+\end{itemize}
+
+El modelo no se entrena con datos del proyecto: se le entregan los documentos y unas instrucciones fijas. Como estos modelos pueden producir afirmaciones falsas con apariencia de verdaderas \cite{ji2023hallucination,nist2024genai}, su uso se sujeta a los controles de la Tabla~\ref{tab:controles_ia}, definidos antes de ejecutar las pruebas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Controles sobre el uso de inteligencia artificial en las pruebas.}
+  \label{tab:controles_ia}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.33\linewidth-2\tabcolsep}|L{\dimexpr0.66\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Riesgo} & \textbf{Control} \\
+    \hline
+    Respuestas inventadas o basadas en fuentes ajenas al protocolo & La herramienta usa solo los documentos entregados y cita la regla, tabla o sección de cada decisión. Si no encuentra una regla, responde ``no hay regla'', lo que se registra como posible falla \\
+    \hline
+    Conocimiento previo del resultado esperado & No recibe el Capítulo III ni el nivel previsto de cada IES ficticia \\
+    \hline
+    Respuestas que varían entre ejecuciones & Cada prueba se ejecuta tres veces, en conversaciones independientes y con las mismas instrucciones. Toda divergencia se revisa para determinar si la regla es ambigua o si la herramienta se equivocó \\
+    \hline
+    Capacidad desconocida para detectar fallas & Calibración previa con la versión 1 del protocolo, sin informarle de sus seis fallas conocidas. Se usa en las pruebas solo si detecta al menos cinco; si no, se ajustan las instrucciones, se repite la calibración y se documenta cada intento \\
+    \hline
+    Errores en el cómputo de plazos & El autor calcula las fechas límite y los márgenes con el calendario, sin la herramienta \\
+    \hline
+    Resultados aceptados sin verificar & El autor comprueba que cada regla citada exista y sustente la decisión, y separa las fallas del protocolo de los errores de la herramienta \\
+    \hline
+    Falta de trazabilidad & Se conservan la herramienta y su versión, la fecha, las instrucciones, las respuestas completas y el resultado de la revisión \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+La herramienta apoya la ejecución de las pruebas, pero no decide sus resultados: la interpretación, la corrección de las fallas y las conclusiones son responsabilidad del autor. Tampoco sustituye al juicio de expertos, que realizan únicamente personas. \pendiente{Indicar la herramienta y la versión utilizadas, y agregar en un anexo las instrucciones y el registro de las ejecuciones.}
+
 \subsection{Juicio de expertos}
 \label{sec:juicio_expertos}
-Como el autor diseña tanto el protocolo como los escenarios que lo validan, la versión final se somete además a un juicio de expertos breve, que aporta una evaluación externa \cite{escobar2008juicio}. Participan de tres a cinco expertos académicos o profesionales con al menos cinco años de experiencia en ciberseguridad, gestión de incidentes o protección de datos personales. Participan a título personal: evalúan el documento, no representan a ninguna IES y no se les pide información de sus instituciones, por lo que el juicio no contradice la regla de no contactar a las IES.
+Como el autor diseña tanto el protocolo como los escenarios que lo validan, la versión final se somete además a un juicio de expertos breve, que aporta una evaluación externa \cite{escobar2008juicio}. Participan de tres a cinco expertos académicos o profesionales con al menos cinco años de experiencia en ciberseguridad, gestión de incidentes o protección de datos personales. Los expertos son externos al proyecto, por lo que no pueden ser la tutora ni los lectores de este trabajo; pueden ser ingenieros o docentes de la universidad, siempre que cumplan esa experiencia. Participan a título personal: evalúan el documento, no representan a ninguna IES y no se les pide información de sus instituciones, por lo que el juicio no contradice la regla de no contactar a las IES.
 
-Cada experto recibe el protocolo de referencia, la metodología de implementación y un cuestionario (Anexo~\ref{anx:expertos}) que califica cada componente según cuatro criterios: pertinencia, claridad, suficiencia y aplicabilidad. Usa una escala de 1 (no cumple) a 4 (cumple totalmente) y deja observaciones abiertas. El acuerdo entre expertos se mide con el coeficiente V de Aiken de cada ítem (Ecuación~\ref{eq:aiken}) \cite{aiken1985}.
+El autor les presenta el proyecto y los resultados de las pruebas, e informa del uso de IA en ellas. Después, cada experto califica por separado, sin conocer las respuestas de los demás. Para ello recibe el protocolo de referencia, la metodología de implementación y un cuestionario (Anexo~\ref{anx:expertos}) que califica cada componente según cuatro criterios: pertinencia, claridad, suficiencia y aplicabilidad. Usa una escala de 1 (no cumple) a 4 (cumple totalmente) y deja observaciones abiertas. El acuerdo entre expertos se mide con el coeficiente V de Aiken de cada ítem (Ecuación~\ref{eq:aiken}) \cite{aiken1985}.
 
 \begin{equation}
 \label{eq:aiken}
@@ -300,10 +342,10 @@ V = \frac{S}{n\,(c-1)}, \qquad S = \sum_{i=1}^{n} (r_i - l)
 Donde $r_i$ es la calificación del experto $i$, $l$ la calificación mínima de la escala (1), $c$ el número de categorías (4) y $n$ el número de expertos. $V$ varía entre 0 y 1. Se adopta como criterio de aceptación $V \geq 0{,}70$: cada ítem por debajo de ese valor y cada observación pertinente se tratan como una falla, se corrigen en el protocolo o en la metodología y se documentan con las demás fallas de la validación.
 
 \subsection{Limitaciones de la validación}
-La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, los indicadores se eligieron para poder fallar y la versión final se somete a un juicio de expertos externos al proyecto. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
+La validación es analítica y descriptiva: demuestra que la metodología produce protocolos institucionales distintos para perfiles distintos, que el protocolo resultante permite cumplir los plazos en escenarios representativos y desfavorables, y que atiende la normativa y los estándares. No mide su desempeño con personal real, porque el proyecto no interviene en ninguna institución; la simulación con IA no reproduce la presión, los errores ni la coordinación de un equipo humano, y el autor diseña tanto el protocolo como los escenarios. Para reducir ese sesgo, los escenarios incluyen condiciones adversas definidas antes de recorrerlos, los indicadores se eligieron para poder fallar y la versión final se somete a un juicio de expertos externos al proyecto. La prueba con personal real corresponde a cada IES en la etapa I-6 de la metodología, mediante un ejercicio de mesa guiado por el anexo correspondiente.
 
 \subsection{Consideraciones éticas}
-El proyecto no accede a los sistemas ni a la información interna de ninguna institución: la caracterización usa cifras agregadas de fuentes oficiales, sin identificar ni evaluar a IES concretas. Los escenarios de validación utilizan únicamente instituciones y datos ficticios. Los expertos del juicio participan de forma voluntaria y con consentimiento informado; sus calificaciones se reportan de forma agregada, sin identificarlos.
+El proyecto no accede a los sistemas ni a la información interna de ninguna institución: la caracterización usa cifras agregadas de fuentes oficiales, sin identificar ni evaluar a IES concretas. Los escenarios de validación utilizan únicamente instituciones y datos ficticios, de modo que la herramienta de IA no recibe datos personales ni información confidencial. Los expertos del juicio participan de forma voluntaria y con consentimiento informado; sus calificaciones se reportan de forma agregada, sin identificarlos.
 
 \section{Requerimientos del Proyecto}
 Los requerimientos se derivan de los estándares de referencia, de la normativa ecuatoriana y de los hallazgos de la literatura; se complementarán con las brechas que identifique el diagnóstico.

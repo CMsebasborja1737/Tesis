@@ -11,46 +11,47 @@
 \contentsline {table}{\numberline {8}{\ignorespaces Caracterización de las IES del Ecuador por tipo y sostenimiento.}}{47}{table.caption.8}%
 \contentsline {table}{\numberline {9}{\ignorespaces Área de estudio.}}{48}{table.caption.9}%
 \contentsline {table}{\numberline {10}{\ignorespaces Fases de la metodología DSR aplicadas al proyecto.}}{49}{table.caption.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Técnicas e instrumentos de recolección de información.}}{50}{table.caption.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Instituciones ficticias para la validación.}}{52}{table.caption.12}%
+\contentsline {table}{\numberline {11}{\ignorespaces Técnicas e instrumentos de recolección de información.}}{51}{table.caption.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Instituciones ficticias para la validación.}}{53}{table.caption.12}%
 \contentsline {table}{\numberline {13}{\ignorespaces Escenarios de validación del protocolo.}}{54}{table.caption.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Requerimientos funcionales del protocolo.}}{57}{table.caption.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Requerimientos no funcionales de la metodología y el protocolo.}}{58}{table.caption.15}%
-\contentsline {table}{\numberline {16}{\ignorespaces Taxonomía de incidentes y procedimiento de respuesta asociado.}}{62}{table.caption.20}%
-\contentsline {table}{\numberline {17}{\ignorespaces Niveles de impacto de referencia.}}{63}{table.caption.22}%
-\contentsline {table}{\numberline {18}{\ignorespaces Severidad resultante según impacto y urgencia.}}{63}{table.caption.23}%
-\contentsline {table}{\numberline {19}{\ignorespaces Matriz RACI de referencia del protocolo.}}{70}{table.caption.27}%
-\contentsline {table}{\numberline {20}{\ignorespaces Procedimientos de respuesta del protocolo.}}{71}{table.caption.29}%
-\contentsline {table}{\numberline {21}{\ignorespaces Plantillas del protocolo y sus campos mínimos.}}{72}{table.caption.31}%
-\contentsline {table}{\numberline {22}{\ignorespaces Ficha de perfil institucional.}}{74}{table.caption.33}%
-\contentsline {table}{\numberline {23}{\ignorespaces Niveles de implementación.}}{75}{table.caption.34}%
-\contentsline {table}{\numberline {24}{\ignorespaces Lista de capacidades mínimas por nivel.}}{77}{table.caption.35}%
-\contentsline {table}{\numberline {25}{\ignorespaces Etapas de la metodología de implementación.}}{78}{table.caption.37}%
-\contentsline {table}{\numberline {26}{\ignorespaces Controles de ISO/IEC 27001:2022 atendidos por el protocolo.}}{82}{table.caption.38}%
+\contentsline {table}{\numberline {14}{\ignorespaces Controles sobre el uso de inteligencia artificial en las pruebas.}}{56}{table.caption.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Requerimientos funcionales del protocolo.}}{59}{table.caption.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Requerimientos no funcionales de la metodología y el protocolo.}}{60}{table.caption.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Taxonomía de incidentes y procedimiento de respuesta asociado.}}{64}{table.caption.21}%
+\contentsline {table}{\numberline {18}{\ignorespaces Niveles de impacto de referencia.}}{65}{table.caption.23}%
+\contentsline {table}{\numberline {19}{\ignorespaces Severidad resultante según impacto y urgencia.}}{65}{table.caption.24}%
+\contentsline {table}{\numberline {20}{\ignorespaces Matriz RACI de referencia del protocolo.}}{72}{table.caption.28}%
+\contentsline {table}{\numberline {21}{\ignorespaces Procedimientos de respuesta del protocolo.}}{73}{table.caption.30}%
+\contentsline {table}{\numberline {22}{\ignorespaces Plantillas del protocolo y sus campos mínimos.}}{74}{table.caption.32}%
+\contentsline {table}{\numberline {23}{\ignorespaces Ficha de perfil institucional.}}{76}{table.caption.34}%
+\contentsline {table}{\numberline {24}{\ignorespaces Niveles de implementación.}}{77}{table.caption.35}%
+\contentsline {table}{\numberline {25}{\ignorespaces Lista de capacidades mínimas por nivel.}}{79}{table.caption.36}%
+\contentsline {table}{\numberline {26}{\ignorespaces Etapas de la metodología de implementación.}}{80}{table.caption.38}%
+\contentsline {table}{\numberline {27}{\ignorespaces Controles de ISO/IEC 27001:2022 atendidos por el protocolo.}}{84}{table.caption.39}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {27}{\ignorespaces Ficha de perfil de la UPE y del ISPE.}}{86}{table.caption.39}%
-\contentsline {table}{\numberline {28}{\ignorespaces Capacidades mínimas de la UPE y del ISPE antes y después de la etapa I-4.}}{87}{table.caption.40}%
-\contentsline {table}{\numberline {29}{\ignorespaces Comparación de los protocolos institucionales de la UPE y del ISPE.}}{89}{table.caption.41}%
-\contentsline {table}{\numberline {30}{\ignorespaces Recorrido del escenario A en la UPE.}}{91}{table.caption.42}%
-\contentsline {table}{\numberline {31}{\ignorespaces Recorrido del escenario B en el ISPE.}}{92}{table.caption.43}%
-\contentsline {table}{\numberline {32}{\ignorespaces Recorrido del escenario C en el ISPE.}}{93}{table.caption.44}%
-\contentsline {table}{\numberline {33}{\ignorespaces Notificaciones de los escenarios y margen frente a su plazo.}}{94}{table.caption.45}%
-\contentsline {table}{\numberline {34}{\ignorespaces Ficha de clasificación P2 del escenario A.}}{95}{table.caption.46}%
-\contentsline {table}{\numberline {35}{\ignorespaces Matriz de cumplimiento de las obligaciones legales.}}{96}{table.caption.47}%
-\contentsline {table}{\numberline {36}{\ignorespaces Cobertura de requisitos por grupo.}}{96}{table.caption.48}%
-\contentsline {table}{\numberline {37}{\ignorespaces Resultados de los indicadores de validación.}}{97}{table.caption.49}%
-\contentsline {table}{\numberline {38}{\ignorespaces Fallas detectadas en la versión 1 y su corrección.}}{98}{table.caption.50}%
-\contentsline {table}{\numberline {39}{\ignorespaces Cronograma del proyecto.}}{100}{table.caption.51}%
-\contentsline {table}{\numberline {40}{\ignorespaces Presupuesto referencial del proyecto (USD).}}{101}{table.caption.52}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {table}{\numberline {28}{\ignorespaces Ficha de perfil de la UPE y del ISPE.}}{88}{table.caption.40}%
+\contentsline {table}{\numberline {29}{\ignorespaces Capacidades mínimas de la UPE y del ISPE antes y después de la etapa I-4.}}{89}{table.caption.41}%
+\contentsline {table}{\numberline {30}{\ignorespaces Comparación de los protocolos institucionales de la UPE y del ISPE.}}{91}{table.caption.42}%
+\contentsline {table}{\numberline {31}{\ignorespaces Recorrido del escenario A en la UPE.}}{93}{table.caption.43}%
+\contentsline {table}{\numberline {32}{\ignorespaces Recorrido del escenario B en el ISPE.}}{94}{table.caption.44}%
+\contentsline {table}{\numberline {33}{\ignorespaces Recorrido del escenario C en el ISPE.}}{95}{table.caption.45}%
+\contentsline {table}{\numberline {34}{\ignorespaces Notificaciones de los escenarios y margen frente a su plazo.}}{96}{table.caption.46}%
+\contentsline {table}{\numberline {35}{\ignorespaces Ficha de clasificación P2 del escenario A.}}{97}{table.caption.47}%
+\contentsline {table}{\numberline {36}{\ignorespaces Matriz de cumplimiento de las obligaciones legales.}}{98}{table.caption.48}%
+\contentsline {table}{\numberline {37}{\ignorespaces Cobertura de requisitos por grupo.}}{98}{table.caption.49}%
+\contentsline {table}{\numberline {38}{\ignorespaces Resultados de los indicadores de validación.}}{99}{table.caption.50}%
+\contentsline {table}{\numberline {39}{\ignorespaces Fallas detectadas en la versión 1 y su corrección.}}{100}{table.caption.51}%
+\contentsline {table}{\numberline {40}{\ignorespaces Cronograma del proyecto.}}{102}{table.caption.52}%
+\contentsline {table}{\numberline {41}{\ignorespaces Presupuesto referencial del proyecto (USD).}}{103}{table.caption.53}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {41}{\ignorespaces Contenido de las fichas por rol.}}{124}{table.caption.56}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {42}{\ignorespaces Métricas de operación del protocolo.}}{126}{table.caption.57}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {43}{\ignorespaces Ítems del cuestionario de juicio de expertos.}}{127}{table.caption.58}%
+\contentsline {table}{\numberline {42}{\ignorespaces Contenido de las fichas por rol.}}{126}{table.caption.57}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {43}{\ignorespaces Métricas de operación del protocolo.}}{128}{table.caption.58}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {44}{\ignorespaces Ítems del cuestionario de juicio de expertos.}}{129}{table.caption.59}%
