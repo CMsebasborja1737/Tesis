@@ -76,16 +76,19 @@
 \contentsline {subsection}{\numberline {3.5.2}Presupuesto}{102}{subsection.3.5.2}%
 \contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{105}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Conclusiones}{105}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Recomendaciones}{105}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Trabajos Futuros}{105}{section.4.3}%
-\contentsline {chapter}{REFERENCIAS}{106}{section*.54}%
-\contentsline {chapter}{GLOSARIO}{113}{chapter*.56}%
+\contentsline {section}{\numberline {4.2}Recomendaciones}{106}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Para todas las IES}{106}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Según el nivel de implementación}{107}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Para los entes de control}{107}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Trabajos Futuros}{108}{section.4.3}%
+\contentsline {chapter}{REFERENCIAS}{109}{section*.55}%
+\contentsline {chapter}{GLOSARIO}{116}{chapter*.57}%
 \renewcommand {\cftchappresnum }{ANEXO~}
-\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{117}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{121}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{124}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{126}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Fichas por rol}{127}{appendix.E}%
-\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{128}{appendix.F}%
-\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{129}{appendix.G}%
-\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{130}{appendix.H}%
+\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{120}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{124}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{127}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{129}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Fichas por rol}{130}{appendix.E}%
+\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{131}{appendix.F}%
+\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{132}{appendix.G}%
+\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{133}{appendix.H}%

@@ -1,10 +1,67 @@
 \chapter{Conclusiones y Recomendaciones}
+\label{chap:conclusiones}
 
 \section{Conclusiones}
-\pendiente{Redactar una conclusión por objetivo específico, a partir de los resultados de la validación.}
+Las conclusiones se presentan por objetivo específico y cierran con la del objetivo general.
+
+\textbf{Diagnóstico normativo y situacional (objetivo específico 1).} Según la normativa y los estudios analizados, la brecha principal no es la falta de normas, sino la de procedimientos para cumplirlas. El análisis identificó ocho obligaciones que pueden alcanzar a una IES, según su perfil, con plazos que se cuentan de forma distinta: 72 horas corridas en la LOFC y términos de cinco, tres y dos días hábiles en la LOPDP. Un solo incidente puede activarlas a la vez. Frente a esa exigencia, Ecuador obtuvo el valor más bajo de los siete países con resultados en el índice de MetaRed, 0,99 sobre 3, dato que debe leerse con cautela porque proviene de 11 instituciones \cite{metared2025imc}. Además, ningún estudio identificado se ocupa de los institutos superiores, que también son responsables del tratamiento de datos personales. \pendiente{Completar con la distribución de las IES por tipo, sostenimiento y tamaño, cuando se llene la Tabla~\ref{tab:caracterizacion_ies}.}
+
+\textbf{Protocolo de referencia (objetivo específico 2).} Es posible integrar ISO/IEC 27035, NIST SP 800-61 Rev.~3 y los plazos de la LOFC y la LOPDP en un solo procedimiento de siete fases. Tres decisiones de diseño lo permiten: registrar por separado el $T_0$ de detección y el de constancia, porque cada ley cuenta su plazo desde un momento distinto; decidir las notificaciones con un árbol de siete preguntas, independiente de la severidad; y separar a quien ejecuta una notificación de quien la aprueba. El protocolo atiende los 47 requisitos de la matriz de cumplimiento. Sin embargo, la versión 1 ya los atendía y tenía seis fallas, lo que muestra que cumplir una lista de requisitos es necesario, pero no garantiza que el protocolo pueda aplicarse.
+
+\textbf{Metodología de implementación (objetivo específico 3).} Un mismo protocolo de referencia puede servir a instituciones muy distintas si la adaptación sigue reglas escritas. La metodología lo consigue con nueve etapas y tres niveles, que se asignan según la capacidad real de cada IES y no según su aspiración. En los dos perfiles recorridos, diez de los doce aspectos comparados fueron distintos, y los dos que coincidieron también se explican por una regla. El tamaño y el equipo de TI determinan sobre todo el nivel, y el sostenimiento, las obligaciones legales. Adaptar no significa eliminar lo esencial: en todos los niveles se mantienen el canal de reporte, el canal alterno, el respaldo aislado, la bitácora y la separación de funciones al notificar. \pendiente{Confirmar con las tres IES de la segunda ronda.}
+
+\textbf{Validación (objetivo específico 4).} En la primera ronda, con dos IES ficticias y tres escenarios, ningún plazo venció en la versión final, aun con feriados, personal ausente o el correo comprometido. El margen mínimo de las notificaciones de la IES fue de un día hábil, por lo que el cumplimiento depende de que las plantillas, los suplentes y los canales estén listos antes del incidente. Las seis fallas de la versión 1 no eran temas ausentes, sino decisiones sin una regla clara, y se detectaron al recorrer casos concretos. Por ello, un protocolo de este tipo debe probarse con escenarios antes de aprobarse. \pendiente{Agregar los resultados de las cinco IES y los seis escenarios con apoyo de IA, y los del juicio de expertos.}
+
+\textbf{Objetivo general.} El trabajo entrega una metodología con la que una IES puede pasar de no tener un protocolo a tener uno propio, aprobado y adaptado a su perfil, con las herramientas, los modelos y las plantillas necesarios. La evidencia obtenida es analítica: muestra que el protocolo puede aplicarse y cumplir los plazos en casos simulados, pero no mide su efecto en una institución real, donde intervienen la presión, los errores y la coordinación de las personas. \pendiente{Revisar esta conclusión al cerrar la validación.}
 
 \section{Recomendaciones}
-\pendiente{Recomendaciones para las IES que adopten la metodología, según su nivel de implementación, y para los entes de control respecto de la normativa secundaria pendiente.}
+\subsection{Para todas las IES}
+\begin{itemize}
+  \item Empezar por la ficha de perfil y el diagnóstico de capacidades, y no por la redacción del documento, para que el protocolo responda a lo que la institución puede cumplir.
+  \item Obtener la aprobación de la máxima autoridad y designar desde el inicio suplentes para el coordinador y para quien aprueba las notificaciones. La falta de un suplente de la autoridad fue una de las fallas detectadas en la validación.
+  \item Tener listas antes de cualquier incidente la plantilla de comunicación a los titulares y la cuenta en el SISPDP, porque el término de tres días es uno de los que deja menos margen.
+  \item Incluir en los contratos con proveedores la obligación de avisar en el término de dos días, al firmarlos o al renovarlos (Anexo~\ref{anx:clausulas}).
+  \item Realizar el ejercicio de mesa (Anexo~\ref{anx:ejercicio}) antes de poner el protocolo en operación. La simulación de esta tesis no lo sustituye.
+\end{itemize}
+
+\subsection{Según el nivel de implementación}
+La Tabla~\ref{tab:recomendaciones_nivel} propone las prioridades de cada nivel, a partir de los requisitos de la Tabla~\ref{tab:niveles_impl}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Prioridades recomendadas por nivel de implementación.}
+  \label{tab:recomendaciones_nivel}
+  \footnotesize
+  \begin{tabular}{|L{\dimexpr0.18\linewidth-2\tabcolsep}|L{\dimexpr0.81\linewidth-2\tabcolsep}|}
+    \hline
+    \textbf{Nivel} & \textbf{Prioridades} \\
+    \hline
+    Básico & Contar con un respaldo aislado y probar su restauración; designar como suplente de la autoridad a una persona ajena a TI; y acordar un contacto de emergencia fuera de horario, con un proveedor o mediante apoyo mutuo con otra IES \\
+    \hline
+    Intermedio & Centralizar los registros de los sistemas críticos; establecer la guardia rotativa; y probar la restauración cada semestre \\
+    \hline
+    Avanzado & Correlacionar las alertas con un SIEM; asegurar la guardia de 24 horas; definir contactos y canales por sede; e integrar el protocolo con el SGSI, si existe \\
+    \hline
+  \end{tabular}
+  \par\normalsize\raggedright
+  \elaboradopor{Teobaldo Sebastián Borja Luque}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Para los entes de control}
+\begin{itemize}
+  \item Al ente rector de la ciberseguridad: precisar en el reglamento qué IES están obligadas a notificar, qué incidentes son relevantes y con qué formato, y publicar el Catálogo Nacional. Se sugiere evaluar un reporte escalonado, con una notificación inicial y un informe final, como el de Chile y la Unión Europea.
+  \item A la SPDP: aclarar desde qué día se cuentan los términos y cuál es, para las IES, el organismo de regulación y control que menciona el art.~43 de la LOPDP.
+  \item A los organismos que regulan la educación superior y al CSIRT Nacional: publicar estadísticas agregadas de incidentes en las IES que incluyan a los institutos superiores, hoy ausentes de los estudios identificados.
+\end{itemize}
+\pendiente{Agregar las recomendaciones que surjan del juicio de expertos.}
 
 \section{Trabajos Futuros}
-\pendiente{Líneas derivadas del proyecto, por ejemplo la aplicación de la metodología en una IES real y la medición de sus métricas de operación.}
+\begin{itemize}
+  \item \textbf{Aplicación en una IES real.} Recorrer las nueve etapas en una institución y medir las métricas de operación (Anexo~\ref{anx:metricas}) antes y después de adoptar el protocolo.
+  \item \textbf{Contraste entre la simulación con IA y las personas.} Repetir los mismos escenarios en ejercicios de mesa con personal real, para saber qué fallas detecta cada método y cuáles se le escapan.
+  \item \textbf{Actualización normativa.} Ajustar el árbol de notificaciones y la plantilla P3 cuando se publiquen el reglamento de gestión y notificación de incidentes y el Catálogo Nacional.
+  \item \textbf{Nuevos procedimientos de respuesta.} Desarrollar los de denegación de servicio, desfiguración del sitio web, explotación de vulnerabilidades y abuso por parte de personal interno, que hoy se atienden con el procedimiento genérico.
+  \item \textbf{Herramienta digital.} Automatizar la ficha de perfil, la asignación del nivel, el cálculo de fechas límite y la bitácora, para reducir los errores de cómputo y facilitar la adopción en las IES pequeñas.
+  \item \textbf{Estudio de los institutos superiores.} Medir su madurez en gestión de incidentes, para comprobar si el nivel Básico responde a su realidad.
+\end{itemize}
