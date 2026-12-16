@@ -280,6 +280,17 @@ J.~S. Park, J.~O'Brien, C.~J. Cai, M.~R. Morris, P.~Liang, and M.~S. Bernstein,
   \emph{Proceedings of the 36th Annual ACM Symposium on User Interface Software
   and Technology}, 2023, pp. 1--22.
 
+\bibitem{liu2024multiagent}
+Z.~Liu, ``Multi-agent collaboration in incident response with large language
+  models,'' AAAI 2025 Workshop on Multi-Agent AI in the Real World,
+  arXiv:2412.00652, 2024.
+
+\bibitem{hammar2026incident}
+K.~Hammar, T.~Alpcan, and E.~C. Lupu, ``Incident response planning using a
+  lightweight large language model with reduced hallucination,'' in
+  \emph{Proceedings of the Network and Distributed System Security Symposium
+  (NDSS)}, 2026.
+
 \bibitem{ji2023hallucination}
 Z.~Ji, N.~Lee, R.~Frieske, T.~Yu, D.~Su, Y.~Xu, E.~Ishii, Y.~J. Bang,
   A.~Madotto, and P.~Fung, ``Survey of hallucination in natural language

@@ -36,56 +36,56 @@
 \contentsline {subsection}{\numberline {2.4.4}Validación por escenarios}{52}{subsection.2.4.4}%
 \contentsline {subsection}{\numberline {2.4.5}Matriz de cumplimiento}{55}{subsection.2.4.5}%
 \contentsline {subsection}{\numberline {2.4.6}Uso de inteligencia artificial en las pruebas}{55}{subsection.2.4.6}%
-\contentsline {subsection}{\numberline {2.4.7}Juicio de expertos}{57}{subsection.2.4.7}%
-\contentsline {subsection}{\numberline {2.4.8}Limitaciones de la validación}{57}{subsection.2.4.8}%
-\contentsline {subsection}{\numberline {2.4.9}Consideraciones éticas}{58}{subsection.2.4.9}%
-\contentsline {section}{\numberline {2.5}Requerimientos del Proyecto}{58}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Requerimientos Funcionales}{58}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Requerimientos No Funcionales}{58}{subsection.2.5.2}%
-\contentsline {section}{\numberline {2.6}Diseño de la Solución}{61}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Protocolo de referencia}{61}{subsection.2.6.1}%
-\contentsline {subsubsection}{Flujo del protocolo}{62}{subsubsection*.18}%
-\contentsline {subsubsection}{Taxonomía de incidentes}{62}{subsubsection*.20}%
-\contentsline {subsubsection}{Matriz de severidad}{62}{subsubsection*.22}%
-\contentsline {subsubsection}{Árbol de decisión de notificaciones}{66}{subsubsection*.25}%
-\contentsline {subsubsection}{Fases del protocolo}{68}{subsubsection*.26}%
-\contentsline {subsubsection}{Matriz RACI de referencia}{71}{subsubsection*.27}%
-\contentsline {subsubsection}{Procedimientos de respuesta}{71}{subsubsection*.29}%
-\contentsline {subsubsection}{Plantillas}{73}{subsubsection*.31}%
-\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{73}{subsection.2.6.2}%
-\contentsline {subsubsection}{Herramientas de adaptación}{75}{subsubsection*.33}%
-\contentsline {subsubsection}{Etapas de implementación}{78}{subsubsection*.37}%
-\contentsline {subsection}{\numberline {2.6.3}Relación con los controles de ISO/IEC 27001:2022}{83}{subsection.2.6.3}%
-\contentsline {section}{\numberline {2.7}Justificación Técnica}{83}{section.2.7}%
-\contentsline {chapter}{\numberline {III}Implementación, Pruebas y Resultados}{86}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Descripción de la Solución}{86}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Proceso de Implementación}{87}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Etapa I-0: perfil y aplicabilidad normativa}{87}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Etapas I-1 a I-4: capacidades, gobierno, adaptación y preparación}{89}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Pruebas y Validación}{90}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}{92}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Escenario B: \textit {ransomware} en el ISPE}{92}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Escenario C: acceso indebido al aula virtual en el proveedor del ISPE}{92}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Plazos y márgenes}{92}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}Plantilla completada}{96}{subsection.3.3.5}%
-\contentsline {subsection}{\numberline {3.3.6}Matriz de cumplimiento}{97}{subsection.3.3.6}%
-\contentsline {subsection}{\numberline {3.3.7}Juicio de expertos}{97}{subsection.3.3.7}%
-\contentsline {section}{\numberline {3.4}Resultados}{99}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Cronograma y Presupuesto}{101}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Cronograma}{101}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Presupuesto}{101}{subsection.3.5.2}%
-\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{104}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Conclusiones}{104}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Recomendaciones}{104}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Trabajos Futuros}{104}{section.4.3}%
-\contentsline {chapter}{REFERENCIAS}{105}{section*.54}%
-\contentsline {chapter}{GLOSARIO}{112}{chapter*.56}%
+\contentsline {subsection}{\numberline {2.4.7}Juicio de expertos}{58}{subsection.2.4.7}%
+\contentsline {subsection}{\numberline {2.4.8}Limitaciones de la validación}{58}{subsection.2.4.8}%
+\contentsline {subsection}{\numberline {2.4.9}Consideraciones éticas}{59}{subsection.2.4.9}%
+\contentsline {section}{\numberline {2.5}Requerimientos del Proyecto}{59}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Requerimientos Funcionales}{59}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Requerimientos No Funcionales}{59}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Diseño de la Solución}{62}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Protocolo de referencia}{62}{subsection.2.6.1}%
+\contentsline {subsubsection}{Flujo del protocolo}{63}{subsubsection*.18}%
+\contentsline {subsubsection}{Taxonomía de incidentes}{63}{subsubsection*.20}%
+\contentsline {subsubsection}{Matriz de severidad}{63}{subsubsection*.22}%
+\contentsline {subsubsection}{Árbol de decisión de notificaciones}{67}{subsubsection*.25}%
+\contentsline {subsubsection}{Fases del protocolo}{69}{subsubsection*.26}%
+\contentsline {subsubsection}{Matriz RACI de referencia}{72}{subsubsection*.27}%
+\contentsline {subsubsection}{Procedimientos de respuesta}{72}{subsubsection*.29}%
+\contentsline {subsubsection}{Plantillas}{74}{subsubsection*.31}%
+\contentsline {subsection}{\numberline {2.6.2}Metodología de implementación}{74}{subsection.2.6.2}%
+\contentsline {subsubsection}{Herramientas de adaptación}{76}{subsubsection*.33}%
+\contentsline {subsubsection}{Etapas de implementación}{79}{subsubsection*.37}%
+\contentsline {subsection}{\numberline {2.6.3}Relación con los controles de ISO/IEC 27001:2022}{84}{subsection.2.6.3}%
+\contentsline {section}{\numberline {2.7}Justificación Técnica}{84}{section.2.7}%
+\contentsline {chapter}{\numberline {III}Implementación, Pruebas y Resultados}{87}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Descripción de la Solución}{87}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Proceso de Implementación}{88}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Etapa I-0: perfil y aplicabilidad normativa}{88}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Etapas I-1 a I-4: capacidades, gobierno, adaptación y preparación}{90}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Pruebas y Validación}{91}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Escenario A: cuenta comprometida y expedientes con datos de salud en la UPE}{93}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Escenario B: \textit {ransomware} en el ISPE}{93}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Escenario C: acceso indebido al aula virtual en el proveedor del ISPE}{93}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Plazos y márgenes}{93}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Plantilla completada}{97}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Matriz de cumplimiento}{98}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Juicio de expertos}{98}{subsection.3.3.7}%
+\contentsline {section}{\numberline {3.4}Resultados}{100}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Cronograma y Presupuesto}{102}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Cronograma}{102}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Presupuesto}{102}{subsection.3.5.2}%
+\contentsline {chapter}{\numberline {IV}Conclusiones y Recomendaciones}{105}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Conclusiones}{105}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Recomendaciones}{105}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Trabajos Futuros}{105}{section.4.3}%
+\contentsline {chapter}{REFERENCIAS}{106}{section*.54}%
+\contentsline {chapter}{GLOSARIO}{113}{chapter*.56}%
 \renewcommand {\cftchappresnum }{ANEXO~}
-\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{116}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{120}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{123}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{125}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Fichas por rol}{126}{appendix.E}%
-\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{127}{appendix.F}%
-\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{128}{appendix.G}%
-\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{129}{appendix.H}%
+\contentsline {chapter}{\numberline {A}Plantillas del protocolo}{117}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Procedimientos de respuesta}{121}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Modelo de política y de resolución}{124}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Cláusulas mínimas para contratos con proveedores}{126}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Fichas por rol}{127}{appendix.E}%
+\contentsline {chapter}{\numberline {F}Guía del ejercicio de mesa}{128}{appendix.F}%
+\contentsline {chapter}{\numberline {G}Métricas de operación e informe anual}{129}{appendix.G}%
+\contentsline {chapter}{\numberline {H}Instrumento del juicio de expertos}{130}{appendix.H}%

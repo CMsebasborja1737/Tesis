@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  16 DEC 2026 12:11
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  16 DEC 2026 12:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1661,13 +1661,13 @@ Overfull \hbox (2.91222pt too wide) in paragraph at lines 255--255
 []|\TU/CenturyGothic(0)/b/n/10 Esc.|  
  []
 
-[52] [53] [54] [55] [56] [57]
-Overfull \hbox (1.60164pt too wide) in paragraph at lines 417--417
+[52] [53] [54] [55] [56] [57] [58]
+Overfull \hbox (1.60164pt too wide) in paragraph at lines 420--420
 []|\TU/CenturyGothic(0)/m/n/10 Confidencialidad 
  []
 
-(./Capítulos/02b_Diseño.tex [58] [59] [60] [61] [62] [63] [64] [65] [66]
-[67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77]
+(./Capítulos/02b_Diseño.tex [59] [60] [61] [62] [63] [64] [65] [66] [67]
+[68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78]
 Overfull \hbox (1.97246pt too wide) in paragraph at lines 413--414
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
@@ -1677,27 +1677,27 @@ Overfull \hbox (1.97246pt too wide) in paragraph at lines 421--422
 \TU/CenturyGothic(0)/m/n/10 comprometidas|  
  []
 
-[78] [79] [80] [81] [82]) [83] [84]) (./Capítulos/03_Implementación.tex
-[85]
+[79] [80] [81] [82] [83]) [84] [85]) (./Capítulos/03_Implementación.tex
+[86]
 Capítulo III.
-[86
+[87
 
 ]
 Overfull \hbox (1.99994pt too wide) in paragraph at lines 27--54
  [][] 
  []
 
-[87] [88]
+[88] [89]
 Overfull \hbox (0.87602pt too wide) in paragraph at lines 71--106
  [][] 
  []
 
-[89]
+[90]
 Overfull \hbox (2.00603pt too wide) in paragraph at lines 121--150
  [][] 
  []
 
-[90] [91]
+[91] [92]
 Overfull \hbox (2.00603pt too wide) in paragraph at lines 167--196
  [][] 
  []
@@ -1712,21 +1712,21 @@ Overfull \hbox (2.00603pt too wide) in paragraph at lines 249--270
  [][] 
  []
 
-[92] [93] [94] [95] [96] [97] [98]
+[93] [94] [95] [96] [97] [98] [99]
 Overfull \hbox (1.99994pt too wide) in paragraph at lines 424--443
  [][] 
  []
 
-[99] [100]
+[100] [101]
 Overfull \hbox (5.81464pt too wide) in paragraph at lines 524--524
 []|\TU/CenturyGothic(0)/b/n/10 Cantidad|  
  []
 
-) (./Capítulos/04_Conclusiones.tex [101] [102] [103]
+) (./Capítulos/04_Conclusiones.tex [102] [103] [104]
 Capítulo IV.
-) (./Capítulos/05_Referencias.tex [104
+) (./Capítulos/05_Referencias.tex [105
 
-] (./main.bbl [105
+] (./main.bbl [106
 
 
 ]
@@ -1741,7 +1741,7 @@ Underfull \hbox (badness 1337) in paragraph at lines 113--116
 ardization,
  []
 
-[106] [107]
+[107] [108]
 Underfull \hbox (badness 10000) in paragraph at lines 193--197
 []\TU/CenturyGothic(0)/m/sc/12 ISO/IEC, “ISO/IEC 27035-2:2023 Information Techn
 ology—
@@ -1759,16 +1759,16 @@ Underfull \hbox (badness 5652) in paragraph at lines 199--202
 bersecu-
  []
 
-[108]
+[109]
 Underfull \hbox (badness 4899) in paragraph at lines 241--244
 []\TU/CenturyGothic(0)/m/sc/12 Autoridade Nacional de Proteção de Dados, “Resol
 ução
  []
 
-[109] [110])) (./Capítulos/06_Glosario.tex [111] [112
+[110] [111])) (./Capítulos/06_Glosario.tex [112] [113
 
 
-] [113]
+] [114]
 Underfull \hbox (badness 1496) in paragraph at lines 35--36
 []\TU/CenturyGothic(0)/m/sc/12 Incidente que
  []
@@ -1779,16 +1779,16 @@ Underfull \hbox (badness 2503) in paragraph at lines 35--36
 lidad de
  []
 
-[114]) [115] (./Anexos/01_Anexo.tex
+[115]) [116] (./Anexos/01_Anexo.tex
 Apéndice A.
-[116
+[117
 
 
-] [117] [118] [119]
+] [118] [119] [120]
 Apéndice B.
-[120
+[121
 
-] [121] [122]
+] [122] [123]
 Apéndice C.
 
 Overfull \hbox (1.08772pt too wide) in paragraph at lines 195--196
@@ -1796,29 +1796,29 @@ Overfull \hbox (1.08772pt too wide) in paragraph at lines 195--196
  de seguridad, incidente de ciberseguridad,
  []
 
-[123
+[124
 
-] [124]
+] [125]
 Apéndice D.
-[125
-
-]
-Apéndice E.
 [126
 
 ]
-Apéndice F.
+Apéndice E.
 [127
 
 ]
-Apéndice G.
+Apéndice F.
 [128
 
 ]
-Apéndice H.
-) [129
+Apéndice G.
+[129
 
-] [130] (./main.aux
+]
+Apéndice H.
+) [130
+
+] [131] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1834,12 +1834,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2AEC7BE4B2481AEFE8AF36F8F8E31C75;16460.
  ) 
 Here is how much of TeX's memory you used:
- 32577 strings out of 467696
- 648264 string characters out of 5424019
- 1234985 words of memory out of 5000000
- 61195 multiletter control sequences out of 15000+600000
+ 32579 strings out of 467696
+ 648303 string characters out of 5424019
+ 1235067 words of memory out of 5000000
+ 61197 multiletter control sequences out of 15000+600000
  633421 words of font info for 130 fonts, out of 8000000 for 9000
  1349 hyphenation exceptions out of 8191
  101i,12n,121p,2375b,884s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (131 pages, 2408164 bytes).
+Output written on main.xdv (132 pages, 2423552 bytes).
